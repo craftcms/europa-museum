@@ -1,5 +1,3 @@
-{# @var craft \craft\web\twig\variables\CraftVariable #}
-
 {% extends "_/layouts/site" %}
 
 {% block content %}
@@ -51,7 +49,7 @@
                     {% set exhibitEndDate = exhibit.expiryDate | date('m.y') | default('') %}
                     {% set exhibitHeroImage = exhibit.heroImage.one() %}
 
-                    {% do exhibitHeroImage.setTransform({
+                    {% set exhibitHeroImageUrl = exhibitHeroImage.getUrl({
                         width: 650,
                         quality: 80,
                         format: 'jpg',
@@ -66,7 +64,7 @@
                             <a class="exhibit-link no-underline" href="{{ exhibitUrl }}">
 
                                 <div class="exhibit-image">
-                                    <img class="lazyfade lazyload" data-src="{{ exhibitHeroImage.url }}" alt="">
+                                    <img class="lazyfade lazyload" data-src="{{ exhibitHeroImageUrl }}" alt="">
                                 </div>
 
                                 <div class="exhibit-info">

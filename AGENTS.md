@@ -7,7 +7,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
 There are files in `web/` that would not be committed in a typical Craft project, but they are not ignored and given dedicated commits in this project.
 
 - After running `npm run prod`, commit new or changed files in `web/` separately from other work, in their own commit with a message like “Rebuild”.
-- Files in `web/uploads/` are committed on purpose, including the image transforms Craft generates there (`_<width>x<height>_…` folders) when pages are rendered. Commit new or changed files in `web/uploads/` separately from other work, in their own commit with a message like “Adds new image transforms”.
+- Files in `web/uploads/` are committed on purpose, downscaled to at most 2560px. The image transforms Craft generates there (`_<width>x<height>_…` folders) are committed too, so hosted demos show images on the first visit. `.gitignore` ignores transforms, so after adding an image or changing a transform, render the pages that use it and add the new transform files with `git add -f`.
 
 ## Screenshots of the front-end
 
@@ -23,27 +23,6 @@ sleep 2
 agent-browser screenshot page.png --full
 ```
 
-## Fonts on the Debian orb
+## Control panel
 
-`.agents/setup` installs `fonts-noto-core`, which is what the Craft control panel's
-`system-ui` font stack resolves to on Debian. After installing or changing fonts, reconfigure
-fontconfig and regenerate its cache (Debian wiki: [Fonts](https://wiki.debian.org/Fonts)), then
-restart the browser so it picks up the new fonts:
-
-```bash
-# Reconfigure fontconfig
-sudo dpkg-reconfigure fontconfig-config
-
-# Regenerate fonts cache
-sudo dpkg-reconfigure fontconfig
-```
-
-Verify with `fc-match system-ui` (expect `NotoSans-Regular.ttf: "Noto Sans" "Regular"`).
-
-## Amp orbs
-
-`.agents/setup` reads tool versions from `.ddev/config.yaml` (`php_version`, `database.version`, `composer_version`, and `nodejs_version`, falling back to the latest Node.js 24.x). Update versions there rather than in the setup script, and keep `.nvmrc` on the same Node.js major version.
-
-Run the site with `amp orb services ensure`; `.amp/services.yaml` serves it with `php craft serve`.
-
-The seeded admin's password isn't public, so setup also creates a local admin for the control panel (`/admin`): `admin@example.com` / `password`. Elsewhere, create your own with `php craft users/create --admin`.
+The seeded admin's password isn't public, so create your own with `php craft users/create --admin`.
