@@ -12,7 +12,7 @@ settings:
   cssFile: null
   defaultTransform: 4ee7fd54-73f7-4abe-94e3-6c01585ca5e3 # Inline
   defaultUploadLocationSubpath: null
-  defaultUploadLocationVolume: null
+  defaultUploadLocationVolume: a36fa6aa-4824-448f-82cf-b3086f8582c5 # Images
   entryTypes:
     - __assoc__:
         -
@@ -48,6 +48,8 @@ settings:
     - bold
     - italic
     - link
+    - '|'
+    - insertImage
   wordLimit: null
 tip: null
 translationKeyFormat: null

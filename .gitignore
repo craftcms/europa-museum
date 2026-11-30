@@ -25,5 +25,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# Image transforms are generated on demand
+# The transforms the pages use are committed with `git add -f`; others are generated on demand
 /public/uploads/**/_*/

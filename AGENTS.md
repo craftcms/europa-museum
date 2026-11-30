@@ -7,7 +7,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidance.
 There are files in `public/` that would not be committed in a typical Craft project, but they are not ignored and given dedicated commits in this project.
 
 - After running `npm run build`, commit new or changed files in `public/build/` separately from other work, in their own commit with a message like “Rebuild”.
-- Files in `public/uploads/` are committed on purpose, downscaled to at most 2560px. The image transforms Craft generates there (`_<width>x<height>_…` folders) are ignored and regenerated on demand.
+- Files in `public/uploads/` are committed on purpose, downscaled to at most 2560px. The image transforms Craft generates there (`_<width>x<height>_…` folders) are committed too, so hosted demos show images on the first visit. `.gitignore` ignores transforms, so after adding an image or changing a transform, render the pages that use it and add the new transform files with `git add -f`.
 
 ## Screenshots of the front-end
 

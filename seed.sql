@@ -7,6 +7,7 @@
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -4859,7 +4860,7 @@ COPY public.fields (id, name, handle, context, instructions, searchable, "transl
 3	Featured Entry	entry	global	\N	t	none	\N	CraftCms\\Cms\\Field\\Entries	{"allowSelfRelations":false,"branchLimit":null,"defaultPlacement":"end","maintainHierarchy":false,"maxRelations":1,"minRelations":null,"selectionLabel":null,"showSearchInput":true,"showSiteMenu":true,"showUnpermittedSections":true,"sources":["section:c49dac11-102e-429e-8bcc-5c8d99508dcb","section:666bcffb-61d7-43b4-a9f5-8c51c458b356"],"targetSiteId":null,"validateRelatedElements":false,"viewMode":"cards"}	2019-11-30 06:16:23	2026-11-09 15:11:18	6c31cab7-7f79-4628-b345-9a700a16a726	\N	\N	\N	\N
 35	Color Theme	colorTheme	global	This section supports light and dark themes. It can help to break up a page (or group adjacent sections) by periodically inverting the theme.	t	none	\N	CraftCms\\Cms\\Field\\Dropdown	{"customOptions":false,"options":[{"label":"Light","value":"light","icon":"sun","color":"#ffffff","default":"1"},{"label":"Dark","value":"dark","icon":"moon-stars","color":"#000000","default":""}]}	2020-01-16 07:11:08	2025-11-19 21:00:05	85241ed2-6bbd-4dd0-af5c-07842116ccf3	\N	\N	\N	\N
 36	Image Caption	imageCaption	global	Format: "Title" — 2020, Author Name	t	none	\N	CraftCms\\Cms\\Field\\PlainText	{"byteLimit":null,"charLimit":null,"code":false,"columnType":null,"initialRows":4,"multiline":false,"placeholder":null,"uiMode":"normal"}	2020-01-16 07:38:24	2022-03-22 18:41:01	8b592bee-c976-4c83-be76-d749cc991410	\N	\N	\N	\N
-38	Rich Text	richText	global	\N	t	none	\N	CraftCms\\Ckeditor\\Field	{"availableTransforms":"","availableVolumes":["a36fa6aa-4824-448f-82cf-b3086f8582c5"],"characterLimit":null,"ckeConfig":"a6cb7c13-e866-45ba-ad8e-a44c552ff6c1","createButtonLabel":null,"defaultTransform":"4ee7fd54-73f7-4abe-94e3-6c01585ca5e3","entryTypes":[{"uid":"386be967-b947-414c-8ea0-824e977d04ad"}],"expandEntryButtons":false,"fullGraphqlData":false,"parseEmbeds":false,"purifierConfig":null,"purifyHtml":true,"showUnpermittedFiles":false,"showUnpermittedVolumes":true,"showWordCount":false,"sourceEditingGroups":null,"wordLimit":null}	2020-01-16 08:20:57	2025-12-01 23:11:26	aa1aa6b7-0e81-4b68-8694-ed5f543f38bc	\N	\N	\N	\N
+38	Rich Text	richText	global	\N	t	none	\N	CraftCms\\Ckeditor\\Field	{"availableTransforms":"","availableVolumes":["a36fa6aa-4824-448f-82cf-b3086f8582c5"],"characterLimit":null,"css":null,"cssFile":null,"defaultTransform":"4ee7fd54-73f7-4abe-94e3-6c01585ca5e3","defaultUploadLocationSubpath":null,"defaultUploadLocationVolume":"a36fa6aa-4824-448f-82cf-b3086f8582c5","entryTypes":[{"uid":"386be967-b947-414c-8ea0-824e977d04ad","expanded":false}],"fullGraphqlData":false,"headingLevels":[1,2,3,4,5,6],"imageEntryTypeUid":null,"imageFieldUid":null,"imageMode":"img","js":null,"jsFile":null,"options":null,"parseEmbeds":false,"purifierConfig":null,"purifyHtml":true,"showUnpermittedFiles":false,"showUnpermittedVolumes":true,"showWordCount":false,"sourceEditingGroups":null,"toolbar":["heading","|","bold","italic","link","|","insertImage"],"wordLimit":null}	2020-01-16 08:20:57	2026-11-30 18:46:06	aa1aa6b7-0e81-4b68-8694-ed5f543f38bc	\N	\N	\N	\N
 4	Hero Image	heroImage	global	\N	t	none	\N	CraftCms\\Cms\\Field\\Assets	{"allowSelfRelations":false,"allowSubfolders":false,"allowUploads":true,"branchLimit":null,"defaultPlacement":"end","defaultUploadLocationSource":"volume:a36fa6aa-4824-448f-82cf-b3086f8582c5","defaultUploadLocationSubpath":null,"maintainHierarchy":false,"maxRelations":1,"minRelations":null,"previewMode":"full","restrictLocation":false,"restrictedDefaultUploadSubpath":null,"restrictedLocationSource":"volume:a36fa6aa-4824-448f-82cf-b3086f8582c5","restrictedLocationSubpath":null,"selectionCondition":{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\AssetCondition","conditionRules":{"operator":"and","rules":[{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\ViewableConditionRule","uid":"889acafa-b9cd-4189-bf88-3aa8a73ed7b7","value":true},{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\FileTypeConditionRule","operator":"in","uid":"605ce8db-90e2-48d5-b06c-92cfe983f516","values":["image"]}]}},"selectionLabel":"Add an image","showSearchInput":true,"showSiteMenu":true,"showUnpermittedVolumes":true,"sources":["volume:a36fa6aa-4824-448f-82cf-b3086f8582c5"],"targetSiteId":null,"validateRelatedElements":false,"viewMode":"thumbs"}	2019-11-30 06:18:24	2026-11-09 15:11:18	beb1c87a-67bb-421f-933f-4bc3d1e125e3	\N	\N	\N	\N
 42	Details	details	global	\N	t	none	\N	CraftCms\\Cms\\Field\\PlainText	{"byteLimit":null,"charLimit":null,"code":false,"initialRows":4,"multiline":false,"placeholder":null,"uiMode":"normal"}	2020-01-16 08:57:30	2025-11-18 22:36:41	8c274864-9cf0-4ef9-b4bd-88da544515ad	\N	\N	\N	\N
 43	Link Destination	linkDestination	global	\N	t	none	\N	CraftCms\\Cms\\Field\\Link	{"advancedFields":["target","rel","download"],"fullGraphqlData":false,"maxLength":255,"showLabelField":true,"typeSettings":{"asset":{"sources":["volume:a36fa6aa-4824-448f-82cf-b3086f8582c5","volume:39bbec04-e985-41b5-92c1-2b1aa044796e"],"showUnpermittedVolumes":"","selectionCondition":{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\AssetCondition","conditionRules":{"operator":"and","rules":[{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\ViewableConditionRule","uid":"b8f06609-179a-4c6d-9888-9ffde0c4eb16","value":true},{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\FileTypeConditionRule","uid":"b8cc0d6c-045a-4b72-85d3-9b3da7be5fb5","operator":"in","values":["*"]}]}}},"entry":{"sources":"*","showUnpermittedSections":"","selectionCondition":{"class":"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition","conditionRules":{"operator":"and","rules":[{"class":"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\ViewableConditionRule","uid":"7e0df572-cd9c-490a-93d9-8b8769d2b782","value":true}]}}},"url":{"allowRootRelativeUrls":"1","allowAnchors":"1","allowCustomSchemes":""}},"types":["url","asset","email","entry","tel"]}	2020-01-16 08:59:07	2026-11-09 15:11:18	55c6cb51-defc-4e30-bc18-e524de65b7b7	\N	\N	\N	\N
@@ -4937,7 +4938,7 @@ COPY public.imagetransforms (id, name, handle, mode, "position", width, height, 
 --
 
 COPY public.info (id, version, "schemaVersion", "dateCreated", "dateUpdated", uid, "configVersion") FROM stdin;
-1	6.0.0-beta.1	6.0.0.36	2019-11-25 23:37:04	2026-11-18 20:19:01	b11a290b-ac19-4da8-84ec-fb6620253195	igijmhwyfnyb
+1	6.0.0-beta.1	6.0.0.36	2019-11-25 23:37:04	2026-11-30 18:46:06	b11a290b-ac19-4da8-84ec-fb6620253195	kdkbkzdmhyqv
 \.
 
 
@@ -8078,7 +8079,7 @@ fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.css	null
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.cssFile	null
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.defaultTransform	"4ee7fd54-73f7-4abe-94e3-6c01585ca5e3"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.defaultUploadLocationSubpath	null
-fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.defaultUploadLocationVolume	null
+fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.defaultUploadLocationVolume	"a36fa6aa-4824-448f-82cf-b3086f8582c5"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.entryTypes.0.__assoc__.0.0	"uid"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.entryTypes.0.__assoc__.0.1	"386be967-b947-414c-8ea0-824e977d04ad"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.entryTypes.0.__assoc__.1.0	"expanded"
@@ -8108,6 +8109,8 @@ fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.toolbar.1	"|"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.toolbar.2	"bold"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.toolbar.3	"italic"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.toolbar.4	"link"
+fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.toolbar.5	"|"
+fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.toolbar.6	"insertImage"
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.settings.wordLimit	null
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.tip	null
 fields.aa1aa6b7-0e81-4b68-8694-ed5f543f38bc.translationKeyFormat	null
