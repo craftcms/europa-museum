@@ -1,4 +1,4 @@
-dateModified: 1793915940
+dateModified: 1795629649
 elementSources:
   craft\elements\Asset:
     -
@@ -247,9 +247,9 @@ fs:
       region: $AWS_REGION
       secret: ''
       storageClass: ''
-      subfolder: ''
+      subfolder: uploads
     type: craft\awss3\Fs
-    url: '@uploads'
+    url: $S3_BASE_URL
   runtime:
     hasUrls: false
     name: Runtime
@@ -372,8 +372,9 @@ plugins:
     edition: lite
     enabled: true
     licenseKey: VKEWWWS910PS87ALDS4HIVX8
-    schemaVersion: 5.17.4
+    schemaVersion: 5.18.9
     settings:
+      activityMode: minimal
       ajaxByDefault: '1'
       alertNotificationRecipients: ''
       autoScroll: true
@@ -534,5 +535,5 @@ system:
   live: true
   name: 'Europa Museum'
   retryDuration: null
-  schemaVersion: 5.12.0.1
+  schemaVersion: 5.12.0.2
   timeZone: America/Los_Angeles

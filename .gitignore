@@ -10,7 +10,7 @@
 !/storage/rebrand/
 
 # UPLOADS
-# Image transforms are generated on demand
+# The transforms the pages use are committed with `git add -f`; others are generated on demand
 /web/uploads/**/_*/
 
 # WEB
