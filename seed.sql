@@ -7617,7 +7617,7 @@ COPY public.imagetransforms (id, name, handle, mode, "position", width, height, 
 --
 
 COPY public.info (id, version, "schemaVersion", maintenance, "fieldVersion", "dateCreated", "dateUpdated", uid, "configVersion") FROM stdin;
-1	5.12.3	5.12.0.2	f	3@dbsgibjfaa	2019-11-25 23:37:04	2026-11-25 18:00:50	b11a290b-ac19-4da8-84ec-fb6620253195	tgezpevqednh
+1	5.12.3	5.12.0.2	f	3@dbsgibjfaa	2019-11-25 23:37:04	2026-11-30 20:40:32	b11a290b-ac19-4da8-84ec-fb6620253195	pgurreqxlwba
 \.
 
 
@@ -8213,7 +8213,7 @@ ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.6	"italic"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.7	"bulletedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.8	"numberedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.9	"link"
-dateModified	1795629649
+dateModified	1796071184
 elementSources.craft\\elements\\Asset.0.defaultSort.0	"dateCreated"
 elementSources.craft\\elements\\Asset.0.defaultSort.1	"desc"
 elementSources.craft\\elements\\Asset.0.defaultViewMode	""
@@ -11750,7 +11750,7 @@ plugins.oembed.enabled	true
 plugins.oembed.schemaVersion	"1.0.1"
 plugins.seomatic.edition	"standard"
 plugins.seomatic.enabled	true
-plugins.seomatic.licenseKey	"F05LKTHK735ZMFRL0LNY2YWC"
+plugins.seomatic.licenseKey	"94VDAGEZYIW5W6N8T7XNAQCN"
 plugins.seomatic.schemaVersion	"3.0.13"
 plugins.seomatic.settings.addHrefLang	true
 plugins.seomatic.settings.addPaginatedHreflang	true
