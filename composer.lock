@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6133dfc1d5f6fd8d281ce31737cd3d0f",
+    "content-hash": "8617bbacb2c2500d9a982604e316ba25",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -202,46 +202,44 @@
         },
         {
             "name": "bref/bref",
-            "version": "2.4.23",
+            "version": "3.0.17",
             "source": {
                 "type": "git",
                 "url": "https://github.com/brefphp/bref.git",
-                "reference": "6344c27325f877bd8bcd3f995106e33ffcb61bf7"
+                "reference": "01f224a3e2abed75a14a1d80563400631f89e3aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/brefphp/bref/zipball/6344c27325f877bd8bcd3f995106e33ffcb61bf7",
-                "reference": "6344c27325f877bd8bcd3f995106e33ffcb61bf7",
+                "url": "https://api.github.com/repos/brefphp/bref/zipball/01f224a3e2abed75a14a1d80563400631f89e3aa",
+                "reference": "01f224a3e2abed75a14a1d80563400631f89e3aa",
                 "shasum": ""
             },
             "require": {
                 "crwlr/query-string": "^1.0.3",
                 "ext-curl": "*",
-                "ext-json": "*",
-                "hollodotme/fast-cgi-client": "^3.0.1",
+                "hollodotme/fast-cgi-client": "^4.0",
                 "nyholm/psr7": "^1.4.1",
-                "php": ">=8.0",
+                "php": ">=8.2",
                 "psr/container": "^1.0|^2.0",
                 "psr/http-message": "^1.0|^2.0",
                 "psr/http-server-handler": "^1.0",
-                "riverline/multipart-parser": "^2.1.2",
-                "symfony/process": "^4.4|^5.0|^6.0|^7.0|^8.0"
+                "riverline/multipart-parser": "^2.3",
+                "symfony/process": "^5.4|^6.4|^7.0|^8.0"
             },
             "require-dev": {
                 "async-aws/core": "^1.0",
-                "async-aws/lambda": "^1.0",
+                "async-aws/lambda": "^2.0",
                 "aws/aws-sdk-php": "^3.172",
                 "bref/secrets-loader": "^1.0",
-                "dms/phpunit-arraysubset-asserts": "^0.4",
+                "dms/phpunit-arraysubset-asserts": "^0.5",
                 "doctrine/coding-standard": "^8.0",
                 "guzzlehttp/guzzle": "^7.5",
-                "phpstan/phpstan": "^1.10.26",
-                "phpunit/phpunit": "^9.6.10",
-                "symfony/console": "^4.4|^5.0|^6.0|^7.0|^8.0",
-                "symfony/yaml": "^4.4|^5.0|^6.0|^7.0|^8.0"
+                "phpstan/phpstan": "^2",
+                "phpunit/phpunit": "^10.1",
+                "symfony/console": "^5.4|^6.4|^7.0|^8.0",
+                "symfony/yaml": "^5.4|^6.4|^7.0|^8.0"
             },
             "bin": [
-                "bref",
                 "src/bref-local"
             ],
             "type": "project",
@@ -265,7 +263,7 @@
             ],
             "support": {
                 "issues": "https://github.com/brefphp/bref/issues",
-                "source": "https://github.com/brefphp/bref/tree/2.4.23"
+                "source": "https://github.com/brefphp/bref/tree/3.0.17"
             },
             "funding": [
                 {
@@ -277,8 +275,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T15:19:23+00:00",
-            "published-time": "2026-11-19T15:20:10+00:00"
+            "time": "2026-11-19T14:53:34+00:00",
+            "published-time": "2026-11-19T14:56:00+00:00"
         },
         {
             "name": "brick/math",
@@ -2892,24 +2890,28 @@
         },
         {
             "name": "hollodotme/fast-cgi-client",
-            "version": "v3.1.8",
+            "version": "v4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/hollodotme/fast-cgi-client.git",
-                "reference": "b77318889a7e177a3e65fd9c9272d877e8b002d4"
+                "reference": "cca38e897df76556121cfe201b7ec54f5835a266"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/hollodotme/fast-cgi-client/zipball/b77318889a7e177a3e65fd9c9272d877e8b002d4",
-                "reference": "b77318889a7e177a3e65fd9c9272d877e8b002d4",
+                "url": "https://api.github.com/repos/hollodotme/fast-cgi-client/zipball/cca38e897df76556121cfe201b7ec54f5835a266",
+                "reference": "cca38e897df76556121cfe201b7ec54f5835a266",
                 "shasum": ""
             },
             "require": {
+                "ext-fileinfo": "*",
                 "ext-json": "*",
-                "php": ">=7.1"
+                "php": ">=8.0"
             },
             "require-dev": {
-                "ext-xdebug": ">=2.6.0"
+                "ext-xdebug": ">=3.5",
+                "phpstan/phpstan": "^2.3",
+                "phpunit/phpunit": "^9.6",
+                "squizlabs/php_codesniffer": "^4.0"
             },
             "type": "library",
             "autoload": {
@@ -2936,7 +2938,7 @@
             ],
             "support": {
                 "issues": "https://github.com/hollodotme/fast-cgi-client/issues",
-                "source": "https://github.com/hollodotme/fast-cgi-client/tree/v3.1.8"
+                "source": "https://github.com/hollodotme/fast-cgi-client/tree/v4.0.1"
             },
             "funding": [
                 {
@@ -2944,8 +2946,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-05T11:41:51+00:00",
-            "published-time": "2026-10-05T11:42:08+00:00"
+            "time": "2026-12-01T10:52:41+00:00",
+            "published-time": "2026-12-01T10:56:04+00:00"
         },
         {
             "name": "illuminate/collections",

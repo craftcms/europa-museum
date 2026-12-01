@@ -20,7 +20,7 @@
     "docs": "https://github.com/craftcms/demo-europa-museum"
   },
   "require": {
-    "bref/bref": "^2",
+    "bref/bref": "^3",
     "craftcms/aws-s3": "^2.3.2",
     "craftcms/ckeditor": "^5.10.0",
     "craftcms/cms": "^5.12.3",
