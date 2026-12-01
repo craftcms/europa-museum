@@ -10,7 +10,8 @@
 !/storage/rebrand/
 
 # UPLOADS
-# /web/assets/volumes
+# The transforms the pages use are committed with `git add -f`; others are generated on demand
+/web/uploads/**/_*/
 
 # WEB
 /web/cpresources
@@ -49,10 +50,3 @@
 !/web/browserconfig.xml
 
 /submodules
-
-# LOCAL DEVELOPMENT
-docker-compose.override.yml
-.amp/portals/
-
-# AMP LIVE SYNC
-.amp/live-sync.pid

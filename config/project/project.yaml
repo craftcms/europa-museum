@@ -1,4 +1,4 @@
-dateModified: 1795629649
+dateModified: 1796071184
 elementSources:
   craft\elements\Asset:
     -
@@ -479,7 +479,7 @@ plugins:
   seomatic:
     edition: standard
     enabled: true
-    licenseKey: F05LKTHK735ZMFRL0LNY2YWC
+    licenseKey: 94VDAGEZYIW5W6N8T7XNAQCN
     schemaVersion: 3.0.13
     settings:
       addHrefLang: true
