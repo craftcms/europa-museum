@@ -24,12 +24,14 @@
     "prefer-stable": true,
     "require": {
         "php": "^8.5",
+        "bref/bref": "^3",
         "craftcms/ckeditor": "^6.0.0-beta.1",
         "craftcms/cms": "^6.0.0-beta.1",
         "craftcms/html-field": "^4.0.0",
         "fakerphp/faker": "^1.23",
         "laravel/framework": "^13.17",
-        "laravel/tinker": "^3.0"
+        "laravel/tinker": "^3.0",
+        "league/flysystem-aws-s3-v3": "^3.35"
     },
     "require-dev": {
         "laravel/pail": "^1.2.5",

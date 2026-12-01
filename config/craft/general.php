@@ -33,7 +33,7 @@ return GeneralConfig::create()
     ->useEmailAsUsername(true)
     ->upscaleImages(false)
     ->transformGifs(false)
-    // Europa's control panel icon and login page logo
-    ->cpIconUrl('/assets/images/cp-icon.svg')
-    ->cpLogoUrl('/assets/images/cp-logo.svg')
+    // Europa's control panel icon and login page logo, from ASSET_URL on the hosted demos
+    ->cpIconUrl(rtrim((string) env('ASSET_URL'), '/').'/assets/images/cp-icon.svg')
+    ->cpLogoUrl(rtrim((string) env('ASSET_URL'), '/').'/assets/images/cp-logo.svg')
 ;

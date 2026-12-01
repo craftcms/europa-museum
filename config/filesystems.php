@@ -47,7 +47,21 @@ return [
             'report' => false,
         ],
 
-        'disk' => [
+        // Europa's volumes. The hosted demos set S3_BUCKET to keep uploads in S3,
+        // which S3_BASE_URL serves, as the Craft 5 demo's Remote Storage does.
+        'disk' => env('S3_BUCKET') ? [
+            'driver' => 's3',
+            'bucket' => env('S3_BUCKET'),
+            'region' => env('AWS_REGION', env('AWS_DEFAULT_REGION')),
+            'root' => 'uploads',
+            // Laravel adds `root` to the URL
+            'url' => env('S3_BASE_URL'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ] : [
             'driver' => 'local',
             'root' => public_path('uploads'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/uploads',
@@ -55,6 +69,21 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
+        // Private S3 storage, which hosted demos stage uploads in with
+        // CRAFT_UPLOAD_SESSION_DISK and CRAFT_TEMP_ASSET_UPLOAD_DISK, because
+        // an upload's requests can reach different instances.
+        ...(env('S3_BUCKET') ? ['runtime' => [
+            'driver' => 's3',
+            'bucket' => env('S3_BUCKET'),
+            'region' => env('AWS_REGION', env('AWS_DEFAULT_REGION')),
+            'root' => 'runtime',
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => false,
+        ]] : []),
 
         's3' => [
             'driver' => 's3',

@@ -11,6 +11,11 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    // Fonts are linked relative to the stylesheet, so they load from wherever it's
+    // served, like the hosted demos' S3 bucket (ASSET_URL), not the site's /build.
+    experimental: {
+        renderBuiltUrl: (filename, { hostType }) => hostType === 'css' ? { relative: true } : undefined,
+    },
     server: ddevUrl ? {
         host: '0.0.0.0',
         port: 5173,
