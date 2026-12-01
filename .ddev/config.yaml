@@ -1,6 +1,6 @@
 name: europa-museum
-type: craftcms
-docroot: web
+type: laravel
+docroot: public
 php_version: "8.5"
 webserver_type: nginx-fpm
 xdebug_enabled: false
@@ -16,7 +16,7 @@ corepack_enable: false
 
 nodejs_version: "24"
 web_extra_exposed_ports:
-  - name: browsersync
-    container_port: 3000
-    http_port: 2999
-    https_port: 3000
+  - name: vite
+    container_port: 5173
+    http_port: 5172
+    https_port: 5173

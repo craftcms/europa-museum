@@ -8,73 +8,60 @@ _Europa_ is a fictitious art museum website build with [Craft CMS](https://craft
 
 We’ve also included instructions below for setting up the demo in a local development environment with [DDEV](https://ddev.com/).
 
-_Europa_ shows off many of Craft’s [core features](https://craftcms.com/features) and includes some [popular plugins](https://plugins.craftcms.com/) to spark your curiosity.
+_Europa_ shows off many of Craft’s [core features](https://craftcms.com/features). This version runs on Craft 6, which is still in beta, and uses no third-party plugins. Its rich text is edited with the Craft 6 beta of [CKEditor](https://github.com/craftcms/ckeditor).
 
 ### Development Technologies
 
-- [Craft CMS 5.x](https://craftcms.com/docs/5.x/)
+- [Craft CMS 6.x](https://github.com/craftcms/cms/tree/6.x) (beta)
 - PHP 8.5
 - PostgreSQL 17
 - Native [Twig](https://craftcms.com/docs/5.x/development/twig.html) templates
-- Built on the [Yii 2 framework](https://www.yiiframework.com/)
-
-Read more about Craft’s [technical requirements](https://craftcms.com/docs/5.x/requirements.html) in the official documentation.
+- Built on [Laravel](https://laravel.com/)
 
 ### Front End Dependencies
 
 _Europa_’s front-end was built with modern Javascript and CSS tools. Craft itself has no rules about how you structure your front-end code—so we’ve taken the opportunity to share a handful of techniques that couple Twig templates with front-end interactivity.
 
-- [Laravel Mix](https://github.com/JeffreyWay/laravel-mix#readme) to manage compilation of [Sass](https://sass-lang.com/) and JavaScript
+- [Vite](https://vite.dev/), through Laravel’s Vite plugin, to compile [Sass](https://sass-lang.com/) and JavaScript
 - [GSAP](https://greensock.com/gsap)
 - [Lazysizes](https://github.com/aFarkas/lazysizes#readme)
 
 ## Local Development
 
-This repository is ready to use with [DDEV](#ddev).
-
-> [!TIP]
-> If you’re using a different local environment, refer to Craft’s [requirements](https://craftcms.com/docs/5.x/requirements.html) and our [installation instructions](https://craftcms.com/docs/5.x/install.html).
-
-### DDEV
-
-[DDEV](https://ddev.com/) is our recommended local development environment, for Craft developers at any level of experience. Our [quick-start guide](https://craftcms.com/docs/5.x/install.html) covers this process in detail—but we’ve done the config for you, so all that’s required is…
+This repository is ready to use with [DDEV](https://ddev.com/).
 
 ```bash
-git clone --branch 5.x https://github.com/craftcms/europa-museum.git
+git clone --branch 6.x https://github.com/craftcms/europa-museum.git
 cd europa-museum
 ddev start
 ddev composer install
-ddev craft db/restore seed.sql --interactive=0
-ddev craft setup/security-key
+ddev php artisan key:generate
+ddev php artisan craft:db:restore seed.sql --no-interaction
+ddev php artisan craft:up
+ddev php artisan craft:setup:publish
 ```
+
+`craft:setup:publish` publishes CKEditor's control panel assets, which Composer skipped because the plugin wasn't installed yet.
 
 Create a user for yourself with the CLI:
 
 ```bash
-ddev craft users/create --admin
+ddev php artisan craft:users:create --admin=1
 # ...
 ddev launch admin
 ```
 
 ### Front End
 
-Run `npm install` with Node.js 14.15.0 or later.
+Built assets are committed in `public/build`, so the site works without Node.js. To change the styles or scripts in `src/`, run these in the application container with `ddev npm ...`, or locally:
 
-> [!TIP]
-> DDEV users can run npm commands within the application container, via `ddev npm ...`!
+- `npm install` to install the dependencies
+- `npm run dev` to start Vite’s dev server, which reloads the page as you edit
+- `npm run build` to compile optimized assets into `public/build`
 
-These development scripts are available in `package.json`:
+### Content
 
-- `npm run watch` to watch and automatically recompile assets for local development
-- `npm run sync` to watch files and reload with BrowserSync for local development
-- `npm run dev` to compile assets for local development
-- `npm run prod` to compile optimized assets for production
-
-If you use a different site URL, update `DEFAULT_SITE_URL` in `.env` or the production build process will fail:
-
-```
-DEFAULT_SITE_URL=https://europa.ddev.site
-```
+The demo’s content and content model live in `seed.sql`. After changing either on a database restored from it, run `php artisan demos:dump` to write them back. `php artisan demos:seed` gives the news articles recent post dates.
 
 ## Contributing
 
