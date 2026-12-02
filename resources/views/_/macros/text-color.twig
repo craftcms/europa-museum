@@ -1,0 +1,11 @@
+{#
+    Returns `dark` or `light` for a Text Color field over an image.
+    Automatic uses the text color Craft picked when it sampled the image's colors.
+#}
+{% macro textColor(field, asset) %}
+    {%- if field.value != 'automatic' -%}
+        {{- field.value -}}
+    {%- else -%}
+        {{- (asset.analysis.colors.textColor().color ?? null) == '#ffffff' ? 'light' : 'dark' -}}
+    {%- endif -%}
+{% endmacro %}

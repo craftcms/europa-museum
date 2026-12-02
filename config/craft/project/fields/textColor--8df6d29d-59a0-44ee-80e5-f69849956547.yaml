@@ -1,4 +1,3 @@
-columnSuffix: null
 handle: textColor
 instructions: null
 name: 'Text Color Scheme'
@@ -6,6 +5,22 @@ searchable: false
 settings:
   customOptions: false
   options:
+    - __assoc__:
+        -
+          - label
+          - Automatic
+        -
+          - value
+          - automatic
+        -
+          - icon
+          - circle-half-stroke
+        -
+          - color
+          - ''
+        -
+          - default
+          - '1'
     - __assoc__:
         -
           - label
@@ -21,7 +36,7 @@ settings:
           - '#000000'
         -
           - default
-          - '1'
+          - ''
     - __assoc__:
         -
           - label

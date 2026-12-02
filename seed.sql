@@ -3719,46 +3719,46 @@ COPY public.agent_skills (id, title, description, body, "dateCreated", "dateUpda
 --
 
 COPY public.assets (id, "volumeId", "folderId", filename, kind, width, height, size, "focalPoint", "deletedWithVolume", "dateModified", "dateCreated", "dateUpdated", "uploaderId", "mimeType", "trashedFileExists", "previewText", analysis) FROM stdin;
-102	1	1	ian-dooley-admiration.jpg	image	749	499	79981	\N	\N	2026-11-06 00:43:19	2020-01-09 07:08:13	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-17	1	1	van-gogh-weizenfeld-unter-einem-gewitterhimmel.jpeg	image	2560	1252	1022263	\N	\N	2026-11-09 13:06:45	2019-11-30 07:40:01	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-190	1	1	sensory-art-house-abstract.jpg	image	2560	1707	785518	\N	\N	2026-11-09 13:10:45	2020-01-16 08:26:59	2026-11-09 13:15:33	879	image/jpeg	f	\N	\N
-207014	1	62	cole-thomas-the-course-of-empire-desolation.jpg	image	2560	1593	808881	\N	\N	2026-11-09 13:08:46	2024-02-07 00:40:30	2026-11-09 13:15:33	879	image/jpeg	f	\N	\N
-207015	1	62	cole-thomas-the-course-of-empire-destruction.jpg	image	2560	1588	824089	\N	\N	2026-11-09 13:08:20	2024-02-07 00:40:41	2026-11-09 13:15:32	879	image/jpeg	f	\N	\N
-207016	1	62	cole-thomas-the-course-of-empire-the-arcadian-or-pastoral-state.jpg	image	2560	1595	912622	\N	\N	2026-11-09 13:09:37	2024-02-07 00:40:48	2026-11-09 13:15:33	879	image/jpeg	f	\N	\N
-207017	1	62	cole-thomas-the-course-of-empire-the-savage-state.jpg	image	2560	1591	730021	\N	\N	2026-11-09 13:10:07	2024-02-07 00:40:58	2026-11-09 13:15:33	879	image/jpeg	f	\N	\N
+102	1	1	ian-dooley-admiration.jpg	image	749	499	79981	\N	\N	2026-11-06 00:43:19	2020-01-09 07:08:13	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#dddee1","grid":[["#c5bebb","#d6d6d8","#d8dfe3","#dadbdc"],["#c9c0bd","#bbafa8","#d7cecc","#e1dbda"],["#c1bbba","#b3aeae","#c2c0c2","#d0c3bf"]],"palette":["#dddee1","#d2cccb","#c1b0a9","#978075","#4c3a2d"],"luminance":[[[0.428,0.609],[0.623,0.718],[0.671,0.809],[0.634,0.817]],[[0.363,0.65],[0.033,0.702],[0.533,0.775],[0.638,0.77]],[[0.273,0.67],[0.081,0.759],[0.097,0.809],[0.433,0.69]]],"weights":[0.382,0.347,0.155,0.067,0.049]},"hash":"fcfcfd7416149456","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+17	1	1	van-gogh-weizenfeld-unter-einem-gewitterhimmel.jpeg	image	2560	1252	1022263	\N	\N	2026-11-09 13:06:45	2019-11-30 07:40:01	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#4d6ba0","grid":[["#83a3b1","#537eb2","#517bb3","#4b83be"],["#5b7d9f","#60769b","#627c9f","#5b79a4"],["#abb047","#acb043","#a7b34c","#9aaf4f"]],"palette":["#4d6ba0","#5289bc","#94a95a","#c0c252","#718557"],"luminance":[[[0.21,0.531],[0.154,0.258],[0.144,0.252],[0.163,0.254]],[[0.117,0.291],[0.121,0.308],[0.121,0.38],[0.133,0.288]],[[0.245,0.557],[0.286,0.509],[0.284,0.55],[0.266,0.49]]],"weights":[0.322,0.269,0.199,0.166,0.044]},"hash":"0e071dad0de398f9","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+190	1	1	sensory-art-house-abstract.jpg	image	2560	1707	785518	\N	\N	2026-11-09 13:10:45	2020-01-16 08:26:59	2026-11-09 13:15:33	879	image/jpeg	f	\N	{"colors":{"dominant":"#c7c380","grid":[["#9ca677","#a9b071","#b29a55","#9f9d68"],["#9b8d5d","#9c8f57","#816947","#706c44"],["#957350","#7f3c21","#66321c","#7d3e2a"]],"palette":["#c7c380","#829356","#111314","#b34b09","#46493a"],"luminance":[[[0.14,0.634],[0.23,0.621],[0.155,0.562],[0.118,0.572]],[[0.008,0.587],[0.006,0.563],[0.004,0.383],[0.004,0.47]],[[0.004,0.508],[0.002,0.152],[0.003,0.15],[0.003,0.147]]],"weights":[0.23,0.229,0.222,0.193,0.126]},"hash":"d272137133350a0e","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+207014	1	62	cole-thomas-the-course-of-empire-desolation.jpg	image	2560	1593	808881	\N	\N	2026-11-09 13:08:46	2024-02-07 00:40:30	2026-11-09 13:15:33	879	image/jpeg	f	\N	{"colors":{"dominant":"#8b7e6f","grid":[["#867766","#9a8b78","#89807a","#8b827b"],["#614d33","#897457","#8d7f6f","#6b5b49"],["#271e0a","#524125","#60523c","#29200f"]],"palette":["#8b7e6f","#1b1608","#3d2d0f","#68512c","#dec38f"],"luminance":[[[0.151,0.23],[0.179,0.489],[0.207,0.236],[0.206,0.24]],[[0.016,0.177],[0.026,0.333],[0.124,0.26],[0.011,0.25]],[[0.005,0.029],[0.006,0.159],[0.007,0.21],[0.005,0.025]]],"weights":[0.518,0.214,0.133,0.116,0.02]},"hash":"5bcfd4dcdcb870ca","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+207015	1	62	cole-thomas-the-course-of-empire-destruction.jpg	image	2560	1588	824089	\N	\N	2026-11-09 13:08:20	2024-02-07 00:40:41	2026-11-09 13:15:32	879	image/jpeg	f	\N	{"colors":{"dominant":"#503d1f","grid":[["#847d62","#7f7558","#4f472e","#705a3b"],["#928060","#867758","#654e30","#685231"],["#443017","#564629","#6b502a","#4f3718"]],"palette":["#503d1f","#30250f","#6d5a39","#8e7d5c","#ad9a76"],"luminance":[[[0.103,0.333],[0.078,0.263],[0.015,0.152],[0.027,0.293]],[[0.091,0.373],[0.078,0.252],[0.025,0.139],[0.022,0.213]],[[0.009,0.071],[0.01,0.138],[0.023,0.226],[0.016,0.084]]],"weights":[0.258,0.232,0.218,0.206,0.086]},"hash":"83c2c20083e1d138","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+207016	1	62	cole-thomas-the-course-of-empire-the-arcadian-or-pastoral-state.jpg	image	2560	1595	912622	\N	\N	2026-11-09 13:09:37	2024-02-07 00:40:48	2026-11-09 13:15:33	879	image/jpeg	f	\N	{"colors":{"dominant":"#1b2012","grid":[["#c3b9a8","#c1b7a9","#928d7d","#585b47"],["#948b71","#68624a","#47472f","#2c321b"],["#1b1d11","#242613","#302e17","#3b351a"]],"palette":["#1b2012","#373a1c","#b0a89a","#63613c","#d7c9b3"],"luminance":[[[0.382,0.617],[0.376,0.594],[0.029,0.518],[0.016,0.365]],[[0.02,0.685],[0.014,0.3],[0.011,0.167],[0.013,0.05]],[[0.006,0.018],[0.008,0.034],[0.007,0.067],[0.011,0.076]]],"weights":[0.384,0.23,0.158,0.117,0.111]},"hash":"41c181218ed5b6dc","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+207017	1	62	cole-thomas-the-course-of-empire-the-savage-state.jpg	image	2560	1591	730021	\N	\N	2026-11-09 13:10:07	2024-02-07 00:40:58	2026-11-09 13:15:33	879	image/jpeg	f	\N	{"colors":{"dominant":"#1a1d13","grid":[["#806e52","#8c796d","#6a5b4e","#403c2b"],["#9c8965","#796d5c","#4f4434","#3f3b29"],["#272615","#171b11","#1a1d12","#1e1e13"]],"palette":["#1a1d13","#3f3a26","#675a41","#9c8570","#cbb497"],"luminance":[[[0.028,0.398],[0.06,0.358],[0.033,0.271],[0.029,0.067]],[[0.022,0.618],[0.014,0.435],[0.015,0.137],[0.019,0.062]],[[0.008,0.038],[0.007,0.015],[0.007,0.017],[0.007,0.019]]],"weights":[0.374,0.319,0.133,0.11,0.064]},"hash":"c3c2c081858e5b35","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
 211155	3	66	press-kit.zip	compressed	\N	\N	58600	\N	\N	2026-11-06 00:43:19	2025-11-20 20:12:02	2026-11-09 13:15:34	\N	application/zip	f	\N	\N
-211183	1	1	andrew-faires-V1RLTNjlBW8-unsplash.jpg	image	2560	1707	235498	\N	\N	2026-11-09 13:05:03	2025-11-20 22:10:42	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-211639	1	1	ian-dooley-w2ooB5BxsU8-unsplash.jpg	image	2560	1707	558102	\N	\N	2026-11-09 13:05:35	2025-11-25 22:06:24	2026-11-09 13:15:32	879	image/jpeg	f	\N	\N
-23	1	62	van-gogh-starry-night.jpg	image	2560	2027	2149272	\N	\N	2026-11-09 13:07:42	2019-11-30 07:43:55	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-262	1	1	van-gogh-the-olive-trees.jpg	image	2560	2037	1401485	\N	\N	2026-11-09 13:11:26	2020-01-17 06:26:35	2026-11-09 13:15:33	\N	image/jpeg	f	\N	\N
-263	1	1	van-gogh-view-of-arles-flowering-orchards.jpg	image	2560	2003	1325306	\N	\N	2026-11-09 13:07:19	2020-01-17 06:26:42	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-264	1	1	van-gogh-wheat-field-with-cypresses.jpg	image	2560	2014	1683151	\N	\N	2026-11-09 13:05:46	2020-01-17 06:26:54	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-278	1	62	van-gogh-self-portrait.jpg	image	2025	2560	1337061	\N	\N	2026-11-09 13:09:42	2020-01-17 08:05:39	2026-11-09 13:15:33	\N	image/jpeg	f	\N	\N
-287	1	62	adolph-tidemand-hans-gude-bridal-procession-on-the-hardangerfjord.jpg	image	2560	1830	859855	\N	\N	2026-11-09 13:10:18	2020-01-17 08:24:23	2026-11-09 13:15:33	879	image/jpeg	f	\N	\N
-288	1	1	exhibitions-current.jpg	image	2198	1589	1508540	0.5153;0.4530	\N	2026-11-06 00:43:19	2020-01-17 08:29:52	2026-11-09 13:15:31	\N	image/jpeg	f	\N	\N
-289	1	1	exhibitions-upcoming.jpg	image	1762	1362	946538	\N	\N	2026-11-06 00:43:19	2020-01-17 08:34:10	2026-11-09 13:15:34	\N	image/jpeg	f	\N	\N
-32	1	62	delaunay-circular-forms.jpg	image	2560	1557	1340325	\N	\N	2026-11-09 13:08:22	2019-12-30 07:12:24	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-330	1	4	veronica.jpg	image	500	500	37398	\N	\N	2026-11-06 00:43:19	2020-01-18 00:43:21	2026-11-09 13:15:33	\N	image/jpeg	f	\N	\N
-355	1	1	social-share-dark.png	image	1200	630	40566	\N	\N	2026-11-06 00:43:19	2020-01-18 09:02:57	2026-11-09 13:15:32	\N	image/png	f	\N	\N
-356	1	1	social-share.png	image	1200	630	40850	\N	\N	2026-11-06 00:43:19	2020-01-18 09:04:51	2026-11-09 13:15:33	\N	image/png	f	\N	\N
-378	1	1	palace-museum-china.jpg	image	2560	1707	1191597	\N	\N	2026-11-09 13:06:26	2020-01-23 11:50:29	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-379	1	62	prometheus-bound-and-the-oceanids.jpg	image	768	959	123315	\N	\N	2026-11-06 00:43:19	2020-01-23 11:50:30	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-38	1	62	the-course-of-empire-consummation.jpg	image	1600	850	686260	\N	\N	2026-11-06 00:43:19	2019-12-30 08:07:52	2026-11-09 13:15:33	\N	image/jpeg	f	\N	\N
-380	1	1	europa-interior-main-stair.jpg	image	2560	1919	424992	\N	\N	2026-11-09 13:06:02	2020-01-23 11:50:31	2026-11-09 13:15:32	879	image/jpeg	f	\N	\N
-381	1	1	steve-johnson-abstract-painting.jpg	image	2560	1847	1032306	\N	\N	2026-11-09 13:07:26	2020-01-23 11:50:34	2026-11-09 13:15:32	879	image/jpeg	f	\N	\N
-382	1	1	europa-interior-pavilion.jpg	image	1707	2560	845217	\N	\N	2026-11-09 13:04:24	2020-01-23 11:50:49	2026-11-09 13:15:31	879	image/jpeg	f	\N	\N
-383	1	1	europa-interior-gallery-north.jpg	image	2560	1920	429817	\N	\N	2026-11-09 13:04:35	2020-01-23 11:50:53	2026-11-09 13:15:31	\N	image/jpeg	f	\N	\N
-48	1	62	vassily-kandinsky-on-white-ii.jpg	image	562	600	144579	\N	\N	2026-11-06 00:43:19	2019-12-30 20:38:17	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-613	1	1	europa-interior-mezzanine.jpg	image	2560	1707	723457	\N	\N	2026-11-09 13:10:56	2020-01-25 11:57:14	2026-11-09 13:15:33	879	image/jpeg	f	\N	\N
-614	1	1	europa-interior-gallery-south.jpg	image	2560	1709	440114	\N	\N	2026-11-09 13:05:16	2020-01-25 11:57:18	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-66	1	1	europa-interior-courtyard.jpg	image	2560	1707	723457	\N	\N	2026-11-09 13:11:12	2020-01-08 22:33:41	2026-11-09 13:15:33	879	image/jpeg	f	\N	\N
-689	1	62	kandinsky-landscape-with-factory-chimney.jpg	image	1920	1545	1333762	\N	\N	2026-11-06 00:43:19	2020-02-17 16:08:23	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-694	1	62	kandinsky-study-for-improvisation.jpg	image	1920	1934	846411	\N	\N	2026-11-06 00:43:19	2020-02-17 16:11:35	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-698	1	62	kandinsky-color-study-squares-concentric-circles.jpg	image	796	600	237003	\N	\N	2026-11-06 00:43:19	2020-02-17 16:13:20	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-702	1	62	vassily-kandinsky-houses-in-munich.jpg	image	586	473	40447	0.4744;0.8658	\N	2026-11-06 00:43:19	2020-02-17 16:14:23	2026-11-09 13:15:32	\N	image/jpeg	f	\N	\N
-90	1	1	europa-statue-garden.jpg	image	2560	1707	716442	\N	\N	2026-11-09 13:11:37	2020-01-09 07:04:53	2026-11-09 13:15:33	\N	image/jpeg	f	\N	\N
-94	1	1	dresden-war-triptych-quiet-contemplation.jpg	image	934	563	120138	\N	\N	2026-11-06 00:43:19	2020-01-09 07:05:43	2026-11-09 13:15:33	\N	image/jpeg	f	\N	\N
-98	1	1	europa-pavilion-facade.jpg	image	1562	1181	313117	\N	\N	2026-11-06 00:43:19	2020-01-09 07:06:23	2026-11-09 13:15:34	\N	image/jpeg	f	\N	\N
+211183	1	1	andrew-faires-V1RLTNjlBW8-unsplash.jpg	image	2560	1707	235498	\N	\N	2026-11-09 13:05:03	2025-11-20 22:10:42	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#27221f","grid":[["#502520","#44312b","#4b312b","#4a2420"],["#5c3028","#563d33","#5b3c32","#462621"],["#342521","#4b423a","#4a4038","#292220"]],"palette":["#27221f","#432722","#682822","#5e5344","#8a7b6a"],"luminance":[[[0.015,0.055],[0.014,0.068],[0.014,0.055],[0.017,0.049]],[[0.017,0.067],[0.015,0.139],[0.014,0.133],[0.014,0.056]],[[0.015,0.03],[0.015,0.164],[0.014,0.155],[0.014,0.022]]],"weights":[0.471,0.22,0.199,0.062,0.049]},"hash":"8c94b49494b0b0b0","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+211639	1	1	ian-dooley-w2ooB5BxsU8-unsplash.jpg	image	2560	1707	558102	\N	\N	2026-11-09 13:05:35	2025-11-25 22:06:24	2026-11-09 13:15:32	879	image/jpeg	f	\N	{"colors":{"dominant":"#bac2c5","grid":[["#a5adad","#afb6b7","#b7c1c5","#c4ccd0"],["#7e837b","#857a72","#7c7872","#7b7776"],["#727972","#6e5e53","#777b78","#a7a09b"]],"palette":["#bac2c5","#8e8e84","#786b60","#54524b","#2e2c2a"],"luminance":[[[0.224,0.519],[0.254,0.536],[0.485,0.604],[0.573,0.619]],[[0.057,0.321],[0.063,0.498],[0.077,0.35],[0.017,0.57]],[[0.055,0.29],[0.046,0.192],[0.068,0.308],[0.121,0.538]]],"weights":[0.374,0.229,0.189,0.129,0.079]},"hash":"ad2e77669d9dbf0f","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+23	1	62	van-gogh-starry-night.jpg	image	2560	2027	2149272	\N	\N	2026-11-09 13:07:42	2019-11-30 07:43:55	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#4d678b","grid":[["#526280","#546786","#546688","#89948a"],["#596976","#6a7e8f","#5f768f","#6e808e"],["#363f47","#29323c","#364356","#414f61"]],"palette":["#4d678b","#22282c","#35466a","#6d8594","#a1a989"],"luminance":[[[0.031,0.24],[0.048,0.232],[0.049,0.244],[0.106,0.461]],[[0.015,0.297],[0.069,0.377],[0.077,0.274],[0.026,0.41]],[[0.013,0.112],[0.011,0.059],[0.018,0.099],[0.022,0.142]]],"weights":[0.241,0.235,0.229,0.192,0.104]},"hash":"2b67532f6e233b1f","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+262	1	1	van-gogh-the-olive-trees.jpg	image	2560	2037	1401485	\N	\N	2026-11-09 13:11:26	2020-01-17 06:26:35	2026-11-09 13:15:33	\N	image/jpeg	f	\N	{"colors":{"dominant":"#3d5a57","grid":[["#6d8494","#8c9b9f","#94a3a3","#5d7c96"],["#3f5a50","#426054","#47645b","#48685d"],["#5d6d56","#647960","#6c7e5f","#7d926f"]],"palette":["#3d5a57","#6e8d97","#54735c","#283f43","#afba9c"],"luminance":[[[0.048,0.486],[0.039,0.6],[0.091,0.625],[0.048,0.282]],[[0.037,0.157],[0.05,0.166],[0.05,0.184],[0.067,0.183]],[[0.04,0.314],[0.057,0.348],[0.054,0.377],[0.118,0.427]]],"weights":[0.253,0.213,0.212,0.167,0.156]},"hash":"f83179594a6e6ed4","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+263	1	1	van-gogh-view-of-arles-flowering-orchards.jpg	image	2560	2003	1325306	\N	\N	2026-11-09 13:07:19	2020-01-17 06:26:42	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#959e9c","grid":[["#a4a2a5","#a6a4a5","#9fa1a0","#979a9f"],["#7f8c88","#8d9c98","#7e8b8a","#768483"],["#6d7570","#707f6d","#606a65","#656d6c"]],"palette":["#959e9c","#738077","#525f5d","#c2c2c0","#2f3941"],"luminance":[[[0.13,0.631],[0.139,0.62],[0.108,0.634],[0.15,0.551]],[[0.071,0.422],[0.127,0.473],[0.072,0.404],[0.07,0.35]],[[0.065,0.33],[0.055,0.353],[0.026,0.318],[0.036,0.319]]],"weights":[0.312,0.243,0.184,0.146,0.116]},"hash":"cccccceccc8cae8c","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+264	1	1	van-gogh-wheat-field-with-cypresses.jpg	image	2560	2014	1683151	\N	\N	2026-11-09 13:05:46	2020-01-17 06:26:54	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#8b7c38","grid":[["#b9bdc2","#bcc5cf","#acc0cd","#a7b9bf"],["#9faeb0","#a4b1b3","#a2adb0","#5e6c70"],["#9a8347","#937e38","#937b32","#757030"]],"palette":["#8b7c38","#a8b8be","#d3d7d3","#213625","#7998b1"],"luminance":[[[0.297,0.734],[0.35,0.73],[0.348,0.677],[0.031,0.75]],[[0.205,0.535],[0.141,0.657],[0.027,0.794],[0.005,0.474]],[[0.122,0.363],[0.105,0.335],[0.07,0.369],[0.045,0.291]]],"weights":[0.3,0.249,0.199,0.139,0.113]},"hash":"f291cd7921615833","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+278	1	62	van-gogh-self-portrait.jpg	image	2025	2560	1337061	\N	\N	2026-11-09 13:09:42	2020-01-17 08:05:39	2026-11-09 13:15:33	\N	image/jpeg	f	\N	{"colors":{"dominant":"#2f4740","grid":[["#284841","#756d53","#3b4039"],["#304840","#a6845e","#5e4b3b"],["#2d4b44","#7b5a44","#423933"],["#414942","#463d36","#4c3f34"]],"palette":["#2f4740","#30302f","#684f39","#947150","#c0a679"],"luminance":[[[0.039,0.073],[0.034,0.455],[0.022,0.096]],[[0.039,0.08],[0.097,0.425],[0.021,0.192]],[[0.046,0.075],[0.029,0.204],[0.02,0.074]],[[0.034,0.089],[0.023,0.08],[0.033,0.078]]],"weights":[0.366,0.325,0.162,0.086,0.062]},"hash":"1138787030991619","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+287	1	62	adolph-tidemand-hans-gude-bridal-procession-on-the-hardangerfjord.jpg	image	2560	1830	859855	\N	\N	2026-11-09 13:10:18	2020-01-17 08:24:23	2026-11-09 13:15:33	879	image/jpeg	f	\N	{"colors":{"dominant":"#3d3c2d","grid":[["#6a8b9b","#7896a0","#7f99a1","#768f98"],["#444745","#607078","#909a9a","#76736b"],["#3a3d2c","#363523","#404134","#2d2112"]],"palette":["#3d3c2d","#658999","#9ca9a8","#231d11","#546367"],"luminance":[[[0.142,0.321],[0.185,0.394],[0.176,0.385],[0.158,0.348]],[[0.023,0.118],[0.046,0.39],[0.104,0.464],[0.016,0.446]],[[0.026,0.062],[0.008,0.06],[0.007,0.123],[0.005,0.032]]],"weights":[0.26,0.219,0.202,0.172,0.147]},"hash":"dcb8a0fc7c309852","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+288	1	1	exhibitions-current.jpg	image	2198	1589	1508540	0.5153;0.4530	\N	2026-11-06 00:43:19	2020-01-17 08:29:52	2026-11-09 13:15:31	\N	image/jpeg	f	\N	{"colors":{"dominant":"#352f16","grid":[["#a8b2b7","#a9b0af","#6b706c","#7a7e79"],["#a2a49d","#9e9985","#8c8363","#807958"],["#433713","#564815","#5c4f1d","#473d15"]],"palette":["#352f16","#9ea39e","#504823","#c7c8bc","#776f47"],"luminance":[[[0.362,0.511],[0.303,0.617],[0.02,0.344],[0.037,0.381]],[[0.037,0.643],[0.037,0.613],[0.029,0.555],[0.041,0.447]],[[0.017,0.07],[0.025,0.139],[0.026,0.17],[0.02,0.094]]],"weights":[0.268,0.222,0.212,0.155,0.143]},"hash":"2666c58cf03cf074","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+289	1	1	exhibitions-upcoming.jpg	image	1762	1362	946538	\N	\N	2026-11-06 00:43:19	2020-01-17 08:34:10	2026-11-09 13:15:34	\N	image/jpeg	f	\N	{"colors":{"dominant":"#687a7b","grid":[["#938e8a","#87908e","#657a7b","#677675"],["#7b6a5f","#5f605d","#6c6e6b","#7b5843"],["#70543b","#614c33","#7b5b38","#5a3d27"]],"palette":["#687a7b","#5d4530","#9a978f","#372c22","#88603f"],"luminance":[[[0.064,0.389],[0.215,0.343],[0.128,0.236],[0.129,0.209]],[[0.042,0.366],[0.02,0.256],[0.039,0.249],[0.041,0.216]],[[0.024,0.223],[0.025,0.159],[0.045,0.212],[0.013,0.121]]],"weights":[0.252,0.205,0.191,0.186,0.165]},"hash":"838391993b147478","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+32	1	62	delaunay-circular-forms.jpg	image	2560	1557	1340325	\N	\N	2026-11-09 13:08:22	2019-12-30 07:12:24	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#b4ac72","grid":[["#7f7a7e","#887e7c","#918d50","#93805e"],["#777582","#96968a","#8f8a61","#a8a174"],["#8e8b7a","#88847b","#796953","#8c886e"]],"palette":["#b4ac72","#8b8b6c","#676f83","#3f4559","#884227"],"luminance":[[[0.056,0.53],[0.076,0.374],[0.085,0.394],[0.081,0.376]],[[0.071,0.334],[0.134,0.478],[0.042,0.45],[0.154,0.495]],[[0.098,0.367],[0.114,0.404],[0.056,0.288],[0.104,0.409]]],"weights":[0.282,0.276,0.23,0.124,0.088]},"hash":"d39595d676d7d353","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+330	1	4	veronica.jpg	image	500	500	37398	\N	\N	2026-11-06 00:43:19	2020-01-18 00:43:21	2026-11-09 13:15:33	\N	image/jpeg	f	\N	{"colors":{"dominant":"#d6d3d0","grid":[["#d4d4d4","#9a9491","#767577","#c5c5c6"],["#d4d4d3","#a4938f","#9c8781","#cccac9"],["#b7b9bb","#c7aea4","#bfa093","#bab5b2"]],"palette":["#d6d3d0","#887876","#c0a094","#5a5254","#2f2e38"],"luminance":[[[0.658,0.658],[0.039,0.658],[0.025,0.658],[0.067,0.658]],[[0.658,0.658],[0.033,0.658],[0.022,0.608],[0.203,0.658]],[[0.185,0.658],[0.197,0.658],[0.191,0.602],[0.146,0.659]]],"weights":[0.541,0.154,0.119,0.095,0.091]},"hash":"0e0f131b16474f75","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+355	1	1	social-share-dark.png	image	1200	630	40566	\N	\N	2026-11-06 00:43:19	2020-01-18 09:02:57	2026-11-09 13:15:32	\N	image/png	f	\N	{"colors":{"dominant":"#c9c9c9","grid":[["#000000","#000000","#000000","#000000"],["#3b3b3b","#4f4f4f","#4d4d4d","#2f2f2f"],["#000000","#000000","#000000","#000000"]],"palette":["#000000","#c9c9c9","#808080","#1c1c1c","#4c4c4c"],"luminance":[[[0,0],[0,0],[0,0],[0,0]],[[0,0.162],[0,0.35],[0,0.323],[0,0.023]],[[0,0],[0,0],[0,0],[0,0]]],"weights":[0.928,0.022,0.021,0.018,0.012]},"hash":"000000ecc8000000","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+356	1	1	social-share.png	image	1200	630	40850	\N	\N	2026-11-06 00:43:19	2020-01-18 09:04:51	2026-11-09 13:15:33	\N	image/png	f	\N	{"colors":{"dominant":"#353535","grid":[["#ffffff","#ffffff","#ffffff","#ffffff"],["#f1f1f1","#e6e6e6","#ebebeb","#f6f6f6"],["#ffffff","#ffffff","#ffffff","#ffffff"]],"palette":["#ffffff","#353535","#7e7e7e","#dcdcdc","#b0b0b0"],"luminance":[[[1,1],[1,1],[1,1],[1,1]],[[0.275,1],[0.115,1],[0.13,1],[0.668,1]],[[1,1],[1,1],[1,1],[1,1]]],"weights":[0.932,0.022,0.021,0.015,0.012]},"hash":"0000001337000000","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+378	1	1	palace-museum-china.jpg	image	2560	1707	1191597	\N	\N	2026-11-09 13:06:26	2020-01-23 11:50:29	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#252323","grid":[["#4f4e4f","#584b49","#5f5250","#575455"],["#5c5a5c","#66514c","#73615c","#6f6a6b"],["#4b4a4b","#514b4a","#665c58","#615d5d"]],"palette":["#252323","#413836","#635551","#897c79","#b2aaa9"],"luminance":[[[0.013,0.251],[0.014,0.185],[0.014,0.238],[0.012,0.337]],[[0.014,0.338],[0.022,0.219],[0.022,0.371],[0.013,0.478]],[[0.012,0.227],[0.013,0.201],[0.013,0.32],[0.013,0.412]]],"weights":[0.429,0.193,0.157,0.126,0.095]},"hash":"71716d4545693379","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+379	1	62	prometheus-bound-and-the-oceanids.jpg	image	768	959	123315	\N	\N	2026-11-06 00:43:19	2020-01-23 11:50:30	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#322b28","grid":[["#191615","#191514","#171211"],["#211f20","#565758","#2d2d2f"],["#353333","#585a5c","#34373a"],["#434446","#5e6266","#4d5457"]],"palette":["#181414","#322b28","#4d4d4f","#6d7277","#949fa4"],"luminance":[[[0.007,0.012],[0.006,0.007],[0.006,0.007]],[[0.009,0.022],[0.008,0.291],[0.006,0.081]],[[0.006,0.094],[0.01,0.317],[0.006,0.146]],[[0.005,0.218],[0.013,0.33],[0.006,0.318]]],"weights":[0.642,0.137,0.087,0.068,0.067]},"hash":"0512757971d8d8dc","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+38	1	62	the-course-of-empire-consummation.jpg	image	1600	850	686260	\N	\N	2026-11-06 00:43:19	2019-12-30 08:07:52	2026-11-09 13:15:33	\N	image/jpeg	f	\N	{"colors":{"dominant":"#cbbcb4","grid":[["#b5a195","#c2b6b7","#c8bcbb","#c6b7b1"],["#a4805f","#b99b7c","#c5ae9b","#a78d76"],["#9f764d","#9b734c","#6d4b2e","#664526"]],"palette":["#cbbcb4","#99714b","#764e2b","#b5936e","#4c2d12"],"luminance":[[[0.216,0.52],[0.44,0.526],[0.464,0.562],[0.192,0.586]],[[0.108,0.441],[0.139,0.548],[0.198,0.592],[0.076,0.596]],[[0.063,0.397],[0.074,0.371],[0.022,0.165],[0.03,0.117]]],"weights":[0.402,0.203,0.175,0.136,0.083]},"hash":"7efafad8d8c8d5a7","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+380	1	1	europa-interior-main-stair.jpg	image	2560	1919	424992	\N	\N	2026-11-09 13:06:02	2020-01-23 11:50:31	2026-11-09 13:15:32	879	image/jpeg	f	\N	{"colors":{"dominant":"#dfdfdf","grid":[["#cecece","#cccccc","#c4c4c4","#c3c3c3"],["#bbbbbb","#bababa","#bebebe","#b1b1b1"],["#b8b8b8","#afafaf","#adadad","#b5b5b5"]],"palette":["#dfdfdf","#cfcfcf","#a0a0a0","#424242","#6c6c6c"],"luminance":[[[0.269,0.784],[0.182,0.807],[0.176,0.761],[0.049,0.768]],[[0.06,0.807],[0.067,0.768],[0.089,0.753],[0.05,0.738]],[[0.056,0.791],[0.054,0.738],[0.054,0.716],[0.089,0.738]]],"weights":[0.339,0.291,0.137,0.13,0.103]},"hash":"2a66521be026cc73","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+381	1	1	steve-johnson-abstract-painting.jpg	image	2560	1847	1032306	\N	\N	2026-11-09 13:07:26	2020-01-23 11:50:34	2026-11-09 13:15:32	879	image/jpeg	f	\N	{"colors":{"dominant":"#e7381b","grid":[["#ac9886","#a19ca4","#7da2a1","#b8838d"],["#e98c5d","#e7c369","#d48f48","#bfa696"],["#df706f","#d2787a","#cb7b82","#dfa65a"]],"palette":["#e7381b","#dcdce1","#2e3644","#efd220","#2c898d"],"luminance":[[[0.033,0.781],[0.034,0.816],[0.036,0.836],[0.042,0.826]],[[0.172,0.752],[0.22,0.76],[0.04,0.745],[0.031,0.844]],[[0.083,0.769],[0.022,0.76],[0.142,0.709],[0.154,0.755]]],"weights":[0.356,0.201,0.159,0.157,0.127]},"hash":"71535351d3973632","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+382	1	1	europa-interior-pavilion.jpg	image	1707	2560	845217	\N	\N	2026-11-09 13:04:24	2020-01-23 11:50:49	2026-11-09 13:15:31	879	image/jpeg	f	\N	{"colors":{"dominant":"#e7e5e0","grid":[["#d2d1cd","#dfdfdb","#d7d5d1"],["#b1afac","#b7b4b1","#b5b3af"],["#c2c0bc","#c7c1be","#a3a09c"],["#dcd8d4","#dfdcd7","#c5c2be"]],"palette":["#e7e5e0","#c9c5c1","#9f9d9a","#686967","#2b2f30"],"luminance":[[[0.35,0.911],[0.478,0.934],[0.433,0.885]],[[0.12,0.718],[0.022,0.778],[0.123,0.698]],[[0.069,0.797],[0.103,0.77],[0.053,0.628]],[[0.411,0.825],[0.446,0.825],[0.14,0.77]]],"weights":[0.424,0.301,0.136,0.085,0.054]},"hash":"d0f0f0e4c4a064eb","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+383	1	1	europa-interior-gallery-north.jpg	image	2560	1920	429817	\N	\N	2026-11-09 13:04:35	2020-01-23 11:50:53	2026-11-09 13:15:31	\N	image/jpeg	f	\N	{"colors":{"dominant":"#aca6a7","grid":[["#aba4a6","#aba4a6","#a7a2a3","#a29f9f"],["#a8a09f","#bfc0c0","#bdbfbf","#acadab"],["#a69d99","#a5a09d","#a09d99","#959189"]],"palette":["#aca6a7","#9c9691","#c6c7c7","#837d76","#493e40"],"luminance":[[[0.299,0.446],[0.353,0.411],[0.341,0.403],[0.305,0.387]],[[0.101,0.558],[0.346,0.656],[0.291,0.656],[0.271,0.613]],[[0.273,0.452],[0.3,0.453],[0.281,0.457],[0.236,0.37]]],"weights":[0.415,0.293,0.203,0.073,0.016]},"hash":"4063c5d5d5554541","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+48	1	62	vassily-kandinsky-on-white-ii.jpg	image	562	600	144579	\N	\N	2026-11-06 00:43:19	2019-12-30 20:38:17	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#e9e6de","grid":[["#e7e2d2","#dcd4cb","#e8e3db"],["#bfb4a7","#878072","#c7c2bd"],["#d3d2cb","#857565","#ccc8c3"],["#d8d5ce","#d9d1c5","#d4d2cb"]],"palette":["#e9e6de","#594841","#957961","#c3b793","#181818"],"luminance":[[[0.489,0.844],[0.165,0.833],[0.707,0.837]],[[0.016,0.854],[0.004,0.725],[0.059,0.835]],[[0.068,0.842],[0.026,0.568],[0.078,0.817]],[[0.195,0.807],[0.237,0.786],[0.246,0.775]]],"weights":[0.634,0.143,0.078,0.077,0.068]},"hash":"46252b2d1f2f6941","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+613	1	1	europa-interior-mezzanine.jpg	image	2560	1707	723457	\N	\N	2026-11-09 13:10:56	2020-01-25 11:57:14	2026-11-09 13:15:33	879	image/jpeg	f	\N	{"colors":{"dominant":"#b7b8b7","grid":[["#b2aea8","#beb9b4","#c0bab4","#b7b2ad"],["#beada4","#c8b9b0","#cdbdb3","#beaa9f"],["#9ba7ad","#b2bec5","#b4bfc6","#a1abb1"]],"palette":["#b7b8b7","#d1d1d0","#a7998f","#867365","#372f2a"],"luminance":[[[0.189,0.65],[0.233,0.661],[0.23,0.677],[0.23,0.67]],[[0.209,0.7],[0.217,0.708],[0.253,0.728],[0.043,0.708]],[[0.173,0.548],[0.35,0.657],[0.358,0.661],[0.187,0.554]]],"weights":[0.343,0.325,0.207,0.104,0.021]},"hash":"cce8aaaaa8e8e8f0","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+614	1	1	europa-interior-gallery-south.jpg	image	2560	1709	440114	\N	\N	2026-11-09 13:05:16	2020-01-25 11:57:18	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#bbb9b5","grid":[["#afaeaa","#bcbbb5","#bcbbb4","#a7a59f"],["#cecdcb","#dbdad7","#dddcda","#c3bfbb"],["#949391","#92918e","#93928f","#8b8a86"]],"palette":["#bbb9b5","#dad9d6","#989690","#696863","#1d1d1f"],"luminance":[[[0.279,0.54],[0.291,0.742],[0.288,0.683],[0.243,0.491]],[[0.526,0.683],[0.572,0.792],[0.63,0.8],[0.393,0.645]],[[0.121,0.568],[0.035,0.497],[0.037,0.45],[0.096,0.486]]],"weights":[0.318,0.308,0.217,0.138,0.02]},"hash":"4d2ab27068e8e9a8","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+66	1	1	europa-interior-courtyard.jpg	image	2560	1707	723457	\N	\N	2026-11-09 13:11:12	2020-01-08 22:33:41	2026-11-09 13:15:33	879	image/jpeg	f	\N	{"colors":{"dominant":"#b7b8b7","grid":[["#b2aea8","#beb9b4","#c0bab4","#b7b2ad"],["#beada4","#c8b9b0","#cdbdb3","#beaa9f"],["#9ba7ad","#b2bec5","#b4bfc6","#a1abb1"]],"palette":["#b7b8b7","#d1d1d0","#a7998f","#867365","#372f2a"],"luminance":[[[0.189,0.65],[0.233,0.661],[0.23,0.677],[0.23,0.67]],[[0.209,0.7],[0.217,0.708],[0.253,0.728],[0.043,0.708]],[[0.173,0.548],[0.35,0.657],[0.358,0.661],[0.187,0.554]]],"weights":[0.343,0.325,0.207,0.104,0.021]},"hash":"cce8aaaaa8e8e8f0","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+689	1	62	kandinsky-landscape-with-factory-chimney.jpg	image	1920	1545	1333762	\N	\N	2026-11-06 00:43:19	2020-02-17 16:08:23	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#94847a","grid":[["#968888","#8a8781","#7f6c6b","#948374"],["#867868","#575b59","#453547","#7c6154"],["#998d64","#5f735d","#67685b","#8b7a6d"]],"palette":["#94847a","#444543","#b1a883","#2b2a31","#6c6565"],"luminance":[[[0.116,0.384],[0.093,0.371],[0.025,0.322],[0.047,0.458]],[[0.04,0.393],[0.024,0.224],[0.014,0.098],[0.017,0.356]],[[0.02,0.436],[0.041,0.362],[0.033,0.281],[0.027,0.444]]],"weights":[0.238,0.216,0.21,0.181,0.155]},"hash":"7247224682834b32","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+694	1	62	kandinsky-study-for-improvisation.jpg	image	1920	1934	846411	\N	\N	2026-11-06 00:43:19	2020-02-17 16:11:35	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#9a7555","grid":[["#8e7162","#917d77","#958765"],["#8d654b","#86656b","#736a5b"],["#706751","#84595c","#785b54"],["#645667","#937d74","#806a69"]],"palette":["#9a7555","#834d48","#4b494c","#5a6779","#b1a486"],"luminance":[[[0.082,0.343],[0.069,0.448],[0.11,0.359]],[[0.084,0.222],[0.059,0.281],[0.068,0.299]],[[0.062,0.236],[0.065,0.19],[0.069,0.236]],[[0.055,0.157],[0.062,0.565],[0.059,0.27]]],"weights":[0.242,0.236,0.23,0.153,0.14]},"hash":"97b35d189a933233","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+698	1	62	kandinsky-color-study-squares-concentric-circles.jpg	image	796	600	237003	\N	\N	2026-11-06 00:43:19	2020-02-17 16:13:20	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#52525f","grid":[["#bc8f6e","#aa896a","#a97d65","#8d694c"],["#a98161","#9a7f64","#c58943","#a77d6c"],["#a27666","#97606d","#ca7258","#956f65"]],"palette":["#52525f","#d6b369","#da5d2b","#788580","#a03d30"],"luminance":[[[0.066,0.61],[0.083,0.49],[0.055,0.525],[0.056,0.393]],[[0.091,0.545],[0.105,0.419],[0.05,0.547],[0.073,0.481]],[[0.11,0.395],[0.074,0.258],[0.103,0.483],[0.084,0.393]]],"weights":[0.258,0.234,0.191,0.184,0.132]},"hash":"50519199b519adad","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+702	1	62	vassily-kandinsky-houses-in-munich.jpg	image	586	473	40447	0.4744;0.8658	\N	2026-11-06 00:43:19	2020-02-17 16:14:23	2026-11-09 13:15:32	\N	image/jpeg	f	\N	{"colors":{"dominant":"#48473c","grid":[["#8c5237","#ac7b36","#9e754c","#a87c54"],["#88522b","#a17d2f","#525241","#655b3f"],["#696247","#6b705a","#6e6d5a","#645f4e"]],"palette":["#48473c","#686b3f","#c19d5e","#21201e","#b0663d"],"luminance":[[[0.009,0.224],[0.018,0.501],[0.03,0.384],[0.065,0.364]],[[0.025,0.218],[0.017,0.44],[0.006,0.221],[0.021,0.247]],[[0.028,0.219],[0.029,0.341],[0.028,0.387],[0.021,0.283]]],"weights":[0.251,0.225,0.199,0.162,0.162]},"hash":"7c66e664e661d9d2","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+90	1	1	europa-statue-garden.jpg	image	2560	1707	716442	\N	\N	2026-11-09 13:11:37	2020-01-09 07:04:53	2026-11-09 13:15:33	\N	image/jpeg	f	\N	{"colors":{"dominant":"#a49a9a","grid":[["#c8c9ce","#c9cdce","#ced2d4","#c2c4ca"],["#6b7f98","#908d8d","#848990","#6a7d96"],["#84797b","#a0908f","#9e9091","#787175"]],"palette":["#a49a9a","#d2d4d7","#69778a","#4a4c54","#282225"],"luminance":[[[0.255,0.769],[0.365,0.824],[0.432,0.836],[0.202,0.739]],[[0.107,0.343],[0.028,0.543],[0.029,0.524],[0.119,0.329]],[[0.044,0.34],[0.175,0.382],[0.191,0.387],[0.051,0.304]]],"weights":[0.309,0.291,0.276,0.09,0.035]},"hash":"618accddd058cce8","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+94	1	1	dresden-war-triptych-quiet-contemplation.jpg	image	934	563	120138	\N	\N	2026-11-06 00:43:19	2020-01-09 07:05:43	2026-11-09 13:15:33	\N	image/jpeg	f	\N	{"colors":{"dominant":"#252426","grid":[["#464043","#88847e","#6d6768","#393539"],["#4a4745","#7d7264","#7c6d60","#474038"],["#242323","#38302d","#382f2c","#242222"]],"palette":["#252426","#554c4d","#3d3637","#8c7c71","#c9c0ac"],"luminance":[[[0.018,0.104],[0.063,0.636],[0.059,0.313],[0.017,0.055]],[[0.017,0.194],[0.033,0.49],[0.032,0.406],[0.016,0.125]],[[0.012,0.02],[0.015,0.057],[0.015,0.055],[0.011,0.02]]],"weights":[0.461,0.203,0.186,0.089,0.061]},"hash":"f0e0d0d4d8c8f0f0","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
+98	1	1	europa-pavilion-facade.jpg	image	1562	1181	313117	\N	\N	2026-11-06 00:43:19	2020-01-09 07:06:23	2026-11-09 13:15:34	\N	image/jpeg	f	\N	{"colors":{"dominant":"#d1cdc6","grid":[["#bec0c3","#d2d4d7","#d2d3d5","#bdbbb7"],["#ccd0d2","#dcdad6","#ddd5c8","#cfc5b7"],["#b3aca1","#cfc7bb","#d3cbbe","#b4aca0"]],"palette":["#d1cdc6","#beb8b0","#e0e1df","#a59c92","#60554c"],"luminance":[[[0.359,0.694],[0.477,0.816],[0.476,0.796],[0.366,0.614]],[[0.451,0.783],[0.553,0.856],[0.571,0.75],[0.453,0.67]],[[0.252,0.563],[0.428,0.718],[0.498,0.706],[0.087,0.597]]],"weights":[0.358,0.27,0.252,0.104,0.017]},"hash":"f0f0f0e0d8f0f9f8","metadata":{"title":null,"description":null,"altText":null,"creator":null,"credit":null,"copyright":null,"keywords":[],"dateTaken":null,"camera":null,"latitude":null,"longitude":null,"city":null,"state":null,"country":null,"altTextTranslations":[]},"type":null,"keywords":null,"text":null}
 \.
 
 
@@ -3961,11 +3961,11 @@ COPY public.drafts (id, "canonicalId", "creatorId", name, notes, "trackChanges",
 --
 
 COPY public.elements (id, "draftId", "revisionId", "fieldLayoutId", type, enabled, archived, "dateCreated", "dateUpdated", "dateDeleted", uid, "canonicalId", "dateLastMerged", "deletedWithOwner") FROM stdin;
-1	\N	\N	4	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2019-11-25 23:37:05	2020-01-18 09:00:49	\N	232093d0-d6d3-4491-ad20-24a176b70c52	\N	\N	\N
+1	\N	\N	4	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2019-11-25 23:37:05	2026-12-02 17:16:11	\N	232093d0-d6d3-4491-ad20-24a176b70c52	\N	\N	\N
 102	\N	\N	1	CraftCms\\Cms\\Asset\\Elements\\Asset	t	f	2020-01-09 07:08:12	2026-11-09 13:15:32	\N	d41bd2a5-3ec6-461a-8a59-e832f51bcc04	\N	\N	\N
 103	\N	\N	14	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2020-01-09 07:08:36	2025-09-02 12:09:15	\N	82276269-aa71-4056-9daf-b845dc249917	\N	\N	\N
-11	\N	\N	2	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2019-11-30 06:24:52	2020-01-18 09:00:49	\N	8f79f1fb-80ca-421a-a953-02a380afff2c	\N	\N	\N
-119	\N	\N	5	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2020-01-09 07:18:38	2020-01-18 09:00:49	\N	64cd7e8c-30e4-4832-b20c-138c10b15e46	\N	\N	\N
+11	\N	\N	2	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2019-11-30 06:24:52	2026-12-02 17:16:11	\N	8f79f1fb-80ca-421a-a953-02a380afff2c	\N	\N	\N
+119	\N	\N	5	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2020-01-09 07:18:38	2026-12-02 17:16:10	\N	64cd7e8c-30e4-4832-b20c-138c10b15e46	\N	\N	\N
 13134	\N	\N	\N	CraftCms\\Cms\\User\\Elements\\User	t	f	2022-03-04 01:20:55	2026-11-05 22:05:44	\N	6172e52c-c461-4bee-8c49-55fc6bdb63d0	\N	\N	\N
 17	\N	\N	1	CraftCms\\Cms\\Asset\\Elements\\Asset	t	f	2019-11-30 07:39:55	2026-11-09 13:15:32	\N	50d2b399-5861-4275-aee0-067c7b9c4d0b	\N	\N	\N
 18	\N	\N	3	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2019-11-30 07:40:13	2024-02-07 21:56:26	\N	de770f72-8ffa-4965-aeb5-92ece0ddf984	\N	\N	\N
@@ -4071,7 +4071,7 @@ COPY public.elements (id, "draftId", "revisionId", "fieldLayoutId", type, enable
 234	\N	\N	19	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2020-01-17 00:06:47	2024-02-07 21:56:26	\N	0fc600bf-ded9-431a-bf7c-c2d0f205264b	\N	\N	\N
 235	\N	\N	20	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2020-01-17 00:06:47	2025-11-20 23:54:48	\N	2453d487-96f9-4a57-93f6-be4ff5c3e544	\N	\N	\N
 236	\N	\N	5	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2020-01-17 00:06:47	2025-11-20 23:54:48	\N	429df9a1-1cfa-4d5b-9f8d-93d282199723	\N	\N	\N
-25	\N	\N	5	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2019-12-30 06:52:35	2020-01-18 00:32:15	\N	83b64f33-d665-4e2b-b566-d9499c8ee8ee	\N	\N	\N
+25	\N	\N	5	CraftCms\\Cms\\Entry\\Elements\\Entry	t	f	2019-12-30 06:52:35	2026-12-02 17:16:10	\N	83b64f33-d665-4e2b-b566-d9499c8ee8ee	\N	\N	\N
 262	\N	\N	1	CraftCms\\Cms\\Asset\\Elements\\Asset	t	f	2020-01-17 06:26:29	2026-11-09 13:15:33	\N	6375a688-3290-4abb-ab23-2d60766dfdfa	\N	\N	\N
 263	\N	\N	1	CraftCms\\Cms\\Asset\\Elements\\Asset	t	f	2020-01-17 06:26:36	2026-11-09 13:15:32	\N	f4bc2f65-27f6-496d-bb94-371b329f7bfb	\N	\N	\N
 264	\N	\N	1	CraftCms\\Cms\\Asset\\Elements\\Asset	t	f	2020-01-17 06:26:44	2026-11-09 13:15:32	\N	35c27a3e-8db4-412a-8193-632880e4f2c9	\N	\N	\N
@@ -4302,8 +4302,8 @@ COPY public.elements_sites (id, "elementId", "siteId", slug, uri, enabled, "date
 1	1	1	home	__home__	t	2019-11-25 23:37:05	2026-11-09 15:11:04	55806ab1-3d84-4293-9448-5e662e2cfee1	Home	{"466f81a5-985f-49bd-9b5d-dddb9b387404": [18, 39, 8, 49], "56b8cad3-9e11-4ed2-97df-9d4f36987e99": "The Museum for Euro Art"}
 102	102	1	\N	\N	t	2020-01-09 07:08:12	2024-02-07 02:08:57	e4eb7aeb-de8e-42ff-b3a4-15286636d9fe	Admiration	{"31c9ee1b-2972-4e0e-8996-72fce12f51e7": "Iean Dooley, https://unsplash.com/@sadswim"}
 103	103	1	colors	news/colors	t	2020-01-09 07:08:36	2025-11-25 22:09:08	64e6265d-d16f-4074-a7e1-da0aac28b602	Colors	{"5b0bca29-968a-4bba-b621-dd839742da31": [102], "81699a5d-8d5f-4e26-8301-0c3da3d53770": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.", "871a3951-38e5-44cc-8b2a-ef805ab21cd4": [87]}
-11	11	1	\N	\N	t	2019-11-30 06:24:52	2026-11-09 15:11:04	e01e22a5-9cf0-474e-912a-fa75e234b62c	\N	{"c48002d6-a933-4e50-9036-a2749de05ae3": "whiteText", "f2f6cc8c-4b5e-408c-96cb-402677285f65": [95]}
-119	119	1	\N	\N	t	2020-01-09 07:18:38	2026-11-09 15:11:04	4f99add5-a058-425b-8d46-25615d8b63c7	\N	{"24d017d2-0892-4d77-8e37-8e6bb2a7141f": "", "33eca5a4-b557-4128-8cc8-02c375be3778": "", "9f3861bd-a0ce-4e70-a654-6b532f640ca6": [91, 103, 99, 95], "b07a2cc5-1456-407e-9226-bf0cad7d11d6": "Latest News", "b8be8189-563c-449a-a7cf-bc40d8cc6421": []}
+11	11	1	\N	\N	t	2019-11-30 06:24:52	2026-12-02 09:16:11	e01e22a5-9cf0-474e-912a-fa75e234b62c	\N	{"c48002d6-a933-4e50-9036-a2749de05ae3": "light", "f2f6cc8c-4b5e-408c-96cb-402677285f65": [95]}
+119	119	1	\N	\N	t	2020-01-09 07:18:38	2026-12-02 09:16:10	4f99add5-a058-425b-8d46-25615d8b63c7	\N	{"24d017d2-0892-4d77-8e37-8e6bb2a7141f": "normal", "33eca5a4-b557-4128-8cc8-02c375be3778": "light", "9f3861bd-a0ce-4e70-a654-6b532f640ca6": [91, 103, 99, 95], "b07a2cc5-1456-407e-9226-bf0cad7d11d6": "Latest News", "b1afca2d-37ef-4251-89f5-b9c770b763ef": "entries", "b8be8189-563c-449a-a7cf-bc40d8cc6421": []}
 13222	13134	1	\N	\N	t	2022-03-04 01:20:55	2022-03-04 01:20:55	ccae37ba-260b-4f47-a70f-0564a1eb2061	\N	\N
 17	17	1	\N	\N	t	2019-11-30 07:39:55	2024-02-07 00:21:09	af3d5e4c-0e47-4299-8151-59c4be769a4e	Wheatfield Under Thunderclouds	{"d67bb30f-1456-486a-991d-618c2abe2c36": "\\"Wheatfield Under Thunderclouds\\" — 1890, Vincent Van Gogh"}
 18	18	1	van-gogh	exhibitions/van-gogh	t	2019-11-30 07:40:13	2025-11-21 00:54:25	ec33064f-4f71-4ceb-a8d4-5d3b13dca017	Van Gogh	{"4b63be30-ad78-40ae-8311-91edf2ea3129": "Winter 2024", "85c4431d-c47e-4f71-be6f-822a361ea08f": [23], "c1e44ddd-f9f9-42fe-bbf2-654ad6b558fe": {"date": "2024-09-01 07:00:00"}, "cc2af75e-98d0-4a88-a3ca-89ab4cd92476": {"date": "2024-12-31 08:00:00"}}
@@ -4409,7 +4409,7 @@ COPY public.elements_sites (id, "elementId", "siteId", slug, uri, enabled, "date
 234	234	1	__temp_yrhalnippqznioiynasjmhkiioehbozhsrac	\N	t	2020-01-17 00:06:47	2025-11-20 23:54:48	7001a98d-76ae-483b-9b35-00f91b60bacb	\N	{"4f463e9b-a0ae-4024-bb4d-e5427ca3a1e8": "full", "691cb210-126a-4a63-a5bb-ebe3e414160d": true, "88b22500-1a2a-4744-be8c-2e6020bb4cdf": "<h4>Sed eiusmod tempor encodidunt ut labore lore magna aliqua. Ut enim ad minim veniam, quisism nostrud aese exercitation ullamco commodom consequat duis aute irure dolore prehenderit.</h4><p>Consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim aden minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea modo consequat reprehenderit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><craft-entry data-entry-id=\\"207133\\"> </craft-entry><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>", "a23485b0-fc56-44e9-870e-51520b2e3073": "narrow"}
 235	235	1	__temp_bhndcernmzzzwxdhmeirorzefgozkrwqznps	\N	t	2020-01-17 00:06:47	2025-11-20 23:54:48	dceb6fd6-0921-4e72-89a1-c5c966142aad	\N	{"1723daa2-1605-463e-bb38-4472e9bcfaf4": "Exhibition Location", "37e5a668-9ae1-4caf-b8d9-a2335cab28eb": "brochure", "521a42a3-5a35-43b3-9c62-129f039d3229": "Main Building, Floor 4", "82dcbab5-40bc-4e35-b60c-5c82732a9e90": {"type": "entry", "label": "Map", "value": "{entry:56@1:url}"}, "892da9c7-a6ed-4d7c-9e8c-3073f53d5fe2": "narrow"}
 236	236	1	__temp_lesizvjvqtdlwwcmyyciurxozjqxayalidch	\N	t	2020-01-17 00:06:47	2025-11-20 23:54:48	0a26a987-cd96-407a-bf6f-39e7af536d17	\N	{"24d017d2-0892-4d77-8e37-8e6bb2a7141f": "normal", "33eca5a4-b557-4128-8cc8-02c375be3778": "light", "9f3861bd-a0ce-4e70-a654-6b532f640ca6": [18, 8, 49, 39], "b07a2cc5-1456-407e-9226-bf0cad7d11d6": "Related Exhibits", "b1afca2d-37ef-4251-89f5-b9c770b763ef": "entries", "b8be8189-563c-449a-a7cf-bc40d8cc6421": []}
-25	25	1	\N	\N	t	2019-12-30 06:52:35	2026-11-09 15:11:04	66f6dd49-4921-4f17-a734-7174e0b9e18a	\N	{"24d017d2-0892-4d77-8e37-8e6bb2a7141f": "1", "33eca5a4-b557-4128-8cc8-02c375be3778": "", "9f3861bd-a0ce-4e70-a654-6b532f640ca6": [8, 49, 39, 18], "b07a2cc5-1456-407e-9226-bf0cad7d11d6": "Our Exhibits", "b8be8189-563c-449a-a7cf-bc40d8cc6421": []}
+25	25	1	\N	\N	t	2019-12-30 06:52:35	2026-12-02 09:16:10	66f6dd49-4921-4f17-a734-7174e0b9e18a	\N	{"24d017d2-0892-4d77-8e37-8e6bb2a7141f": "normal", "33eca5a4-b557-4128-8cc8-02c375be3778": "light", "9f3861bd-a0ce-4e70-a654-6b532f640ca6": [8, 49, 39, 18], "b07a2cc5-1456-407e-9226-bf0cad7d11d6": "Our Exhibits", "b1afca2d-37ef-4251-89f5-b9c770b763ef": "entries", "b8be8189-563c-449a-a7cf-bc40d8cc6421": []}
 262	262	1	\N	\N	t	2020-01-17 06:26:29	2024-02-07 00:19:22	23abb092-e20a-4d59-9d70-0c28e2413b2e	The Olive Trees	{"d67bb30f-1456-486a-991d-618c2abe2c36": "\\"Olive Trees\\" — 1889, Vincent Van Gogh"}
 263	263	1	\N	\N	t	2020-01-17 06:26:36	2024-02-07 02:29:02	28e1f9ef-b6b2-472f-bf61-83d1e42be1e6	View of Arles, Flowering Orchards	{"d67bb30f-1456-486a-991d-618c2abe2c36": "\\"View of Arles, Flowering Orchards\\" — 1889, Vincent Van Gogh"}
 264	264	1	\N	\N	t	2020-01-17 06:26:44	2024-02-07 04:18:54	e56603fc-30d2-46d2-ad6e-5a2a839525a7	Wheat Field with Cypresses	{"31c9ee1b-2972-4e0e-8996-72fce12f51e7": "Vincent Van Gogh, Google Art Project", "d67bb30f-1456-486a-991d-618c2abe2c36": "\\"Wheat Field with Cypresses\\" — 1889, Vincent Van Gogh"}
@@ -4866,7 +4866,7 @@ COPY public.fields (id, name, handle, context, instructions, searchable, "transl
 43	Link Destination	linkDestination	global	\N	t	none	\N	CraftCms\\Cms\\Field\\Link	{"advancedFields":["target","rel","download"],"fullGraphqlData":false,"maxLength":255,"showLabelField":true,"typeSettings":{"asset":{"sources":["volume:a36fa6aa-4824-448f-82cf-b3086f8582c5","volume:39bbec04-e985-41b5-92c1-2b1aa044796e"],"showUnpermittedVolumes":"","selectionCondition":{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\AssetCondition","conditionRules":{"operator":"and","rules":[{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\ViewableConditionRule","uid":"b8f06609-179a-4c6d-9888-9ffde0c4eb16","value":true},{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\FileTypeConditionRule","uid":"b8cc0d6c-045a-4b72-85d3-9b3da7be5fb5","operator":"in","values":["*"]}]}}},"entry":{"sources":"*","showUnpermittedSections":"","selectionCondition":{"class":"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition","conditionRules":{"operator":"and","rules":[{"class":"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\ViewableConditionRule","uid":"7e0df572-cd9c-490a-93d9-8b8769d2b782","value":true}]}}},"url":{"allowRootRelativeUrls":"1","allowAnchors":"1","allowCustomSchemes":""}},"types":["url","asset","email","entry","tel"]}	2020-01-16 08:59:07	2026-11-09 15:11:18	55c6cb51-defc-4e30-bc18-e524de65b7b7	\N	\N	\N	\N
 44	Link Icon	linkIcon	global	\N	t	none	\N	CraftCms\\Cms\\Field\\Dropdown	{"customOptions":false,"options":[{"label":"None","value":"none","icon":"","color":"","default":"1"},{"label":"Arrow - Left","value":"arrowLeft","icon":"","color":"","default":""},{"label":"Arrow - Right","value":"arrowRight","icon":"","color":"","default":""},{"label":"Arrow - Up","value":"arrowUp","icon":"","color":"","default":""},{"label":"Arrow - Down","value":"arrowDown","icon":"","color":"","default":""},{"label":"Brochure","value":"brochure","icon":"","color":"","default":""},{"label":"Map Pin","value":"mapPin","icon":"","color":"","default":""},{"label":"News","value":"news","icon":"","color":"","default":""}]}	2020-01-16 09:11:53	2025-11-18 22:46:35	42ad64e7-b07b-4601-9e6b-2d21bc0fe5d8	\N	\N	\N	\N
 46	Image Slides	slideImages	global	\N	t	none	\N	CraftCms\\Cms\\Field\\Assets	{"allowSelfRelations":false,"allowSubfolders":false,"allowUploads":true,"branchLimit":null,"defaultPlacement":"end","defaultUploadLocationSource":"volume:a36fa6aa-4824-448f-82cf-b3086f8582c5","defaultUploadLocationSubpath":null,"maintainHierarchy":false,"maxRelations":null,"minRelations":null,"previewMode":"full","restrictLocation":true,"restrictedDefaultUploadSubpath":null,"restrictedLocationSource":"volume:a36fa6aa-4824-448f-82cf-b3086f8582c5","restrictedLocationSubpath":null,"selectionCondition":{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\AssetCondition","conditionRules":{"operator":"and","rules":[{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\ViewableConditionRule","uid":"0e065e84-ab94-4f5e-a0a2-a32095dbf83c","value":true},{"class":"CraftCms\\\\Cms\\\\Asset\\\\Conditions\\\\FileTypeConditionRule","operator":"in","uid":"66d23a46-b3ca-40f9-95ab-2a2ab652664c","values":["image"]}]}},"selectionLabel":null,"showSearchInput":true,"showSiteMenu":true,"showUnpermittedVolumes":false,"sources":"*","targetSiteId":null,"validateRelatedElements":false,"viewMode":"cards-grid"}	2020-01-17 06:19:34	2026-11-09 15:11:18	11b555a2-89cb-434c-a97c-8bf858a76326	\N	\N	\N	\N
-5	Text Color Scheme	textColor	global	\N	f	none	\N	CraftCms\\Cms\\Field\\Dropdown	{"customOptions":false,"options":[{"label":"Dark","value":"dark","icon":"moon-stars","color":"#000000","default":"1"},{"label":"Light","value":"light","icon":"sun","color":"#ffffff","default":""}]}	2019-11-30 06:58:34	2025-11-20 20:18:17	8df6d29d-59a0-44ee-80e5-f69849956547	\N	\N	\N	\N
+5	Text Color Scheme	textColor	global	\N	f	none	\N	CraftCms\\Cms\\Field\\Dropdown	{"customOptions":false,"options":[{"label":"Automatic","value":"automatic","icon":"circle-half-stroke","color":"","default":"1"},{"label":"Dark","value":"dark","icon":"moon-stars","color":"#000000","default":""},{"label":"Light","value":"light","icon":"sun","color":"#ffffff","default":""}]}	2019-11-30 06:58:34	2026-12-02 17:16:09	8df6d29d-59a0-44ee-80e5-f69849956547	\N	\N	\N	\N
 51	Hero Title	heroTitle	global	This page’s canonical title is determined by its section settings. Use this field to override it at the top of the page.	t	none	\N	CraftCms\\Cms\\Field\\PlainText	{"byteLimit":null,"charLimit":null,"code":false,"initialRows":4,"multiline":false,"placeholder":null,"uiMode":"normal"}	2020-01-23 11:46:55	2025-11-24 21:37:09	27881ad3-1379-497a-91a6-d495b2bbc7d1	\N	\N	\N	\N
 52	Image Handling	imageHandling	global	How do you want to treat embedded images?	t	none	\N	CraftCms\\Cms\\Field\\ButtonGroup	{"customOptions":false,"iconsOnly":true,"options":[{"label":"Left","value":"left","icon":"objects-align-left","default":""},{"label":"Full","value":"full","icon":"distribute-spacing-vertical","default":"1"},{"label":"Right","value":"right","icon":"objects-align-right","default":""}]}	2020-01-23 11:46:56	2025-11-18 22:43:31	cdc345f6-dec9-46b7-80b5-6de7918fcdf3	\N	\N	\N	\N
 53	Top Border	topBorder	global	\N	t	none	\N	CraftCms\\Cms\\Field\\Lightswitch	{"default":true,"offLabel":null,"onLabel":null,"showLabelsInCards":false}	2020-01-23 11:46:56	2025-11-20 17:52:54	eb910859-8baf-408a-ae9a-3af97b637806	\N	\N	\N	\N
@@ -4919,6 +4919,162 @@ COPY public.gqltokens (id, name, "accessToken", enabled, "expiryDate", "lastUsed
 --
 
 COPY public.imagehashes ("assetId", band, value) FROM stdin;
+102	0	fcfc
+102	1	fd74
+102	2	1614
+102	3	9456
+17	0	0e07
+17	1	1dad
+17	2	0de3
+17	3	98f9
+190	0	d272
+190	1	1371
+190	2	3335
+190	3	0a0e
+207014	0	5bcf
+207014	1	d4dc
+207014	2	dcb8
+207014	3	70ca
+207015	0	83c2
+207015	1	c200
+207015	2	83e1
+207015	3	d138
+207016	0	41c1
+207016	1	8121
+207016	2	8ed5
+207016	3	b6dc
+207017	0	c3c2
+207017	1	c081
+207017	2	858e
+207017	3	5b35
+211183	0	8c94
+211183	1	b494
+211183	2	94b0
+211183	3	b0b0
+211639	0	ad2e
+211639	1	7766
+211639	2	9d9d
+211639	3	bf0f
+23	0	2b67
+23	1	532f
+23	2	6e23
+23	3	3b1f
+262	0	f831
+262	1	7959
+262	2	4a6e
+262	3	6ed4
+263	0	cccc
+263	1	ccec
+263	2	cc8c
+263	3	ae8c
+264	0	f291
+264	1	cd79
+264	2	2161
+264	3	5833
+278	0	1138
+278	1	7870
+278	2	3099
+278	3	1619
+287	0	dcb8
+287	1	a0fc
+287	2	7c30
+287	3	9852
+288	0	2666
+288	1	c58c
+288	2	f03c
+288	3	f074
+289	0	8383
+289	1	9199
+289	2	3b14
+289	3	7478
+32	0	d395
+32	1	95d6
+32	2	76d7
+32	3	d353
+330	0	0e0f
+330	1	131b
+330	2	1647
+330	3	4f75
+355	0	0000
+355	1	00ec
+355	2	c800
+355	3	0000
+356	0	0000
+356	1	0013
+356	2	3700
+356	3	0000
+378	0	7171
+378	1	6d45
+378	2	4569
+378	3	3379
+379	0	0512
+379	1	7579
+379	2	71d8
+379	3	d8dc
+38	0	7efa
+38	1	fad8
+38	2	d8c8
+38	3	d5a7
+380	0	2a66
+380	1	521b
+380	2	e026
+380	3	cc73
+381	0	7153
+381	1	5351
+381	2	d397
+381	3	3632
+382	0	d0f0
+382	1	f0e4
+382	2	c4a0
+382	3	64eb
+383	0	4063
+383	1	c5d5
+383	2	d555
+383	3	4541
+48	0	4625
+48	1	2b2d
+48	2	1f2f
+48	3	6941
+613	0	cce8
+613	1	aaaa
+613	2	a8e8
+613	3	e8f0
+614	0	4d2a
+614	1	b270
+614	2	68e8
+614	3	e9a8
+66	0	cce8
+66	1	aaaa
+66	2	a8e8
+66	3	e8f0
+689	0	7247
+689	1	2246
+689	2	8283
+689	3	4b32
+694	0	97b3
+694	1	5d18
+694	2	9a93
+694	3	3233
+698	0	5051
+698	1	9199
+698	2	b519
+698	3	adad
+702	0	7c66
+702	1	e664
+702	2	e661
+702	3	d9d2
+90	0	618a
+90	1	ccdd
+90	2	d058
+90	3	cce8
+94	0	f0e0
+94	1	d0d4
+94	2	d8c8
+94	3	f0f0
+98	0	f0f0
+98	1	f0e0
+98	2	d8f0
+98	3	f9f8
 \.
 
 
@@ -4938,7 +5094,7 @@ COPY public.imagetransforms (id, name, handle, mode, "position", width, height, 
 --
 
 COPY public.info (id, version, "schemaVersion", "dateCreated", "dateUpdated", uid, "configVersion") FROM stdin;
-1	6.0.0-beta.1	6.0.0.36	2019-11-25 23:37:04	2026-11-30 18:46:06	b11a290b-ac19-4da8-84ec-fb6620253195	kdkbkzdmhyqv
+1	6.0.0-beta.1	6.0.0.36	2019-11-25 23:37:04	2026-12-02 17:16:09	b11a290b-ac19-4da8-84ec-fb6620253195	gbkawlgscikg
 \.
 
 
@@ -5410,7 +5566,7 @@ ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.6	"italic"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.7	"bulletedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.8	"numberedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.9	"link"
-dateModified	1795033141
+dateModified	1796231399
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.0.defaultSort.0	"dateCreated"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.0.defaultSort.1	"desc"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.0.defaultViewMode	""
@@ -5463,10 +5619,11 @@ elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.3.tableAttributes.1	"kind"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.3.type	"custom"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.defaultSort.0	"postDate"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.defaultSort.1	"desc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.defaultViewMode	""
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.defaultViewMode	"table"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.disabled	true
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.key	"*"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.page	"Entries"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.showBadgeCount	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.0	"status"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.1	"section"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.2	"postDate"
@@ -5480,6 +5637,7 @@ elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.defaultViewMode	"cards"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.disabled	true
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.key	"singles"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.page	"Entries"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.showBadgeCount	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.tableAttributes.0	"dateUpdated"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.tableAttributes.1	"revisionCreator"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.tableAttributes.2	"link"
@@ -5490,74 +5648,84 @@ elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.page	"Entries"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.type	"heading"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.defaultSort.0	"postDate"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.defaultSort.1	"desc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.defaultViewMode	""
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.defaultViewMode	"table"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.disabled	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.key	"section:647de63e-c78e-4d05-b61d-013120b49d5d"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.page	"Entries"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.showBadgeCount	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.tableAttributes.0	"field:4e1408af-3452-4723-828d-1c779542492d"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.tableAttributes.1	"field:547be893-d407-44df-9142-f0ba630ce0cb"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.tableAttributes.2	"field:71424eae-6314-46d2-8aff-8fe8be940860"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.type	"native"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.operator	"in"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.uid	"aa445e89-a60f-41c4-bfef-b5f9cf2bd6a7"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.values.0	"977f4737-eaaa-4d0f-aadb-10251ee1c4ff"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.values.1	"8f6c3046-e9ee-4df9-af84-6dc0199f01da"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.values.2	"9d1ed50c-2239-4171-8b5a-ab121973301f"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.values.3	"0edb3240-3f53-4f13-a789-2bd0b6cae755"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.0.values.4	"8a02b167-35d9-4c71-bc4b-59ee401246e3"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.operator	"and"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.operator	"in"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.uid	"aa445e89-a60f-41c4-bfef-b5f9cf2bd6a7"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.0	"977f4737-eaaa-4d0f-aadb-10251ee1c4ff"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.1	"8f6c3046-e9ee-4df9-af84-6dc0199f01da"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.2	"9d1ed50c-2239-4171-8b5a-ab121973301f"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.3	"0edb3240-3f53-4f13-a789-2bd0b6cae755"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.4	"8a02b167-35d9-4c71-bc4b-59ee401246e3"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.elementType	"CraftCms\\\\Cms\\\\Entry\\\\Elements\\\\Entry"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.fieldContext	"global"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.forQuery	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.defaultSort.0	"title"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.defaultSort.1	"asc"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.defaultViewMode	"cards"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.key	"custom:63fcf928-a2ee-40a8-b65f-8159db404ba9"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.label	"Main"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.page	"Landing Pages"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.tableAttributes	"-"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.tableAttributes.0	"dateUpdated"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.type	"custom"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.0.operator	"in"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.0.uid	"409caec8-2587-4a23-8bd9-3611af8ce672"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.0.values.0	"9b80c4d3-7a27-4bc4-af25-742e6cf5f77a"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.0.values.1	"b39c0003-6393-4175-8698-6edef920f7fd"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.operator	"and"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.operator	"in"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.uid	"409caec8-2587-4a23-8bd9-3611af8ce672"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.values.0	"9b80c4d3-7a27-4bc4-af25-742e6cf5f77a"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.values.1	"b39c0003-6393-4175-8698-6edef920f7fd"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.elementType	"CraftCms\\\\Cms\\\\Entry\\\\Elements\\\\Entry"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.fieldContext	"global"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.forQuery	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.defaultSort.0	"id"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.defaultSort.1	"asc"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.defaultViewMode	"cards"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.key	"custom:675fd404-9708-4dda-9073-80fb3db21ac1"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.label	"Feeds"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.page	"Landing Pages"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.tableAttributes	"-"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.tableAttributes.0	"dateUpdated"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.type	"custom"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.defaultSort.0	"postDate"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.defaultSort.1	"desc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.defaultViewMode	""
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.defaultViewMode	"table"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.disabled	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.key	"section:666bcffb-61d7-43b4-a9f5-8c51c458b356"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.page	"Programming"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.showBadgeCount	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.tableAttributes.0	"postDate"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.tableAttributes.1	"authors"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.tableAttributes.2	"link"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.type	"native"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.defaultSort.0	"structure"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.defaultSort.1	"asc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.defaultViewMode	""
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.defaultViewMode	"structure"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.disabled	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.key	"section:c49dac11-102e-429e-8bcc-5c8d99508dcb"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.page	"Programming"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.showBadgeCount	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.tableAttributes.0	"dateUpdated"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.tableAttributes.1	"link"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.type	"native"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultSort.0	"structure"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultSort.1	"asc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultViewMode	""
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultViewMode	"structure"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.disabled	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.key	"section:3a55adc2-4d73-4e46-bf0b-17ec1b567f8f"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.page	"Taxonomies"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.showBadgeCount	false
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.0	"dateCreated"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.type	"native"
 elementSourcesPages.craft\\elements\\Entry.Entries.icon	"newspaper"
@@ -7993,32 +8161,41 @@ fields.8c274864-9cf0-4ef9-b4bd-88da544515ad.translationKeyFormat	null
 fields.8c274864-9cf0-4ef9-b4bd-88da544515ad.translationMethod	"none"
 fields.8c274864-9cf0-4ef9-b4bd-88da544515ad.type	"CraftCms\\\\Cms\\\\Field\\\\PlainText"
 fields.8c274864-9cf0-4ef9-b4bd-88da544515ad.warning	null
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.columnSuffix	null
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.handle	"textColor"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.instructions	null
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.name	"Text Color Scheme"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.searchable	false
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.customOptions	false
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.0.0	"label"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.0.1	"Dark"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.0.1	"Automatic"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.1.0	"value"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.1.1	"dark"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.1.1	"automatic"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.2.0	"icon"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.2.1	"moon-stars"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.2.1	"circle-half-stroke"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.3.0	"color"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.3.1	"#000000"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.3.1	""
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.4.0	"default"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.0.__assoc__.4.1	"1"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.0.0	"label"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.0.1	"Light"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.0.1	"Dark"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.1.0	"value"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.1.1	"light"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.1.1	"dark"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.2.0	"icon"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.2.1	"sun"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.2.1	"moon-stars"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.3.0	"color"
-fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.3.1	"#ffffff"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.3.1	"#000000"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.4.0	"default"
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.1.__assoc__.4.1	""
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.0.0	"label"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.0.1	"Light"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.1.0	"value"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.1.1	"light"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.2.0	"icon"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.2.1	"sun"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.3.0	"color"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.3.1	"#ffffff"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.4.0	"default"
+fields.8df6d29d-59a0-44ee-80e5-f69849956547.settings.options.2.__assoc__.4.1	""
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.tip	null
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.translationKeyFormat	null
 fields.8df6d29d-59a0-44ee-80e5-f69849956547.translationMethod	"none"
@@ -9348,7 +9525,7 @@ COPY public.revisions (id, "canonicalId", "creatorId", num, notes) FROM stdin;
 --
 
 COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, keywords_vector, "layoutElementUid") FROM stdin;
-1	field	2	1	 winter night tours whitetext white text exhibitions view all exhibits our exhibits robert delaunay wassily kandinsky the roman empire van gogh 1 new exhibits will be released throughout the winter period visit us today flipboard ylus81f s7q4 unsplash visit artworks 1k visitor information floors 5 news view all news latest news new wing is now open colors yearly museum pass winter night tours 	'1' '1k' '5' 'all' 'artworks' 'be' 'colors' 'delaunay' 'empire' 'exhibitions' 'exhibits' 'flipboard' 'floors' 'gogh' 'information' 'is' 'kandinsky' 'latest' 'museum' 'new' 'news' 'night' 'now' 'open' 'our' 'pass' 'period' 'released' 'robert' 'roman' 's7q4' 'text' 'the' 'throughout' 'today' 'tours' 'unsplash' 'us' 'van' 'view' 'visit' 'visitor' 'wassily' 'white' 'whitetext' 'will' 'wing' 'winter' 'yearly' 'ylus81f'	0                                   
+1	field	2	1	 winter night tours our exhibits robert delaunay wassily kandinsky the roman empire van gogh normal normal light light visit us today new exhibits will be released throughout the winter period europa courtyard artworks 1k floors 5 latest news new wing is now open colors yearly museum pass winter night tours normal normal light light 	'1k' '5' 'artworks' 'be' 'colors' 'courtyard' 'delaunay' 'empire' 'europa' 'exhibits' 'floors' 'gogh' 'is' 'kandinsky' 'latest' 'light' 'museum' 'new' 'news' 'night' 'normal' 'now' 'open' 'our' 'pass' 'period' 'released' 'robert' 'roman' 'the' 'throughout' 'today' 'tours' 'us' 'van' 'visit' 'wassily' 'will' 'wing' 'winter' 'yearly'	21356ca6-832a-4ae2-b3d2-408e1b3b48c6
 1	field	57	1	 van gogh the roman empire robert delaunay wassily kandinsky 	'delaunay' 'empire' 'gogh' 'kandinsky' 'robert' 'roman' 'the' 'van' 'wassily'	0                                   
 1	field	58	1	 the museum for euro art 	'art' 'euro' 'for' 'museum' 'the'	0                                   
 1	slug	0	1	 home 	'home'	0                                   
@@ -9357,8 +9534,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 102	extension	0	1	 jpg 	'jpg'	0                                   
 102	field	64	1	 iean dooley https unsplash com sadswim 	'com' 'dooley' 'https' 'iean' 'sadswim' 'unsplash'	0                                   
 102	filename	0	1	 ian dooley admiration jpg 	'admiration' 'dooley' 'ian' 'jpg'	0                                   
+102	keywords	0	1			0                                   
 102	kind	0	1	 image 	'image'	0                                   
 102	slug	0	1			0                                   
+102	text	0	1			0                                   
 102	title	0	1	 admiration 	'admiration'	0                                   
 103	field	2	1			0                                   
 103	field	25	1	 special events 	'events' 'special'	0                                   
@@ -9369,9 +9548,11 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 103	title	0	1	 colors 	'colors'	0                                   
 11	field	3	1	 winter night tours 	'night' 'tours' 'winter'	0                                   
 11	slug	0	1			0                                   
-119	field	27	1			0                                   
+119	field	27	1	 normal normal 	'normal'	24d017d2-0892-4d77-8e37-8e6bb2a7141f
+119	field	35	1	 light light 	'light'	33eca5a4-b557-4128-8cc8-02c375be3778
 119	field	6	1	 new wing is now open colors yearly museum pass winter night tours 	'colors' 'is' 'museum' 'new' 'night' 'now' 'open' 'pass' 'tours' 'wing' 'winter' 'yearly'	0                                   
 119	slug	0	1			0                                   
+119	title	0	1			0                                   
 13134	email	0	1	 editor craftcms com 	'com' 'craftcms' 'editor'	0                                   
 13134	firstname	0	1	 editor 	'editor'	0                                   
 13134	fullname	0	1	 editor 	'editor'	0                                   
@@ -9382,8 +9563,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 17	extension	0	1	 jpeg 	'jpeg'	0                                   
 17	field	36	1	 wheatfield under thunderclouds 1890 vincent van gogh 	'1890' 'gogh' 'thunderclouds' 'under' 'van' 'vincent' 'wheatfield'	0                                   
 17	filename	0	1	 van gogh weizenfeld unter einem gewitterhimmel jpeg 	'einem' 'gewitterhimmel' 'gogh' 'jpeg' 'unter' 'van' 'weizenfeld'	0                                   
+17	keywords	0	1			0                                   
 17	kind	0	1	 image 	'image'	0                                   
 17	slug	0	1			0                                   
+17	text	0	1			0                                   
 17	title	0	1	 wheatfield under thunderclouds 	'thunderclouds' 'under' 'wheatfield'	0                                   
 18	field	2	1	 explore the works of van gogh the dutch post impressionist artist who created over 2000 art pieces a foundation of modern art wheat field with cypresses view of arles flowering orchards the olive trees wheatfield under thunderclouds normal normal light light sed eiusmod tempor encodidunt ut labore lore magna aliqua ut enim ad minim veniam quisism nostrud aese exercitation ullamco commodom consequat duis aute irure dolore prehenderit consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim aden minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea modo consequat reprehenderit duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo 1 full full exhibition location main building floor 4 https europa museum ddev site visit brochure brochure related exhibits van gogh robert delaunay wassily kandinsky the roman empire normal normal light light 	'1' '2000' '4' 'a' 'ab' 'accusantium' 'ad' 'aden' 'adipisicing' 'aese' 'aliqua' 'aliquip' 'anim' 'aperiam' 'architecto' 'arles' 'art' 'artist' 'aute' 'beatae' 'brochure' 'building' 'cillum' 'commodom' 'consectetur' 'consequat' 'created' 'culpa' 'cupidatat' 'cypresses' 'ddev' 'delaunay' 'deserunt' 'dicta' 'do' 'dolor' 'dolore' 'doloremque' 'duis' 'dutch' 'ea' 'eaque' 'eiusmod' 'elit' 'empire' 'encodidunt' 'enim' 'error' 'esse' 'est' 'et' 'eu' 'europa' 'ex' 'excepteur' 'exercitation' 'exhibition' 'exhibits' 'explicabo' 'explore' 'field' 'floor' 'flowering' 'foundation' 'fugiat' 'full' 'gogh' 'https' 'id' 'illo' 'impressionist' 'in' 'incididunt' 'inventore' 'ipsa' 'irure' 'iste' 'kandinsky' 'labore' 'laboris' 'laborum' 'laudantium' 'light' 'location' 'lore' 'magna' 'main' 'minim' 'modern' 'modo' 'mollit' 'museum' 'natus' 'nisi' 'non' 'normal' 'nostrud' 'nulla' 'occaecat' 'of' 'officia' 'olive' 'omnis' 'orchards' 'over' 'pariatur' 'perspiciatis' 'pieces' 'post' 'prehenderit' 'proident' 'quae' 'quasi' 'qui' 'quis' 'quisism' 'related' 'rem' 'reprehenderit' 'robert' 'roman' 'sed' 'sint' 'sit' 'site' 'sunt' 'tempor' 'the' 'thunderclouds' 'totam' 'trees' 'ullamco' 'unde' 'under' 'ut' 'van' 'velit' 'veniam' 'veritatis' 'view' 'visit' 'vitae' 'voluptate' 'voluptatem' 'wassily' 'wheat' 'wheatfield' 'who' 'with' 'works'	0                                   
 18	field	4	1	 2728px van gogh starry night google art project 	'2728px' 'art' 'gogh' 'google' 'night' 'project' 'starry' 'van'	0                                   
@@ -9394,8 +9577,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 190	extension	0	1	 jpg 	'jpg'	0                                   
 190	field	64	1	 paul blenkhorn https unsplash com sensoryarthouse 	'blenkhorn' 'com' 'https' 'paul' 'sensoryarthouse' 'unsplash'	0                                   
 190	filename	0	1	 sensory art house abstract jpg 	'abstract' 'art' 'house' 'jpg' 'sensory'	0                                   
+190	keywords	0	1			0                                   
 190	kind	0	1	 image 	'image'	0                                   
 190	slug	0	1			0                                   
+190	text	0	1			0                                   
 190	title	0	1	 sensory art house abstract painting 	'abstract' 'art' 'house' 'painting' 'sensory'	0                                   
 206991	slug	0	1	 houses in munich 	'houses' 'in' 'munich'	0                                   
 206991	title	0	1	 houses in munich 	'houses' 'in' 'munich'	0                                   
@@ -9430,29 +9615,37 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 207014	extension	0	1	 jpg 	'jpg'	0                                   
 207014	field	64	1	 cole thomas 	'cole' 'thomas'	0                                   
 207014	filename	0	1	 cole thomas the course of empire desolation jpg 	'cole' 'course' 'desolation' 'empire' 'jpg' 'of' 'the' 'thomas'	0                                   
+207014	keywords	0	1			0                                   
 207014	kind	0	1	 image 	'image'	0                                   
 207014	slug	0	1			0                                   
+207014	text	0	1			0                                   
 207014	title	0	1	 the course of empire desolation 	'course' 'desolation' 'empire' 'of' 'the'	0                                   
 207015	alt	0	1	 the course of empire destruction by cole thomas 	'by' 'cole' 'course' 'destruction' 'empire' 'of' 'the' 'thomas'	0                                   
 207015	extension	0	1	 jpg 	'jpg'	0                                   
 207015	field	64	1	 cole thomas 	'cole' 'thomas'	0                                   
 207015	filename	0	1	 cole thomas the course of empire destruction jpg 	'cole' 'course' 'destruction' 'empire' 'jpg' 'of' 'the' 'thomas'	0                                   
+207015	keywords	0	1			0                                   
 207015	kind	0	1	 image 	'image'	0                                   
 207015	slug	0	1			0                                   
+207015	text	0	1			0                                   
 207015	title	0	1	 the course of empire destruction 	'course' 'destruction' 'empire' 'of' 'the'	0                                   
 207016	alt	0	1	 the course of empire the arcadian or pastoral state by cole thomas 	'arcadian' 'by' 'cole' 'course' 'empire' 'of' 'or' 'pastoral' 'state' 'the' 'thomas'	0                                   
 207016	extension	0	1	 jpg 	'jpg'	0                                   
 207016	field	64	1	 cole thomas 	'cole' 'thomas'	0                                   
 207016	filename	0	1	 cole thomas the course of empire the arcadian or pastoral state jpg 	'arcadian' 'cole' 'course' 'empire' 'jpg' 'of' 'or' 'pastoral' 'state' 'the' 'thomas'	0                                   
+207016	keywords	0	1			0                                   
 207016	kind	0	1	 image 	'image'	0                                   
 207016	slug	0	1			0                                   
+207016	text	0	1			0                                   
 207016	title	0	1	 the course of empire the arcadian or pastoral state 	'arcadian' 'course' 'empire' 'of' 'or' 'pastoral' 'state' 'the'	0                                   
 207017	alt	0	1	 the course of empire the savage state by cole thomas 	'by' 'cole' 'course' 'empire' 'of' 'savage' 'state' 'the' 'thomas'	0                                   
 207017	extension	0	1	 jpg 	'jpg'	0                                   
 207017	field	64	1	 cole thomas 	'cole' 'thomas'	0                                   
 207017	filename	0	1	 cole thomas the course of empire the savage state jpg 	'cole' 'course' 'empire' 'jpg' 'of' 'savage' 'state' 'the' 'thomas'	0                                   
+207017	keywords	0	1			0                                   
 207017	kind	0	1	 image 	'image'	0                                   
 207017	slug	0	1			0                                   
+207017	text	0	1			0                                   
 207017	title	0	1	 the course of empire the savage state 	'course' 'empire' 'of' 'savage' 'state' 'the'	0                                   
 207018	field	63	1	 cole thomas 	'cole' 'thomas'	0                                   
 207018	slug	0	1	 the course of empire the savage state 	'course' 'empire' 'of' 'savage' 'state' 'the'	0                                   
@@ -9486,16 +9679,20 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 211155	alt	0	1			0                                   
 211155	extension	0	1	 zip 	'zip'	0                                   
 211155	filename	0	1	 press kit zip 	'kit' 'press' 'zip'	0                                   
+211155	keywords	0	1			0                                   
 211155	kind	0	1	 compressed 	'compressed'	0                                   
 211155	slug	0	1			0                                   
+211155	text	0	1			0                                   
 211155	title	0	1	 press kit 	'kit' 'press'	0                                   
 211183	alt	0	1	 doorway and hall flanked by two painted portraits 	'and' 'by' 'doorway' 'flanked' 'hall' 'painted' 'portraits' 'two'	0                                   
 211183	extension	0	1	 jpg 	'jpg'	0                                   
 211183	field	36	1	 the museum after dark photo by andrew faires 	'after' 'andrew' 'by' 'dark' 'faires' 'museum' 'photo' 'the'	0                                   
 211183	field	64	1	 andrew faires of the joslyn art museum in omaha nebraska us via unsplash https unsplash com photos v1rltnjlbw8 	'andrew' 'art' 'com' 'faires' 'https' 'in' 'joslyn' 'museum' 'nebraska' 'of' 'omaha' 'photos' 'the' 'unsplash' 'us' 'v1rltnjlbw8' 'via'	0                                   
 211183	filename	0	1	 andrew faires v1rltnjlbw8 unsplash jpg 	'andrew' 'faires' 'jpg' 'unsplash' 'v1rltnjlbw8'	0                                   
+211183	keywords	0	1			0                                   
 211183	kind	0	1	 image 	'image'	0                                   
 211183	slug	0	1			0                                   
+211183	text	0	1			0                                   
 211183	title	0	1	 museum doorways 	'doorways' 'museum'	0                                   
 211221	field	12	1	 south gallery 	'gallery' 'south'	0                                   
 211221	field	16	1	 annual visitors guest passes issued 	'annual' 'guest' 'issued' 'passes' 'visitors'	0                                   
@@ -9510,8 +9707,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 211639	field	36	1	 denver central library 1995 michael graves 	'1995' 'central' 'denver' 'graves' 'library' 'michael'	0                                   
 211639	field	64	1	 photo by ian dooley via unsplash https unsplash com photos w2oob5bxsu8 	'by' 'com' 'dooley' 'https' 'ian' 'photo' 'photos' 'unsplash' 'via' 'w2oob5bxsu8'	0                                   
 211639	filename	0	1	 ian dooley w2oob5bxsu8 unsplash jpg 	'dooley' 'ian' 'jpg' 'unsplash' 'w2oob5bxsu8'	0                                   
+211639	keywords	0	1			0                                   
 211639	kind	0	1	 image 	'image'	0                                   
 211639	slug	0	1			0                                   
+211639	text	0	1			0                                   
 211639	title	0	1	 geometric buildings exterior 	'buildings' 'exterior' 'geometric'	0                                   
 211648	email	0	1	 dev example com 	'com' 'dev' 'example'	0                                   
 211648	firstname	0	1			0                                   
@@ -9524,8 +9723,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 23	field	36	1	 the starry night 1889 vincent van gogh 	'1889' 'gogh' 'night' 'starry' 'the' 'van' 'vincent'	0                                   
 23	field	64	1	 google art project 	'art' 'google' 'project'	0                                   
 23	filename	0	1	 van gogh starry night jpg 	'gogh' 'jpg' 'night' 'starry' 'van'	0                                   
+23	keywords	0	1			0                                   
 23	kind	0	1	 image 	'image'	0                                   
 23	slug	0	1			0                                   
+23	text	0	1			0                                   
 23	title	0	1	 starry night 	'night' 'starry'	0                                   
 233	slug	0	1	 temp tngapekqiadvsdsqixojwtpgzcukbdexzvci 	'temp' 'tngapekqiadvsdsqixojwtpgzcukbdexzvci'	0                                   
 233	title	0	1			0                                   
@@ -9546,30 +9747,38 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 236	field	6	1	 van gogh robert delaunay wassily kandinsky the roman empire 	'delaunay' 'empire' 'gogh' 'kandinsky' 'robert' 'roman' 'the' 'van' 'wassily'	0                                   
 236	slug	0	1	 temp lesizvjvqtdlwwcmyyciurxozjqxayalidch 	'lesizvjvqtdlwwcmyyciurxozjqxayalidch' 'temp'	0                                   
 236	title	0	1			0                                   
-25	field	27	1	 1 	'1'	0                                   
+25	field	27	1	 normal normal 	'normal'	24d017d2-0892-4d77-8e37-8e6bb2a7141f
+25	field	35	1	 light light 	'light'	33eca5a4-b557-4128-8cc8-02c375be3778
 25	field	6	1	 robert delaunay wassily kandinsky the roman empire van gogh 	'delaunay' 'empire' 'gogh' 'kandinsky' 'robert' 'roman' 'the' 'van' 'wassily'	0                                   
 25	slug	0	1			0                                   
+25	title	0	1			0                                   
 262	alt	0	1	 van goghs 1889 painting the olive trees 	'1889' 'goghs' 'olive' 'painting' 'the' 'trees' 'van'	0                                   
 262	extension	0	1	 jpg 	'jpg'	0                                   
 262	field	36	1	 olive trees 1889 vincent van gogh 	'1889' 'gogh' 'olive' 'trees' 'van' 'vincent'	0                                   
 262	filename	0	1	 van gogh the olive trees jpg 	'gogh' 'jpg' 'olive' 'the' 'trees' 'van'	0                                   
+262	keywords	0	1			0                                   
 262	kind	0	1	 image 	'image'	0                                   
 262	slug	0	1			0                                   
+262	text	0	1			0                                   
 262	title	0	1	 the olive trees 	'olive' 'the' 'trees'	0                                   
 263	alt	0	1	 van goghs 1889 painting view of arles flowering orchards 	'1889' 'arles' 'flowering' 'goghs' 'of' 'orchards' 'painting' 'van' 'view'	0                                   
 263	extension	0	1	 jpg 	'jpg'	0                                   
 263	field	36	1	 view of arles flowering orchards 1889 vincent van gogh 	'1889' 'arles' 'flowering' 'gogh' 'of' 'orchards' 'van' 'view' 'vincent'	0                                   
 263	filename	0	1	 van gogh view of arles flowering orchards jpg 	'arles' 'flowering' 'gogh' 'jpg' 'of' 'orchards' 'van' 'view'	0                                   
+263	keywords	0	1			0                                   
 263	kind	0	1	 image 	'image'	0                                   
 263	slug	0	1			0                                   
+263	text	0	1			0                                   
 263	title	0	1	 view of arles flowering orchards 	'arles' 'flowering' 'of' 'orchards' 'view'	0                                   
 264	alt	0	1	 van goghs 1889 painting wheat field with cypresses 	'1889' 'cypresses' 'field' 'goghs' 'painting' 'van' 'wheat' 'with'	0                                   
 264	extension	0	1	 jpg 	'jpg'	0                                   
 264	field	36	1	 wheat field with cypresses 1889 vincent van gogh 	'1889' 'cypresses' 'field' 'gogh' 'van' 'vincent' 'wheat' 'with'	0                                   
 264	field	64	1	 vincent van gogh google art project 	'art' 'gogh' 'google' 'project' 'van' 'vincent'	0                                   
 264	filename	0	1	 van gogh wheat field with cypresses jpg 	'cypresses' 'field' 'gogh' 'jpg' 'van' 'wheat' 'with'	0                                   
+264	keywords	0	1			0                                   
 264	kind	0	1	 image 	'image'	0                                   
 264	slug	0	1			0                                   
+264	text	0	1			0                                   
 264	title	0	1	 wheat field with cypresses 	'cypresses' 'field' 'wheat' 'with'	0                                   
 265	field	27	1	 normal normal 	'normal'	0                                   
 265	field	35	1	 light light 	'light'	0                                   
@@ -9582,28 +9791,36 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 278	field	36	1	 self portrait 1887 vincent van gogh 	'1887' 'gogh' 'portrait' 'self' 'van' 'vincent'	0                                   
 278	field	64	1	 google art project 454045 	'454045' 'art' 'google' 'project'	0                                   
 278	filename	0	1	 van gogh self portrait jpg 	'gogh' 'jpg' 'portrait' 'self' 'van'	0                                   
+278	keywords	0	1			0                                   
 278	kind	0	1	 image 	'image'	0                                   
 278	slug	0	1			0                                   
+278	text	0	1			0                                   
 278	title	0	1	 self portrait 	'portrait' 'self'	0                                   
 287	alt	0	1			0                                   
 287	extension	0	1	 jpg 	'jpg'	0                                   
 287	field	36	1	 bridal procession on the hardangerfjord 1848 hans gude and adolph tidemand 	'1848' 'adolph' 'and' 'bridal' 'gude' 'hans' 'hardangerfjord' 'on' 'procession' 'the' 'tidemand'	0                                   
 287	field	64	1	 hans gude and adolph tidemand via wikipedia and the google art project 	'adolph' 'and' 'art' 'google' 'gude' 'hans' 'project' 'the' 'tidemand' 'via' 'wikipedia'	0                                   
 287	filename	0	1	 adolph tidemand hans gude bridal procession on the hardangerfjord jpg 	'adolph' 'bridal' 'gude' 'hans' 'hardangerfjord' 'jpg' 'on' 'procession' 'the' 'tidemand'	0                                   
+287	keywords	0	1			0                                   
 287	kind	0	1	 image 	'image'	0                                   
 287	slug	0	1			0                                   
+287	text	0	1			0                                   
 287	title	0	1	 bridal procession on the hardangerfjord 	'bridal' 'hardangerfjord' 'on' 'procession' 'the'	0                                   
 288	alt	0	1			0                                   
 288	extension	0	1	 jpg 	'jpg'	0                                   
 288	filename	0	1	 exhibitions current jpg 	'current' 'exhibitions' 'jpg'	0                                   
+288	keywords	0	1			0                                   
 288	kind	0	1	 image 	'image'	0                                   
 288	slug	0	1			0                                   
+288	text	0	1			0                                   
 288	title	0	1	 exhibitions current 	'current' 'exhibitions'	0                                   
 289	alt	0	1			0                                   
 289	extension	0	1	 jpg 	'jpg'	0                                   
 289	filename	0	1	 exhibitions upcoming jpg 	'exhibitions' 'jpg' 'upcoming'	0                                   
+289	keywords	0	1			0                                   
 289	kind	0	1	 image 	'image'	0                                   
 289	slug	0	1			0                                   
+289	text	0	1			0                                   
 289	title	0	1	 exhibitions upcoming 	'exhibitions' 'upcoming'	0                                   
 290	slug	0	1			0                                   
 291	field	27	1	 normal normal 	'normal'	0                                   
@@ -9646,8 +9863,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 32	field	36	1	 circular forms 1930 robert delaunay 	'1930' 'circular' 'delaunay' 'forms' 'robert'	0                                   
 32	field	64	1	 https www guggenheim org artwork 1026 	'1026' 'artwork' 'guggenheim' 'https' 'org' 'www'	0                                   
 32	filename	0	1	 delaunay circular forms jpg 	'circular' 'delaunay' 'forms' 'jpg'	0                                   
+32	keywords	0	1			0                                   
 32	kind	0	1	 image 	'image'	0                                   
 32	slug	0	1			0                                   
+32	text	0	1			0                                   
 32	title	0	1	 circular forms 	'circular' 'forms'	0                                   
 324	email	0	1	 veronica europa museum 	'europa' 'museum' 'veronica'	0                                   
 324	firstname	0	1	 veronica 	'veronica'	0                                   
@@ -9658,68 +9877,88 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 330	alt	0	1			0                                   
 330	extension	0	1	 jpg 	'jpg'	0                                   
 330	filename	0	1	 veronica jpg 	'jpg' 'veronica'	0                                   
+330	keywords	0	1			0                                   
 330	kind	0	1	 image 	'image'	0                                   
 330	slug	0	1			0                                   
+330	text	0	1			0                                   
 330	title	0	1	 veronica 	'veronica'	0                                   
 355	alt	0	1			0                                   
 355	extension	0	1	 png 	'png'	0                                   
 355	filename	0	1	 social share dark png 	'dark' 'png' 'share' 'social'	0                                   
+355	keywords	0	1			0                                   
 355	kind	0	1	 image 	'image'	0                                   
 355	slug	0	1			0                                   
+355	text	0	1			0                                   
 355	title	0	1	 social preview graphic dark 	'dark' 'graphic' 'preview' 'social'	0                                   
 356	alt	0	1			0                                   
 356	extension	0	1	 png 	'png'	0                                   
 356	filename	0	1	 social share png 	'png' 'share' 'social'	0                                   
+356	keywords	0	1			0                                   
 356	kind	0	1	 image 	'image'	0                                   
 356	slug	0	1			0                                   
+356	text	0	1			0                                   
 356	title	0	1	 social preview graphic 	'graphic' 'preview' 'social'	0                                   
 378	alt	0	1			0                                   
 378	extension	0	1	 jpg 	'jpg'	0                                   
 378	field	64	1	 marc olivier jodoin https unsplash com marcojodoin 	'com' 'https' 'jodoin' 'marc' 'marcojodoin' 'olivier' 'unsplash'	0                                   
 378	filename	0	1	 palace museum china jpg 	'china' 'jpg' 'museum' 'palace'	0                                   
+378	keywords	0	1			0                                   
 378	kind	0	1	 image 	'image'	0                                   
 378	slug	0	1			0                                   
+378	text	0	1			0                                   
 378	title	0	1	 the palace museum china 	'china' 'museum' 'palace' 'the'	0                                   
 379	alt	0	1			0                                   
 379	extension	0	1	 jpg 	'jpg'	0                                   
 379	field	64	1	 original sculpture by eduard muller photo by pavel nekoranec https unsplash com sur le misanthrope 	'by' 'com' 'eduard' 'https' 'le' 'misanthrope' 'muller' 'nekoranec' 'original' 'pavel' 'photo' 'sculpture' 'sur' 'unsplash'	0                                   
 379	filename	0	1	 prometheus bound and the oceanids jpg 	'and' 'bound' 'jpg' 'oceanids' 'prometheus' 'the'	0                                   
+379	keywords	0	1			0                                   
 379	kind	0	1	 image 	'image'	0                                   
 379	slug	0	1			0                                   
+379	text	0	1			0                                   
 379	title	0	1	 prometheus bound and the oceanids 	'and' 'bound' 'oceanids' 'prometheus' 'the'	0                                   
 38	alt	0	1			0                                   
 38	extension	0	1	 jpg 	'jpg'	0                                   
 38	filename	0	1	 the course of empire consummation jpg 	'consummation' 'course' 'empire' 'jpg' 'of' 'the'	0                                   
+38	keywords	0	1			0                                   
 38	kind	0	1	 image 	'image'	0                                   
 38	slug	0	1			0                                   
+38	text	0	1			0                                   
 38	title	0	1	 the course of empire the consummation 	'consummation' 'course' 'empire' 'of' 'the'	0                                   
 380	alt	0	1			0                                   
 380	extension	0	1	 jpg 	'jpg'	0                                   
 380	field	64	1	 pipe a https unsplash com pipeaguileram 	'a' 'com' 'https' 'pipe' 'pipeaguileram' 'unsplash'	0                                   
 380	filename	0	1	 europa interior main stair jpg 	'europa' 'interior' 'jpg' 'main' 'stair'	0                                   
+380	keywords	0	1			0                                   
 380	kind	0	1	 image 	'image'	0                                   
 380	slug	0	1			0                                   
+380	text	0	1			0                                   
 380	title	0	1	 europa interior main stair 	'europa' 'interior' 'main' 'stair'	0                                   
 381	alt	0	1			0                                   
 381	extension	0	1	 jpg 	'jpg'	0                                   
 381	field	64	1	 steve johnson https www artbystevej com 	'artbystevej' 'com' 'https' 'johnson' 'steve' 'www'	0                                   
 381	filename	0	1	 steve johnson abstract painting jpg 	'abstract' 'johnson' 'jpg' 'painting' 'steve'	0                                   
+381	keywords	0	1			0                                   
 381	kind	0	1	 image 	'image'	0                                   
 381	slug	0	1			0                                   
+381	text	0	1			0                                   
 381	title	0	1	 red and multicolored abstract painting 	'abstract' 'and' 'multicolored' 'painting' 'red'	0                                   
 382	alt	0	1			0                                   
 382	extension	0	1	 jpg 	'jpg'	0                                   
 382	field	64	1	 grant ritchie https unsplash com grantritchie 	'com' 'grant' 'grantritchie' 'https' 'ritchie' 'unsplash'	0                                   
 382	filename	0	1	 europa interior pavilion jpg 	'europa' 'interior' 'jpg' 'pavilion'	0                                   
+382	keywords	0	1			0                                   
 382	kind	0	1	 image 	'image'	0                                   
 382	slug	0	1			0                                   
+382	text	0	1			0                                   
 382	title	0	1	 europa pavilion 	'europa' 'pavilion'	0                                   
 383	alt	0	1	 wide angle photo of europas north gallery with openings to the mezzanine below 	'angle' 'below' 'europas' 'gallery' 'mezzanine' 'north' 'of' 'openings' 'photo' 'the' 'to' 'wide' 'with'	0                                   
 383	extension	0	1	 jpg 	'jpg'	0                                   
 383	field	64	1	 deanna jing https unsplash com dannie jing 	'com' 'dannie' 'deanna' 'https' 'jing' 'unsplash'	0                                   
 383	filename	0	1	 europa interior gallery north jpg 	'europa' 'gallery' 'interior' 'jpg' 'north'	0                                   
+383	keywords	0	1			0                                   
 383	kind	0	1	 image 	'image'	0                                   
 383	slug	0	1			0                                   
+383	text	0	1			0                                   
 383	title	0	1	 north gallery 	'gallery' 'north'	0                                   
 39	field	2	1			0                                   
 39	field	4	1	 hero the roman empire 	'empire' 'hero' 'roman' 'the'	0                                   
@@ -9732,8 +9971,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 48	extension	0	1	 jpg 	'jpg'	0                                   
 48	field	64	1	 vassily kandinsky 1923 	'1923' 'kandinsky' 'vassily'	0                                   
 48	filename	0	1	 vassily kandinsky on white ii jpg 	'ii' 'jpg' 'kandinsky' 'on' 'vassily' 'white'	0                                   
+48	keywords	0	1			0                                   
 48	kind	0	1	 image 	'image'	0                                   
 48	slug	0	1			0                                   
+48	text	0	1			0                                   
 48	title	0	1	 on white ii 	'ii' 'on' 'white'	0                                   
 49	field	2	1			0                                   
 49	field	4	1	 1920px wassily kandinsky 1910 landscape with factory chimney oil on canvas 66 2 x 82 cm solomon r guggenheim museum 	'1910' '1920px' '2' '66' '82' 'canvas' 'chimney' 'cm' 'factory' 'guggenheim' 'kandinsky' 'landscape' 'museum' 'oil' 'on' 'r' 'solomon' 'wassily' 'with' 'x'	0                                   
@@ -9806,15 +10047,19 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 613	extension	0	1	 jpg 	'jpg'	0                                   
 613	field	64	1	 flipboard https unsplash com flipboard 	'com' 'flipboard' 'https' 'unsplash'	0                                   
 613	filename	0	1	 europa interior mezzanine jpg 	'europa' 'interior' 'jpg' 'mezzanine'	0                                   
+613	keywords	0	1			0                                   
 613	kind	0	1	 image 	'image'	0                                   
 613	slug	0	1			0                                   
+613	text	0	1			0                                   
 613	title	0	1	 europa mezzanine 	'europa' 'mezzanine'	0                                   
 614	alt	0	1	 wide angle photo of europas south gallery with a young guest seated at center 	'a' 'angle' 'at' 'center' 'europas' 'gallery' 'guest' 'of' 'photo' 'seated' 'south' 'wide' 'with' 'young'	0                                   
 614	extension	0	1	 jpg 	'jpg'	0                                   
 614	field	64	1	 aaina sharma https unsplash com aaina 	'aaina' 'com' 'https' 'sharma' 'unsplash'	0                                   
 614	filename	0	1	 europa interior gallery south jpg 	'europa' 'gallery' 'interior' 'jpg' 'south'	0                                   
+614	keywords	0	1			0                                   
 614	kind	0	1	 image 	'image'	0                                   
 614	slug	0	1			0                                   
+614	text	0	1			0                                   
 614	title	0	1	 south gallery 	'gallery' 'south'	0                                   
 63	field	2	1	 how can we help contact thank you well be in touch shortly 	'be' 'can' 'contact' 'help' 'how' 'in' 'shortly' 'thank' 'touch' 'we' 'well' 'you'	0                                   
 63	field	4	1	 pipe a o ds wuj1 ys00 unsplash 	'a' 'ds' 'o' 'pipe' 'unsplash' 'wuj1' 'ys00'	0                                   
@@ -9827,8 +10072,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 66	extension	0	1	 jpg 	'jpg'	0                                   
 66	field	64	1	 flipboard https unsplash com flipboard 	'com' 'flipboard' 'https' 'unsplash'	0                                   
 66	filename	0	1	 europa interior courtyard jpg 	'courtyard' 'europa' 'interior' 'jpg'	0                                   
+66	keywords	0	1			0                                   
 66	kind	0	1	 image 	'image'	0                                   
 66	slug	0	1			0                                   
+66	text	0	1			0                                   
 66	title	0	1	 europa courtyard 	'courtyard' 'europa'	0                                   
 660	field	38	1	 sed eiusmod tempor encodidunt ut labore lore magna aliqua consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim aden minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea modo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo velit esse cillum dolore eu fugiat nulla pariatur excepteur sint 	'ab' 'accusantium' 'aden' 'adipisicing' 'aliqua' 'aliquip' 'anim' 'aperiam' 'architecto' 'aute' 'beatae' 'cillum' 'consectetur' 'consequat' 'culpa' 'cupidatat' 'deserunt' 'dicta' 'do' 'dolor' 'dolore' 'doloremque' 'duis' 'ea' 'eaque' 'eiusmod' 'elit' 'encodidunt' 'enim' 'error' 'esse' 'est' 'et' 'eu' 'ex' 'excepteur' 'exercitation' 'explicabo' 'fugiat' 'id' 'illo' 'in' 'incididunt' 'inventore' 'ipsa' 'irure' 'iste' 'labore' 'laboris' 'laborum' 'laudantium' 'lore' 'magna' 'minim' 'modo' 'mollit' 'natus' 'nisi' 'non' 'nostrud' 'nulla' 'occaecat' 'officia' 'omnis' 'pariatur' 'perspiciatis' 'proident' 'quae' 'quasi' 'qui' 'quis' 'rem' 'reprehenderit' 'sed' 'sint' 'sit' 'sunt' 'tempor' 'totam' 'ullamco' 'unde' 'ut' 'velit' 'veniam' 'veritatis' 'vitae' 'voluptate' 'voluptatem'	0                                   
 660	field	52	1	 full full 	'full'	0                                   
@@ -9855,32 +10102,40 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 689	field	36	1	 landscape with factory chimney 1910 wassily kandinsky 	'1910' 'chimney' 'factory' 'kandinsky' 'landscape' 'wassily' 'with'	0                                   
 689	field	64	1	 solomon r guggenheim museum 	'guggenheim' 'museum' 'r' 'solomon'	0                                   
 689	filename	0	1	 kandinsky landscape with factory chimney jpg 	'chimney' 'factory' 'jpg' 'kandinsky' 'landscape' 'with'	0                                   
+689	keywords	0	1			0                                   
 689	kind	0	1	 image 	'image'	0                                   
 689	slug	0	1			0                                   
+689	text	0	1			0                                   
 689	title	0	1	 landscape with factory chimney 	'chimney' 'factory' 'landscape' 'with'	0                                   
 694	alt	0	1	 study for improvisation v by wassily kandinsky 	'by' 'for' 'improvisation' 'kandinsky' 'study' 'v' 'wassily'	0                                   
 694	extension	0	1	 jpg 	'jpg'	0                                   
 694	field	36	1	 study for improvisation v 1911 wassily kandinsky 	'1911' 'for' 'improvisation' 'kandinsky' 'study' 'v' 'wassily'	0                                   
 694	field	64	1	 minneapolis institute of arts charles walbridge 12 january 2015 public domain https commons wikimedia org w index php curid=38965272 	'12' '2015' 'arts' 'charles' 'commons' 'curid=38965272' 'domain' 'https' 'index' 'institute' 'january' 'minneapolis' 'of' 'org' 'php' 'public' 'w' 'walbridge' 'wikimedia'	0                                   
 694	filename	0	1	 kandinsky study for improvisation jpg 	'for' 'improvisation' 'jpg' 'kandinsky' 'study'	0                                   
+694	keywords	0	1			0                                   
 694	kind	0	1	 image 	'image'	0                                   
 694	slug	0	1			0                                   
+694	text	0	1			0                                   
 694	title	0	1	 study for improvisation v 	'for' 'improvisation' 'study' 'v'	0                                   
 698	alt	0	1	 color study squares with concentric circles by wassily kandinsky 	'by' 'circles' 'color' 'concentric' 'kandinsky' 'squares' 'study' 'wassily' 'with'	0                                   
 698	extension	0	1	 jpg 	'jpg'	0                                   
 698	field	36	1	 color study squares with concentric circles 1913 wassily kandinsky 	'1913' 'circles' 'color' 'concentric' 'kandinsky' 'squares' 'study' 'wassily' 'with'	0                                   
 698	field	64	1	 http www eternels eclairs fr tableaux kandinsky php public domain https commons wikimedia org w index php curid=37614832 	'commons' 'curid=37614832' 'domain' 'eclairs' 'eternels' 'fr' 'http' 'https' 'index' 'kandinsky' 'org' 'php' 'public' 'tableaux' 'w' 'wikimedia' 'www'	0                                   
 698	filename	0	1	 kandinsky color study squares concentric circles jpg 	'circles' 'color' 'concentric' 'jpg' 'kandinsky' 'squares' 'study'	0                                   
+698	keywords	0	1			0                                   
 698	kind	0	1	 image 	'image'	0                                   
 698	slug	0	1			0                                   
+698	text	0	1			0                                   
 698	title	0	1	 color study squares with concentric circles 	'circles' 'color' 'concentric' 'squares' 'study' 'with'	0                                   
 702	alt	0	1	 houses in munich by wassily kandinsky 	'by' 'houses' 'in' 'kandinsky' 'munich' 'wassily'	0                                   
 702	extension	0	1	 jpg 	'jpg'	0                                   
 702	field	36	1	 houses in munich 1908 wassily kandinsky 	'1908' 'houses' 'in' 'kandinsky' 'munich' 'wassily'	0                                   
 702	field	64	1	 wassily kandinsky http www wassilykandinsky net public domain https commons wikimedia org w index php curid=37610953 	'commons' 'curid=37610953' 'domain' 'http' 'https' 'index' 'kandinsky' 'net' 'org' 'php' 'public' 'w' 'wassily' 'wassilykandinsky' 'wikimedia' 'www'	0                                   
 702	filename	0	1	 vassily kandinsky houses in munich jpg 	'houses' 'in' 'jpg' 'kandinsky' 'munich' 'vassily'	0                                   
+702	keywords	0	1			0                                   
 702	kind	0	1	 image 	'image'	0                                   
 702	slug	0	1			0                                   
+702	text	0	1			0                                   
 702	title	0	1	 houses in munich 	'houses' 'in' 'munich'	0                                   
 8	field	67	1			0                                   
 8	slug	0	1	 robert delaunay 	'delaunay' 'robert'	0                                   
@@ -9901,8 +10156,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 90	extension	0	1	 jpg 	'jpg'	0                                   
 90	field	64	1	 glyptoteket copenhagen denmark photo by elizabeth george https unsplash com lziize 	'by' 'com' 'copenhagen' 'denmark' 'elizabeth' 'george' 'glyptoteket' 'https' 'lziize' 'photo' 'unsplash'	0                                   
 90	filename	0	1	 europa statue garden jpg 	'europa' 'garden' 'jpg' 'statue'	0                                   
+90	keywords	0	1			0                                   
 90	kind	0	1	 image 	'image'	0                                   
 90	slug	0	1			0                                   
+90	text	0	1			0                                   
 90	title	0	1	 europa statue garden 	'europa' 'garden' 'statue'	0                                   
 91	field	2	1	 sed eiusmod tempor encodidunt ut labore lore magna aliqua consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim aden minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea modo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo velit esse cillum dolore eu fugiat nulla pariatur excepteur sint full full lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua lorem ipsum odio orci at diam iaculis vivamus velit morbi nunc imperdiet dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium as you traverse the connecting hallway between the new and old wings you will see a gradual transition in architectural style 1 full full duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo nulla aenean libero eu purus egestas convallis orci ullamcorper consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim aden minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea modo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla 	'1' 'a' 'ab' 'accusantium' 'aden' 'adipiscing' 'adipisicing' 'aenean' 'aliqua' 'aliquip' 'amet' 'and' 'anim' 'aperiam' 'architecto' 'architectural' 'as' 'at' 'aute' 'beatae' 'between' 'cillum' 'connecting' 'consectetur' 'consequat' 'convallis' 'culpa' 'cupidatat' 'deserunt' 'diam' 'dicta' 'do' 'dolor' 'dolore' 'doloremque' 'duis' 'ea' 'eaque' 'egestas' 'eiusmod' 'elit' 'encodidunt' 'enim' 'error' 'esse' 'est' 'et' 'eu' 'ex' 'excepteur' 'exercitation' 'explicabo' 'fugiat' 'full' 'gradual' 'hallway' 'iaculis' 'id' 'illo' 'imperdiet' 'in' 'incididunt' 'inventore' 'ipsa' 'ipsum' 'irure' 'iste' 'labore' 'laboris' 'laborum' 'laudantium' 'libero' 'lore' 'lorem' 'magna' 'minim' 'modo' 'mollit' 'morbi' 'natus' 'new' 'nisi' 'non' 'nostrud' 'nulla' 'nunc' 'occaecat' 'odio' 'officia' 'old' 'omnis' 'orci' 'pariatur' 'perspiciatis' 'proident' 'purus' 'quae' 'quasi' 'qui' 'quis' 'rem' 'reprehenderit' 'sed' 'see' 'sint' 'sit' 'style' 'sunt' 'tempor' 'the' 'totam' 'transition' 'traverse' 'ullamco' 'ullamcorper' 'unde' 'ut' 'velit' 'veniam' 'veritatis' 'vitae' 'vivamus' 'voluptate' 'voluptatem' 'will' 'wings' 'you'	0                                   
 91	field	25	1	 museum updates 	'museum' 'updates'	0                                   
@@ -9915,8 +10172,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 94	extension	0	1	 jpg 	'jpg'	0                                   
 94	field	64	1	 painting by otto dix dresden war triptych photo by igor miske https unsplash com igormiske 	'by' 'com' 'dix' 'dresden' 'https' 'igor' 'igormiske' 'miske' 'otto' 'painting' 'photo' 'triptych' 'unsplash' 'war'	0                                   
 94	filename	0	1	 dresden war triptych quiet contemplation jpg 	'contemplation' 'dresden' 'jpg' 'quiet' 'triptych' 'war'	0                                   
+94	keywords	0	1			0                                   
 94	kind	0	1	 image 	'image'	0                                   
 94	slug	0	1			0                                   
+94	text	0	1			0                                   
 94	title	0	1	 guest quietly contemplating the dresden war triptych 	'contemplating' 'dresden' 'guest' 'quietly' 'the' 'triptych' 'war'	0                                   
 95	field	2	1			0                                   
 95	field	25	1	 special events 	'events' 'special'	0                                   
@@ -9929,8 +10188,10 @@ COPY public.searchindex ("elementId", attribute, "fieldId", "siteId", keywords, 
 98	extension	0	1	 jpg 	'jpg'	0                                   
 98	field	64	1	 yuya hata https unsplash com themirraz 	'com' 'hata' 'https' 'themirraz' 'unsplash' 'yuya'	0                                   
 98	filename	0	1	 europa pavilion facade jpg 	'europa' 'facade' 'jpg' 'pavilion'	0                                   
+98	keywords	0	1			0                                   
 98	kind	0	1	 image 	'image'	0                                   
 98	slug	0	1			0                                   
+98	text	0	1			0                                   
 98	title	0	1	 europa pavilion facade 	'europa' 'facade' 'pavilion'	0                                   
 99	field	2	1			0                                   
 99	field	25	1	 tickets 	'tickets'	0                                   

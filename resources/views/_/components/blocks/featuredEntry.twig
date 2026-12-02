@@ -1,3 +1,4 @@
+{% from '_/macros/text-color' import textColor %}
 {% set featuredEntry = theBlock.entry.eagerly().one() %}
 {% set title = featuredEntry.title %}
 {% set heroImage = featuredEntry.heroImage.eagerly().one() %}
@@ -11,7 +12,7 @@
             <a class="link no-underline" href="{{ featuredEntry.url }}" data-scroll data-scroll-speed="-3">
 
                 <div class="title-container" data-scroll data-scroll-speed="2">
-                    <h3 class="title {{ theBlock.textColor }} underline">
+                    <h3 class="title {{ textColor(theBlock.textColor, heroImage) }} underline">
                         {{ title }}
                     </h3>
                 </div>

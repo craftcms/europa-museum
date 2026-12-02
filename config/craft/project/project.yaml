@@ -1,4 +1,4 @@
-dateModified: 1795033141
+dateModified: 1796231399
 elementSources:
   CraftCms\Cms\Asset\Elements\Asset:
     - defaultSort:
@@ -66,10 +66,11 @@ elementSources:
     - defaultSort:
         - postDate
         - desc
-      defaultViewMode: ''
+      defaultViewMode: table
       disabled: true
       key: '*'
       page: Entries
+      showBadgeCount: false
       tableAttributes:
         - status
         - section
@@ -85,6 +86,7 @@ elementSources:
       disabled: true
       key: singles
       page: Entries
+      showBadgeCount: false
       tableAttributes:
         - dateUpdated
         - revisionCreator
@@ -97,10 +99,11 @@ elementSources:
     - defaultSort:
         - postDate
         - desc
-      defaultViewMode: ''
+      defaultViewMode: table
       disabled: false
       key: 'section:647de63e-c78e-4d05-b61d-013120b49d5d' # Collection
       page: Entries
+      showBadgeCount: false
       tableAttributes:
         - 'field:4e1408af-3452-4723-828d-1c779542492d' # Artist
         - 'field:547be893-d407-44df-9142-f0ba630ce0cb' # Year
@@ -109,17 +112,20 @@ elementSources:
     - condition:
         class: CraftCms\Cms\Entry\Conditions\EntryCondition
         conditionRules:
-          - class: CraftCms\Cms\Entry\Conditions\SectionConditionRule
-            operator: in
-            uid: aa445e89-a60f-41c4-bfef-b5f9cf2bd6a7
-            values:
-              - 977f4737-eaaa-4d0f-aadb-10251ee1c4ff # About
-              - 8f6c3046-e9ee-4df9-af84-6dc0199f01da # Contact
-              - 9d1ed50c-2239-4171-8b5a-ab121973301f # Home
-              - 0edb3240-3f53-4f13-a789-2bd0b6cae755 # Styleguide
-              - 8a02b167-35d9-4c71-bc4b-59ee401246e3 # Visit
+          operator: and
+          rules:
+            - class: CraftCms\Cms\Entry\Conditions\SectionConditionRule
+              operator: in
+              uid: aa445e89-a60f-41c4-bfef-b5f9cf2bd6a7
+              values:
+                - 977f4737-eaaa-4d0f-aadb-10251ee1c4ff # About
+                - 8f6c3046-e9ee-4df9-af84-6dc0199f01da # Contact
+                - 9d1ed50c-2239-4171-8b5a-ab121973301f # Home
+                - 0edb3240-3f53-4f13-a789-2bd0b6cae755 # Styleguide
+                - 8a02b167-35d9-4c71-bc4b-59ee401246e3 # Visit
         elementType: CraftCms\Cms\Entry\Elements\Entry
         fieldContext: global
+        forQuery: false
       defaultSort:
         - title
         - asc
@@ -127,19 +133,24 @@ elementSources:
       key: 'custom:63fcf928-a2ee-40a8-b65f-8159db404ba9'
       label: Main
       page: 'Landing Pages'
-      tableAttributes: '-'
+      showBadgeCount: false
+      tableAttributes:
+        - dateUpdated
       type: custom
     - condition:
         class: CraftCms\Cms\Entry\Conditions\EntryCondition
         conditionRules:
-          - class: CraftCms\Cms\Entry\Conditions\SectionConditionRule
-            operator: in
-            uid: 409caec8-2587-4a23-8bd9-3611af8ce672
-            values:
-              - 9b80c4d3-7a27-4bc4-af25-742e6cf5f77a # News
-              - b39c0003-6393-4175-8698-6edef920f7fd # Exhibitions
+          operator: and
+          rules:
+            - class: CraftCms\Cms\Entry\Conditions\SectionConditionRule
+              operator: in
+              uid: 409caec8-2587-4a23-8bd9-3611af8ce672
+              values:
+                - 9b80c4d3-7a27-4bc4-af25-742e6cf5f77a # News
+                - b39c0003-6393-4175-8698-6edef920f7fd # Exhibitions
         elementType: CraftCms\Cms\Entry\Elements\Entry
         fieldContext: global
+        forQuery: false
       defaultSort:
         - id
         - asc
@@ -147,15 +158,18 @@ elementSources:
       key: 'custom:675fd404-9708-4dda-9073-80fb3db21ac1'
       label: Feeds
       page: 'Landing Pages'
-      tableAttributes: '-'
+      showBadgeCount: false
+      tableAttributes:
+        - dateUpdated
       type: custom
     - defaultSort:
         - postDate
         - desc
-      defaultViewMode: ''
+      defaultViewMode: table
       disabled: false
       key: 'section:666bcffb-61d7-43b4-a9f5-8c51c458b356' # News Articles
       page: Programming
+      showBadgeCount: false
       tableAttributes:
         - postDate
         - authors
@@ -164,10 +178,11 @@ elementSources:
     - defaultSort:
         - structure
         - asc
-      defaultViewMode: ''
+      defaultViewMode: structure
       disabled: false
       key: 'section:c49dac11-102e-429e-8bcc-5c8d99508dcb' # Exhibits
       page: Programming
+      showBadgeCount: false
       tableAttributes:
         - dateUpdated
         - link
@@ -175,10 +190,11 @@ elementSources:
     - defaultSort:
         - structure
         - asc
-      defaultViewMode: ''
+      defaultViewMode: structure
       disabled: false
       key: 'section:3a55adc2-4d73-4e46-bf0b-17ec1b567f8f' # News Categories
       page: Taxonomies
+      showBadgeCount: false
       tableAttributes:
         - dateCreated
       type: native
