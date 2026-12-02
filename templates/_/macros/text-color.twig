@@ -1,0 +1,20 @@
+{#
+    Returns `dark` or `light` for a Text Color field over an image.
+    Automatic picks whichever contrasts with the image's average brightness.
+    Craft 6 has this built in: it samples each image's colors and offers `asset.analysis.colors.textColor()`.
+#}
+{% macro textColor(field, asset) %}
+    {%- if field.value != 'automatic' -%}
+        {{- field.value -}}
+    {%- elseif asset -%}
+        {# Loading the full image is slow, so measure each image once. #}
+        {%- cache globally using key "text-color-#{asset.id}-#{asset.dateModified|date('U')}" -%}
+            {%- set color = craft.app.images.loadImage(asset.getImageTransformSourcePath()).resize(1, 1).imagineImage.histogram()|first -%}
+            {#- Perceived brightness from 0 to 255: https://www.w3.org/TR/AERT/#color-contrast -#}
+            {%- set brightness = (color.getValue('red') * 299 + color.getValue('green') * 587 + color.getValue('blue') * 114) / 1000 -%}
+            {{- brightness >= 128 ? 'dark' : 'light' -}}
+        {%- endcache -%}
+    {%- else -%}
+        dark
+    {%- endif -%}
+{% endmacro %}

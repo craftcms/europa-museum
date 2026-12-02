@@ -45,12 +45,11 @@
         padding-right: 30px;
         text-align: center;
         opacity: 0;
-        transform: translateY(100%);
         transition: opacity 1s 0.5s;
+    }
 
-        &.whiteText {
-            color: #fff;
-        }
+    &.is-inview .title-container {
+        opacity: 1;
     }
 
     .title {
@@ -59,7 +58,15 @@
         text-transform: uppercase;
         user-select: none;
 
-        &.whiteText {
+        &.dark {
+            color: #000;
+
+            &.underline:before {
+                background-color: #000;
+            }
+        }
+
+        &.light {
             color: #fff;
 
             &.underline:before {
@@ -102,14 +109,6 @@
         }
     }
 
-    .is-inview {
-
-        &.title-container {
-            opacity: 1;
-        }
-
-    }
-
     // Responsive
 
     @media screen and (max-width: 767px) {
@@ -121,25 +120,7 @@
             @include aspect-ratio(4 3);
         }
 
-        .title-container {
-            transform: none;
-        }
-
     }
 
 }
 
-
-// Themes
-
-body.theme-dark {
-
-    .featured-entry-block {
-
-        .title.whiteText {
-            color: #fff;
-        }
-
-    }
-
-}

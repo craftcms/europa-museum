@@ -10,6 +10,23 @@ settings:
       __assoc__:
         -
           - label
+          - Automatic
+        -
+          - value
+          - automatic
+        -
+          - icon
+          - circle-half-stroke
+        -
+          - color
+          - ''
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
           - Dark
         -
           - value
@@ -22,7 +39,7 @@ settings:
           - '#000000'
         -
           - default
-          - '1'
+          - ''
     -
       __assoc__:
         -
