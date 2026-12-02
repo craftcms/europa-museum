@@ -187,6 +187,8 @@ DROP INDEX IF EXISTS public."relations_fieldId_sourceId_sourceSiteId_targetId_un
 DROP INDEX IF EXISTS public.plugins_handle_unq_idx;
 DROP INDEX IF EXISTS public.participant_updated_at_index;
 DROP INDEX IF EXISTS public.participant_index;
+DROP INDEX IF EXISTS public.oauth_device_codes_user_id_index;
+DROP INDEX IF EXISTS public.oauth_device_codes_client_id_index;
 DROP INDEX IF EXISTS public.notifications_notifiable_type_notifiable_id_index;
 DROP INDEX IF EXISTS public.jobs_queue_index;
 DROP INDEX IF EXISTS public.idx_zuzahrozcferjznidvanvcyqmqtwrpcwiogz;
@@ -220,6 +222,7 @@ DROP INDEX IF EXISTS public.idx_fyyuuxdzvtphzfvolblywnifpflewlfozpgb;
 DROP INDEX IF EXISTS public.idx_fspmnpdsygwpwmbjeevbrrwpmgejzjxbxldz;
 DROP INDEX IF EXISTS public.idx_fnnlxtlzpkluiddxvachowowqkpoyyzzquqd;
 DROP INDEX IF EXISTS public.idx_fiolxojrqjbbjdfvkrcewzrbhdiimwguvqaj;
+DROP INDEX IF EXISTS public.idx_f18cff1ecbdb45339743b36994206eec;
 DROP INDEX IF EXISTS public.idx_erobqipirifwcqorcaawaybccimefuhyptrr;
 DROP INDEX IF EXISTS public.idx_eojtuafrgytxfditxbcxekcaixriuifemhur;
 DROP INDEX IF EXISTS public.idx_eb591d66a103671b2c23a72f02b9dd73;
@@ -232,7 +235,9 @@ DROP INDEX IF EXISTS public.idx_d6db130325929c27a2450a2694783b41;
 DROP INDEX IF EXISTS public.idx_d0fa62d51974000ad827679a5446808f;
 DROP INDEX IF EXISTS public.idx_bpnrhznlcebxtyiawelmerdirswrrbmlmbyc;
 DROP INDEX IF EXISTS public.idx_b0e3db5db109b45235b9f372747316a0;
+DROP INDEX IF EXISTS public.idx_ab5adf93e2e941de67638bbd8cfd3092;
 DROP INDEX IF EXISTS public.idx_9783466b138212930822e02047fed290;
+DROP INDEX IF EXISTS public.idx_8e6648dd064468a4e23776705fcb1329;
 DROP INDEX IF EXISTS public.idx_6e78564a98f18121166682e3ab27abeb;
 DROP INDEX IF EXISTS public.idx_6e24461ac738931e79ed40fe88b42f28;
 DROP INDEX IF EXISTS public.idx_66c23d5024b4325b6e661b5b02329a01;
@@ -335,6 +340,8 @@ ALTER TABLE IF EXISTS ONLY public.plugins DROP CONSTRAINT IF EXISTS plugins_pkey
 ALTER TABLE IF EXISTS ONLY public.phpsessions DROP CONSTRAINT IF EXISTS phpsessions_pkey;
 ALTER TABLE IF EXISTS ONLY public.password_reset_tokens DROP CONSTRAINT IF EXISTS password_reset_tokens_pkey;
 ALTER TABLE IF EXISTS ONLY public.oauth_refresh_tokens DROP CONSTRAINT IF EXISTS oauth_refresh_tokens_pkey;
+ALTER TABLE IF EXISTS ONLY public.oauth_device_codes DROP CONSTRAINT IF EXISTS oauth_device_codes_user_code_unique;
+ALTER TABLE IF EXISTS ONLY public.oauth_device_codes DROP CONSTRAINT IF EXISTS oauth_device_codes_pkey;
 ALTER TABLE IF EXISTS ONLY public.oauth_clients DROP CONSTRAINT IF EXISTS oauth_clients_pkey;
 ALTER TABLE IF EXISTS ONLY public.oauth_auth_codes DROP CONSTRAINT IF EXISTS oauth_auth_codes_pkey;
 ALTER TABLE IF EXISTS ONLY public.oauth_access_tokens DROP CONSTRAINT IF EXISTS oauth_access_tokens_pkey;
@@ -523,6 +530,7 @@ DROP TABLE IF EXISTS public.plugins;
 DROP TABLE IF EXISTS public.phpsessions;
 DROP TABLE IF EXISTS public.password_reset_tokens;
 DROP TABLE IF EXISTS public.oauth_refresh_tokens;
+DROP TABLE IF EXISTS public.oauth_device_codes;
 DROP TABLE IF EXISTS public.oauth_clients;
 DROP TABLE IF EXISTS public.oauth_auth_codes;
 DROP TABLE IF EXISTS public.oauth_access_tokens;
@@ -619,7 +627,8 @@ CREATE TABLE public.activityevents (
     "siteId" bigint,
     "rootEventId" bigint,
     payload jsonb NOT NULL,
-    "occurredAt" timestamp(0) without time zone NOT NULL
+    "occurredAt" timestamp(0) without time zone NOT NULL,
+    "operationId" character varying(255)
 );
 
 
@@ -826,7 +835,6 @@ CREATE TABLE public.assetindexingsessions (
     "indexedVolumes" text,
     "totalEntries" integer,
     "processedEntries" integer DEFAULT 0 NOT NULL,
-    "cacheRemoteImages" boolean,
     "isCli" boolean DEFAULT false,
     "actionRequired" boolean DEFAULT false,
     "dateCreated" timestamp(0) without time zone NOT NULL,
@@ -1986,6 +1994,23 @@ CREATE TABLE public.oauth_clients (
 
 
 --
+-- Name: oauth_device_codes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.oauth_device_codes (
+    id character(80) NOT NULL,
+    user_id bigint,
+    client_id uuid NOT NULL,
+    user_code character(8) NOT NULL,
+    scopes text NOT NULL,
+    revoked boolean NOT NULL,
+    user_approved_at timestamp(0) without time zone,
+    last_polled_at timestamp(0) without time zone,
+    expires_at timestamp(0) without time zone
+);
+
+
+--
 -- Name: oauth_refresh_tokens; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2298,7 +2323,8 @@ CREATE TABLE public.searchindexqueue (
     id integer NOT NULL,
     "elementId" integer NOT NULL,
     "siteId" integer NOT NULL,
-    reserved boolean DEFAULT false NOT NULL
+    reserved boolean DEFAULT false NOT NULL,
+    "dateReserved" timestamp(0) without time zone
 );
 
 
@@ -3099,12 +3125,13 @@ CREATE TABLE public.volumes (
     uid character(36) DEFAULT '0'::bpchar NOT NULL,
     "titleTranslationMethod" character varying(255) DEFAULT 'site'::character varying NOT NULL,
     "titleTranslationKeyFormat" text,
-    fs character varying(255) NOT NULL,
+    disk character varying(255) NOT NULL,
     "altTranslationMethod" character varying(255) DEFAULT 'site'::character varying NOT NULL,
     "altTranslationKeyFormat" text,
     subpath character varying(255),
     "propagationMethod" character varying(255) DEFAULT 'custom'::character varying NOT NULL,
-    "hasUrls" boolean DEFAULT false NOT NULL
+    "hasUrls" boolean DEFAULT false NOT NULL,
+    "assetTransformer" character varying(255)
 );
 
 
@@ -3178,7 +3205,8 @@ CREATE TABLE public.widgets (
     settings jsonb,
     "dateCreated" timestamp(0) without time zone NOT NULL,
     "dateUpdated" timestamp(0) without time zone NOT NULL,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
+    uid character(36) DEFAULT '0'::bpchar NOT NULL,
+    color character varying(255) DEFAULT 'gray'::character varying
 );
 
 
@@ -3670,7 +3698,7 @@ ALTER TABLE ONLY public.workflows ALTER COLUMN id SET DEFAULT nextval('public.wo
 -- Data for Name: activityevents; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.activityevents (id, "eventType", source, "actorType", "actorId", "subjectType", "subjectId", "siteId", "rootEventId", payload, "occurredAt") FROM stdin;
+COPY public.activityevents (id, "eventType", source, "actorType", "actorId", "subjectType", "subjectId", "siteId", "rootEventId", payload, "occurredAt", "operationId") FROM stdin;
 \.
 
 
@@ -5094,7 +5122,7 @@ COPY public.imagetransforms (id, name, handle, mode, "position", width, height, 
 --
 
 COPY public.info (id, version, "schemaVersion", "dateCreated", "dateUpdated", uid, "configVersion") FROM stdin;
-1	6.0.0-beta.1	6.0.0.36	2019-11-25 23:37:04	2026-12-02 17:16:09	b11a290b-ac19-4da8-84ec-fb6620253195	gbkawlgscikg
+1	6.0.0-beta.3	6.0.0.45	2019-11-25 23:37:04	2026-12-02 20:38:12	b11a290b-ac19-4da8-84ec-fb6620253195	sLX6iosEV5oT
 \.
 
 
@@ -5386,7 +5414,19 @@ COPY public.migrations (id, migration, batch, track) FROM stdin;
 351	0001_01_01_000001_create_cache_table	2	\N
 352	0001_01_01_000002_create_jobs_table	2	\N
 353	2026_11_09_000000_disk_owned_asset_transformers	3	craft
+354	2026_11_13_000000_add_color_to_widgets	4	craft
+355	2026_11_13_000000_add_operation_id_to_activityevents	4	craft
+356	2026_11_13_000001_create_oauth_device_codes_table	4	craft
+357	2026_11_14_000000_replace_singles_entry_source	4	craft
+358	2026_11_17_000000_update_field_references	4	craft
+359	2026_11_17_000001_add_date_reserved_to_searchindexqueue	4	craft
 36	2017_12_02_004225_update_email_settings	1	craft
+360	2026_11_17_000001_replace_updates_widget_with_about_craft	4	craft
+361	2026_11_17_000002_add_source_id_index_to_fieldreferences	4	craft
+362	2026_11_19_000000_add_primary_owner_id_index_to_addresses	4	craft
+363	2026_11_19_000001_add_asset_transformer_to_volumes	4	craft
+364	2026_11_20_000000_rename_volumes_fs_to_disk	4	craft
+365	2026_11_21_000000_drop_cache_remote_images_from_asset_indexing_sessions	4	craft
 37	2017_12_04_000001_templatecache_index_tune_deux	1	craft
 38	2017_12_05_130908_remove_craftidtokens_refreshtoken_column	1	craft
 39	2017_12_18_143135_longtext_query_column	1	craft
@@ -5492,6 +5532,14 @@ COPY public.oauth_clients (id, owner_type, owner_id, name, secret, provider, red
 
 
 --
+-- Data for Name: oauth_device_codes; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.oauth_device_codes (id, user_id, client_id, user_code, scopes, revoked, user_approved_at, last_polled_at, expires_at) FROM stdin;
+\.
+
+
+--
 -- Data for Name: oauth_refresh_tokens; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -5504,7 +5552,7 @@ COPY public.oauth_refresh_tokens (id, access_token_id, revoked, expires_at) FROM
 --
 
 COPY public.plugins (id, handle, version, "schemaVersion", "installDate", "dateCreated", "dateUpdated", uid) FROM stdin;
-26	ckeditor	6.0.0-beta.1	6.0.0.0	2024-02-05 20:35:46	2024-02-05 20:35:46	2026-11-18 20:26:40	99a71ffe-9fa6-4df2-acd1-993892a1768b
+26	ckeditor	6.0.0-beta.2	6.0.0.0	2024-02-05 20:35:46	2024-02-05 20:35:46	2026-12-02 20:38:09	99a71ffe-9fa6-4df2-acd1-993892a1768b
 \.
 
 
@@ -5566,7 +5614,7 @@ ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.6	"italic"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.7	"bulletedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.8	"numberedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.9	"link"
-dateModified	1796231399
+dateModified	1796243892
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.0.defaultSort.0	"dateCreated"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.0.defaultSort.1	"desc"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.0.defaultViewMode	""
@@ -5617,117 +5665,138 @@ elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.3.label	"Needs Alt Text"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.3.tableAttributes.0	"dateCreated"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.3.tableAttributes.1	"kind"
 elementSources.CraftCms\\Cms\\Asset\\Elements\\Asset.3.type	"custom"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.defaultSort.0	"postDate"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.defaultSort.1	"desc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.defaultViewMode	"table"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.disabled	true
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.key	"*"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.page	"Entries"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.0	"status"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.1	"section"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.2	"postDate"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.3	"expiryDate"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.4	"authors"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.tableAttributes.5	"link"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.key	"section:977f4737-eaaa-4d0f-aadb-10251ee1c4ff"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.page	"Singles"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.0.type	"native"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.defaultSort.0	"title"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.defaultSort.1	"asc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.defaultViewMode	"cards"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.disabled	true
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.key	"singles"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.page	"Entries"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.tableAttributes.0	"dateUpdated"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.tableAttributes.1	"revisionCreator"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.tableAttributes.2	"link"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.key	"section:8f6c3046-e9ee-4df9-af84-6dc0199f01da"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.page	"Singles"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.1.type	"native"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.heading	"Library"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.key	"heading:26da75a2-1e2e-4bfd-a763-b6769e8cbf02"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.page	"Entries"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.type	"heading"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.defaultSort.0	"postDate"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.defaultSort.1	"desc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.defaultViewMode	"table"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.disabled	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.key	"section:647de63e-c78e-4d05-b61d-013120b49d5d"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.page	"Entries"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.tableAttributes.0	"field:4e1408af-3452-4723-828d-1c779542492d"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.tableAttributes.1	"field:547be893-d407-44df-9142-f0ba630ce0cb"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.tableAttributes.2	"field:71424eae-6314-46d2-8aff-8fe8be940860"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.defaultSort.0	"postDate"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.defaultSort.1	"desc"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.defaultViewMode	"table"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.disabled	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.key	"section:647de63e-c78e-4d05-b61d-013120b49d5d"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.page	"Entries"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.tableAttributes.0	"field:4e1408af-3452-4723-828d-1c779542492d"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.tableAttributes.1	"field:547be893-d407-44df-9142-f0ba630ce0cb"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.tableAttributes.2	"field:71424eae-6314-46d2-8aff-8fe8be940860"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.10.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.operator	"and"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.operator	"in"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.uid	"aa445e89-a60f-41c4-bfef-b5f9cf2bd6a7"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.values.0	"977f4737-eaaa-4d0f-aadb-10251ee1c4ff"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.values.1	"8f6c3046-e9ee-4df9-af84-6dc0199f01da"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.values.2	"9d1ed50c-2239-4171-8b5a-ab121973301f"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.values.3	"0edb3240-3f53-4f13-a789-2bd0b6cae755"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.conditionRules.rules.0.values.4	"8a02b167-35d9-4c71-bc4b-59ee401246e3"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.elementType	"CraftCms\\\\Cms\\\\Entry\\\\Elements\\\\Entry"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.fieldContext	"global"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.condition.forQuery	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.defaultSort.0	"title"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.defaultSort.1	"asc"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.defaultViewMode	"cards"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.key	"custom:63fcf928-a2ee-40a8-b65f-8159db404ba9"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.label	"Main"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.page	"Landing Pages"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.tableAttributes.0	"dateUpdated"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.11.type	"custom"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.conditionRules.operator	"and"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.conditionRules.rules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.conditionRules.rules.0.operator	"in"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.conditionRules.rules.0.uid	"409caec8-2587-4a23-8bd9-3611af8ce672"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.conditionRules.rules.0.values.0	"9b80c4d3-7a27-4bc4-af25-742e6cf5f77a"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.conditionRules.rules.0.values.1	"b39c0003-6393-4175-8698-6edef920f7fd"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.elementType	"CraftCms\\\\Cms\\\\Entry\\\\Elements\\\\Entry"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.fieldContext	"global"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.condition.forQuery	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.defaultSort.0	"id"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.defaultSort.1	"asc"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.defaultViewMode	"cards"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.key	"custom:675fd404-9708-4dda-9073-80fb3db21ac1"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.label	"Feeds"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.page	"Landing Pages"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.tableAttributes.0	"dateUpdated"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.12.type	"custom"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.defaultSort.0	"postDate"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.defaultSort.1	"desc"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.defaultViewMode	"table"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.disabled	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.key	"section:666bcffb-61d7-43b4-a9f5-8c51c458b356"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.page	"Programming"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.tableAttributes.0	"postDate"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.tableAttributes.1	"authors"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.tableAttributes.2	"link"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.13.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.defaultSort.0	"structure"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.defaultSort.1	"asc"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.defaultViewMode	"structure"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.disabled	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.key	"section:c49dac11-102e-429e-8bcc-5c8d99508dcb"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.page	"Programming"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.tableAttributes.0	"dateUpdated"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.tableAttributes.1	"link"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.14.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.defaultSort.0	"structure"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.defaultSort.1	"asc"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.defaultViewMode	"structure"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.disabled	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.key	"section:3a55adc2-4d73-4e46-bf0b-17ec1b567f8f"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.page	"Taxonomies"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.showBadgeCount	false
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.tableAttributes.0	"dateCreated"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.15.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.disabled	true
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.key	"section:b39c0003-6393-4175-8698-6edef920f7fd"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.page	"Singles"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.2.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.disabled	true
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.key	"section:9d1ed50c-2239-4171-8b5a-ab121973301f"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.page	"Singles"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.3.type	"native"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.operator	"and"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.operator	"in"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.uid	"aa445e89-a60f-41c4-bfef-b5f9cf2bd6a7"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.0	"977f4737-eaaa-4d0f-aadb-10251ee1c4ff"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.1	"8f6c3046-e9ee-4df9-af84-6dc0199f01da"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.2	"9d1ed50c-2239-4171-8b5a-ab121973301f"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.3	"0edb3240-3f53-4f13-a789-2bd0b6cae755"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.conditionRules.rules.0.values.4	"8a02b167-35d9-4c71-bc4b-59ee401246e3"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.elementType	"CraftCms\\\\Cms\\\\Entry\\\\Elements\\\\Entry"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.fieldContext	"global"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.condition.forQuery	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.defaultSort.0	"title"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.defaultSort.1	"asc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.defaultViewMode	"cards"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.key	"custom:63fcf928-a2ee-40a8-b65f-8159db404ba9"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.label	"Main"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.page	"Landing Pages"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.tableAttributes.0	"dateUpdated"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.type	"custom"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\EntryCondition"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.operator	"and"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.class	"CraftCms\\\\Cms\\\\Entry\\\\Conditions\\\\SectionConditionRule"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.operator	"in"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.uid	"409caec8-2587-4a23-8bd9-3611af8ce672"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.values.0	"9b80c4d3-7a27-4bc4-af25-742e6cf5f77a"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.conditionRules.rules.0.values.1	"b39c0003-6393-4175-8698-6edef920f7fd"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.elementType	"CraftCms\\\\Cms\\\\Entry\\\\Elements\\\\Entry"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.fieldContext	"global"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.condition.forQuery	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.defaultSort.0	"id"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.defaultSort.1	"asc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.defaultViewMode	"cards"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.key	"custom:675fd404-9708-4dda-9073-80fb3db21ac1"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.label	"Feeds"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.page	"Landing Pages"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.tableAttributes.0	"dateUpdated"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.type	"custom"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.defaultSort.0	"postDate"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.defaultSort.1	"desc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.defaultViewMode	"table"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.disabled	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.key	"section:666bcffb-61d7-43b4-a9f5-8c51c458b356"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.page	"Programming"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.tableAttributes.0	"postDate"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.tableAttributes.1	"authors"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.tableAttributes.2	"link"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.disabled	true
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.key	"section:89b839c5-5a0f-4d66-8c70-2a3fe6096220"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.page	"Singles"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.4.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.disabled	true
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.key	"section:9b80c4d3-7a27-4bc4-af25-742e6cf5f77a"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.page	"Singles"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.5.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.disabled	true
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.key	"section:0edb3240-3f53-4f13-a789-2bd0b6cae755"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.page	"Singles"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.6.type	"native"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.defaultSort.0	"structure"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.defaultSort.1	"asc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.defaultViewMode	"structure"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.disabled	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.key	"section:c49dac11-102e-429e-8bcc-5c8d99508dcb"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.page	"Programming"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.tableAttributes.0	"dateUpdated"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.tableAttributes.1	"link"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.disabled	true
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.key	"section:8a02b167-35d9-4c71-bc4b-59ee401246e3"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.page	"Singles"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.7.type	"native"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultSort.0	"structure"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultSort.1	"asc"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultViewMode	"structure"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.disabled	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.key	"section:3a55adc2-4d73-4e46-bf0b-17ec1b567f8f"
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.page	"Taxonomies"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultSort.0	"postDate"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultSort.1	"desc"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.defaultViewMode	"table"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.disabled	true
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.key	"*"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.page	"Entries"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.showBadgeCount	false
-elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.0	"dateCreated"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.0	"status"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.1	"section"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.2	"postDate"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.3	"expiryDate"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.4	"authors"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.tableAttributes.5	"link"
 elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.8.type	"native"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.9.heading	"Library"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.9.key	"heading:26da75a2-1e2e-4bfd-a763-b6769e8cbf02"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.9.page	"Entries"
+elementSources.CraftCms\\Cms\\Entry\\Elements\\Entry.9.type	"heading"
 elementSourcesPages.craft\\elements\\Entry.Entries.icon	"newspaper"
 elementSourcesPages.craft\\elements\\Entry.Landing Pages.icon	"diagram-subtask"
 elementSourcesPages.craft\\elements\\Entry.Programming.icon	"calendar-lines-pen"
@@ -8928,7 +8997,7 @@ sites.c42694e0-26f4-46d0-9ffe-3e7fe6a64cb9.sortOrder	1
 system.edition	"pro"
 system.name	"Europa Museum"
 system.retryDuration	null
-system.schemaVersion	"6.0.0.36"
+system.schemaVersion	"6.0.0.45"
 system.timeZone	"America/Los_Angeles"
 users.allowPublicRegistration	false
 users.deactivateByDefault	false
@@ -9058,6 +9127,7 @@ users.photoVolumeUid	"a36fa6aa-4824-448f-82cf-b3086f8582c5"
 users.requireEmailVerification	true
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.altTranslationKeyFormat	null
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.altTranslationMethod	"none"
+volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.disk	"disk"
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fieldLayouts.2fc24cd3-ec80-4317-be47-c3ba6217e7b8.cardThumbAlignment	"end"
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fieldLayouts.2fc24cd3-ec80-4317-be47-c3ba6217e7b8.cardView.0	"filename"
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fieldLayouts.2fc24cd3-ec80-4317-be47-c3ba6217e7b8.cardView.1	"dateCreated"
@@ -9093,7 +9163,6 @@ volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fieldLayouts.2fc24cd3-ec80-4317-be4
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fieldLayouts.2fc24cd3-ec80-4317-be47-c3ba6217e7b8.tabs.0.uid	"b74578dd-0f56-4659-bb31-73f8e5976b00"
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fieldLayouts.2fc24cd3-ec80-4317-be47-c3ba6217e7b8.tabs.0.userCondition	null
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fieldLayouts.2fc24cd3-ec80-4317-be47-c3ba6217e7b8.thumbFieldKey	null
-volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.fs	"disk"
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.handle	"resources"
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.hasUrls	true
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.name	"Resources"
@@ -9106,6 +9175,7 @@ volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.transformFs	""
 volumes.39bbec04-e985-41b5-92c1-2b1aa044796e.transformSubpath	""
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.altTranslationKeyFormat	null
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.altTranslationMethod	"site"
+volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.disk	"disk"
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fieldLayouts.73319165-f289-4758-a3f8-a617823df46f.cardThumbAlignment	"end"
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fieldLayouts.73319165-f289-4758-a3f8-a617823df46f.cardView.0	"layoutElement:31c9ee1b-2972-4e0e-8996-72fce12f51e7"
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fieldLayouts.73319165-f289-4758-a3f8-a617823df46f.cardView.1	"layoutElement:d67bb30f-1456-486a-991d-618c2abe2c36"
@@ -9198,7 +9268,6 @@ volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fieldLayouts.73319165-f289-4758-a3f
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fieldLayouts.73319165-f289-4758-a3f8-a617823df46f.tabs.0.uid	"4137e69d-a442-464d-8260-f253f42201c5"
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fieldLayouts.73319165-f289-4758-a3f8-a617823df46f.tabs.0.userCondition	null
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fieldLayouts.73319165-f289-4758-a3f8-a617823df46f.thumbFieldKey	null
-volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.fs	"disk"
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.handle	"images"
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.hasUrls	true
 volumes.a36fa6aa-4824-448f-82cf-b3086f8582c5.name	"Images"
@@ -10696,9 +10765,9 @@ COPY public.volumefolders (id, "parentId", "volumeId", name, path, "dateCreated"
 -- Data for Name: volumes; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.volumes (id, "fieldLayoutId", name, handle, "sortOrder", "dateCreated", "dateUpdated", "dateDeleted", uid, "titleTranslationMethod", "titleTranslationKeyFormat", fs, "altTranslationMethod", "altTranslationKeyFormat", subpath, "propagationMethod", "hasUrls") FROM stdin;
-1	1	Images	images	1	2019-11-25 23:37:05	2026-11-09 15:11:00	\N	a36fa6aa-4824-448f-82cf-b3086f8582c5	site	\N	disk	site	\N	images	custom	t
-3	28	Resources	resources	2	2025-11-20 20:10:37	2026-11-09 15:11:00	\N	39bbec04-e985-41b5-92c1-2b1aa044796e	site	\N	disk	none	\N	resources	custom	t
+COPY public.volumes (id, "fieldLayoutId", name, handle, "sortOrder", "dateCreated", "dateUpdated", "dateDeleted", uid, "titleTranslationMethod", "titleTranslationKeyFormat", disk, "altTranslationMethod", "altTranslationKeyFormat", subpath, "propagationMethod", "hasUrls", "assetTransformer") FROM stdin;
+1	1	Images	images	1	2019-11-25 23:37:05	2026-11-09 15:11:00	\N	a36fa6aa-4824-448f-82cf-b3086f8582c5	site	\N	disk	site	\N	images	custom	t	\N
+3	28	Resources	resources	2	2025-11-20 20:10:37	2026-11-09 15:11:00	\N	39bbec04-e985-41b5-92c1-2b1aa044796e	site	\N	disk	none	\N	resources	custom	t	\N
 \.
 
 
@@ -10714,16 +10783,16 @@ COPY public.webauthn (id, "userId", "credentialId", credential, "credentialName"
 -- Data for Name: widgets; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.widgets (id, "userId", type, "sortOrder", colspan, settings, "dateCreated", "dateUpdated", uid) FROM stdin;
-37	324	CraftCms\\Cms\\Dashboard\\Widgets\\RecentEntries	1	\N	{"limit": 10, "siteId": 1, "section": "*"}	2021-06-11 15:47:35	2021-06-11 15:47:35	810ed761-8961-4805-aff6-7e6b1572514b
-38	324	CraftCms\\Cms\\Dashboard\\Widgets\\CraftSupport	2	\N	[]	2021-06-11 15:47:35	2021-06-11 15:47:35	ba0149be-75ec-4dc7-a996-b0e4e54a4111
-39	324	CraftCms\\Cms\\Dashboard\\Widgets\\Updates	3	\N	[]	2021-06-11 15:47:35	2021-06-11 15:47:35	ed9757ff-1ca4-4aa4-8c2c-df34f0291282
-40	324	CraftCms\\Cms\\Dashboard\\Widgets\\Feed	4	\N	{"url": "https://craftcms.com/news.rss", "limit": 5, "title": "Craft News"}	2021-06-11 15:47:35	2021-06-11 15:47:35	ce893aef-9ff2-45e1-aad3-399a4a28303e
-49	879	CraftCms\\Cms\\Dashboard\\Widgets\\RecentEntries	4	\N	{"limit": 10, "siteId": 1, "section": "*"}	2021-07-07 22:38:45	2022-03-11 03:18:24	704b64b1-a3f6-4969-82e2-35e0701c0b23
-50	879	CraftCms\\Cms\\Dashboard\\Widgets\\CraftSupport	2	\N	[]	2021-07-07 22:38:45	2022-03-11 03:18:27	84116799-14f6-4cf2-a926-2e83649c4896
-51	879	CraftCms\\Cms\\Dashboard\\Widgets\\Updates	3	\N	[]	2021-07-07 22:38:45	2022-03-11 03:18:24	5c4a1607-32a2-414e-baf3-12d02debacb3
-52	879	CraftCms\\Cms\\Dashboard\\Widgets\\Feed	1	\N	{"url": "https://craftcms.com/news.rss", "limit": 5, "title": "Craft News"}	2021-07-07 22:38:45	2022-03-11 03:18:27	2d5bd875-237f-41ed-b2d1-d20e41af5cc6
-69	879	modules\\demos\\widgets\\Guide	1	\N	[]	2021-07-21 17:48:48	2021-07-21 17:48:52	2fdce342-8833-4392-894b-695f1677e43c
+COPY public.widgets (id, "userId", type, "sortOrder", colspan, settings, "dateCreated", "dateUpdated", uid, color) FROM stdin;
+37	324	CraftCms\\Cms\\Dashboard\\Widgets\\RecentEntries	1	\N	{"limit": 10, "siteId": 1, "section": "*"}	2021-06-11 15:47:35	2021-06-11 15:47:35	810ed761-8961-4805-aff6-7e6b1572514b	gray
+38	324	CraftCms\\Cms\\Dashboard\\Widgets\\CraftSupport	2	\N	[]	2021-06-11 15:47:35	2021-06-11 15:47:35	ba0149be-75ec-4dc7-a996-b0e4e54a4111	gray
+39	324	CraftCms\\Cms\\Dashboard\\Widgets\\AboutCraft	3	\N	[]	2021-06-11 15:47:35	2026-12-02 20:38:12	ed9757ff-1ca4-4aa4-8c2c-df34f0291282	gray
+40	324	CraftCms\\Cms\\Dashboard\\Widgets\\Feed	4	\N	{"url": "https://craftcms.com/news.rss", "limit": 5, "title": "Craft News"}	2021-06-11 15:47:35	2021-06-11 15:47:35	ce893aef-9ff2-45e1-aad3-399a4a28303e	gray
+49	879	CraftCms\\Cms\\Dashboard\\Widgets\\RecentEntries	4	\N	{"limit": 10, "siteId": 1, "section": "*"}	2021-07-07 22:38:45	2022-03-11 03:18:24	704b64b1-a3f6-4969-82e2-35e0701c0b23	gray
+50	879	CraftCms\\Cms\\Dashboard\\Widgets\\CraftSupport	2	\N	[]	2021-07-07 22:38:45	2022-03-11 03:18:27	84116799-14f6-4cf2-a926-2e83649c4896	gray
+51	879	CraftCms\\Cms\\Dashboard\\Widgets\\AboutCraft	3	\N	[]	2021-07-07 22:38:45	2026-12-02 20:38:12	5c4a1607-32a2-414e-baf3-12d02debacb3	gray
+52	879	CraftCms\\Cms\\Dashboard\\Widgets\\Feed	1	\N	{"url": "https://craftcms.com/news.rss", "limit": 5, "title": "Craft News"}	2021-07-07 22:38:45	2022-03-11 03:18:27	2d5bd875-237f-41ed-b2d1-d20e41af5cc6	gray
+69	879	modules\\demos\\widgets\\Guide	1	\N	[]	2021-07-21 17:48:48	2021-07-21 17:48:52	2fdce342-8833-4392-894b-695f1677e43c	gray
 \.
 
 
@@ -10916,7 +10985,7 @@ SELECT pg_catalog.setval('public.info_id_seq', 1, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 353, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 365, true);
 
 
 --
@@ -11589,6 +11658,22 @@ ALTER TABLE ONLY public.oauth_auth_codes
 
 ALTER TABLE ONLY public.oauth_clients
     ADD CONSTRAINT oauth_clients_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: oauth_device_codes oauth_device_codes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.oauth_device_codes
+    ADD CONSTRAINT oauth_device_codes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: oauth_device_codes oauth_device_codes_user_code_unique; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.oauth_device_codes
+    ADD CONSTRAINT oauth_device_codes_user_code_unique UNIQUE (user_code);
 
 
 --
@@ -12351,10 +12436,24 @@ CREATE INDEX idx_6e78564a98f18121166682e3ab27abeb ON public.activityevents USING
 
 
 --
+-- Name: idx_8e6648dd064468a4e23776705fcb1329; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_8e6648dd064468a4e23776705fcb1329 ON public.fieldreferences USING btree ("sourceId");
+
+
+--
 -- Name: idx_9783466b138212930822e02047fed290; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX idx_9783466b138212930822e02047fed290 ON public.fieldreferences USING btree ("targetId");
+
+
+--
+-- Name: idx_ab5adf93e2e941de67638bbd8cfd3092; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_ab5adf93e2e941de67638bbd8cfd3092 ON public.activityevents USING btree ("operationId", "occurredAt", id);
 
 
 --
@@ -12439,6 +12538,13 @@ CREATE INDEX idx_eojtuafrgytxfditxbcxekcaixriuifemhur ON public.imagetransformin
 --
 
 CREATE INDEX idx_erobqipirifwcqorcaawaybccimefuhyptrr ON public.elements USING btree ("canonicalId");
+
+
+--
+-- Name: idx_f18cff1ecbdb45339743b36994206eec; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_f18cff1ecbdb45339743b36994206eec ON public.addresses USING btree ("primaryOwnerId");
 
 
 --
@@ -12670,6 +12776,20 @@ CREATE INDEX jobs_queue_index ON public.jobs USING btree (queue);
 --
 
 CREATE INDEX notifications_notifiable_type_notifiable_id_index ON public.notifications USING btree (notifiable_type, notifiable_id);
+
+
+--
+-- Name: oauth_device_codes_client_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX oauth_device_codes_client_id_index ON public.oauth_device_codes USING btree (client_id);
+
+
+--
+-- Name: oauth_device_codes_user_id_index; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX oauth_device_codes_user_id_index ON public.oauth_device_codes USING btree (user_id);
 
 
 --

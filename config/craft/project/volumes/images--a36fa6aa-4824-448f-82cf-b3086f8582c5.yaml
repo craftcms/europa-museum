@@ -1,5 +1,6 @@
 altTranslationKeyFormat: null
 altTranslationMethod: site
+disk: disk
 fieldLayouts:
   73319165-f289-4758-a3f8-a617823df46f:
     cardThumbAlignment: end
@@ -97,7 +98,6 @@ fieldLayouts:
         uid: 4137e69d-a442-464d-8260-f253f42201c5
         userCondition: null
     thumbFieldKey: null
-fs: disk
 handle: images
 hasUrls: true
 name: Images

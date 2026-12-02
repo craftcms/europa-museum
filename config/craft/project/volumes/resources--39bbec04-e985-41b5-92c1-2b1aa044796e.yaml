@@ -1,5 +1,6 @@
 altTranslationKeyFormat: null
 altTranslationMethod: none
+disk: disk
 fieldLayouts:
   2fc24cd3-ec80-4317-be47-c3ba6217e7b8:
     cardThumbAlignment: end
@@ -40,7 +41,6 @@ fieldLayouts:
         uid: b74578dd-0f56-4659-bb31-73f8e5976b00
         userCondition: null
     thumbFieldKey: null
-fs: disk
 handle: resources
 hasUrls: true
 name: Resources
