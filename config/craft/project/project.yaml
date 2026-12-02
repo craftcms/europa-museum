@@ -1,4 +1,4 @@
-dateModified: 1796231399
+dateModified: 1796243892
 elementSources:
   CraftCms\Cms\Asset\Elements\Asset:
     - defaultSort:
@@ -63,6 +63,38 @@ elementSources:
         - kind
       type: custom
   CraftCms\Cms\Entry\Elements\Entry:
+    - disabled: true
+      key: 'section:977f4737-eaaa-4d0f-aadb-10251ee1c4ff' # About
+      page: Singles
+      type: native
+    - disabled: true
+      key: 'section:8f6c3046-e9ee-4df9-af84-6dc0199f01da' # Contact
+      page: Singles
+      type: native
+    - disabled: true
+      key: 'section:b39c0003-6393-4175-8698-6edef920f7fd' # Exhibitions
+      page: Singles
+      type: native
+    - disabled: true
+      key: 'section:9d1ed50c-2239-4171-8b5a-ab121973301f' # Home
+      page: Singles
+      type: native
+    - disabled: true
+      key: 'section:89b839c5-5a0f-4d66-8c70-2a3fe6096220' # Navigation
+      page: Singles
+      type: native
+    - disabled: true
+      key: 'section:9b80c4d3-7a27-4bc4-af25-742e6cf5f77a' # News
+      page: Singles
+      type: native
+    - disabled: true
+      key: 'section:0edb3240-3f53-4f13-a789-2bd0b6cae755' # Styleguide
+      page: Singles
+      type: native
+    - disabled: true
+      key: 'section:8a02b167-35d9-4c71-bc4b-59ee401246e3' # Visit
+      page: Singles
+      type: native
     - defaultSort:
         - postDate
         - desc
@@ -77,19 +109,6 @@ elementSources:
         - postDate
         - expiryDate
         - authors
-        - link
-      type: native
-    - defaultSort:
-        - title
-        - asc
-      defaultViewMode: cards
-      disabled: true
-      key: singles
-      page: Entries
-      showBadgeCount: false
-      tableAttributes:
-        - dateUpdated
-        - revisionCreator
         - link
       type: native
     - heading: Library
@@ -318,5 +337,5 @@ system:
   edition: pro
   name: 'Europa Museum'
   retryDuration: null
-  schemaVersion: 6.0.0.36
+  schemaVersion: 6.0.0.45
   timeZone: America/Los_Angeles
