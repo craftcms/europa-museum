@@ -1,3 +1,4 @@
+{% from '_/macros/text-color' import textColor %}
 {% set isFirst = isFirst ? 'isFirst' : '' %}
 
 {% set image = theBlock.image.eagerly().one() %}
@@ -5,7 +6,7 @@
 
 {% set hasHeroImage = entry.heroImage is not empty %}
 
-<div class="content-block image-and-headings-block {{ isFirst }} {{ highlightText }} text-color-scheme-{{ theBlock.textColor }}" data-scroll-section>
+<div class="content-block image-and-headings-block {{ isFirst }} {{ highlightText }} text-color-scheme-{{ textColor(theBlock.textColor, image) }}" data-scroll-section>
 
     <div class="image-and-headings-container">
 
