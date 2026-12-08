@@ -1,4 +1,5 @@
 {% extends "_/layouts/site" %}
+{% from '_/macros/image-url' import imageUrl %}
 
 {% set indexType = entry.type.handle %}
 {% set isCategory = indexType == 'newsCategory' %}
@@ -90,7 +91,7 @@
 
                 {% set articleImage = newsEntry.heroImage | first %}
 
-                {% set articleImageUrl = articleImage.getUrl({
+                {% set articleImageUrl = imageUrl(articleImage, {
                     width: 440,
                     quality: 80,
                     format: 'jpg',

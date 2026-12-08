@@ -1,11 +1,12 @@
 {% extends "_/layouts/site" %}
+{% from '_/macros/image-url' import imageUrl %}
 
 {% set heroImage = entry.heroImage.one() %}
 
 {% block content %}
 
     {% if heroImage %}
-        {% set heroImageUrl = heroImage.getUrl({
+        {% set heroImageUrl = imageUrl(heroImage, {
             width: 1024,
             quality: 80,
             format: 'jpg',

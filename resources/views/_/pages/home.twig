@@ -1,4 +1,5 @@
 {% extends "_/layouts/site" %}
+{% from '_/macros/image-url' import imageUrl %}
 
 {% block content %}
 
@@ -49,7 +50,7 @@
                     {% set exhibitEndDate = exhibit.expiryDate | date('m.y') | default('') %}
                     {% set exhibitHeroImage = exhibit.heroImage.one() %}
 
-                    {% set exhibitHeroImageUrl = exhibitHeroImage.getUrl({
+                    {% set exhibitHeroImageUrl = imageUrl(exhibitHeroImage, {
                         width: 650,
                         quality: 80,
                         format: 'jpg',

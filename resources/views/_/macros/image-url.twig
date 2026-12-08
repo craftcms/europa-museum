@@ -1,0 +1,9 @@
+{#
+    Returns the URL of an image transform.
+    Files Craft can't transform, such as SVGs, return their own URL.
+#}
+{% macro imageUrl(asset, transform) %}
+    {%- if asset -%}
+        {{- asset.extension in ['gif', 'svg'] ? asset.url : asset.transform(transform).url -}}
+    {%- endif -%}
+{% endmacro %}
