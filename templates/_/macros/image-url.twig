@@ -1,0 +1,9 @@
+{#
+    Returns the URL of an image transform.
+    Craft 6 deprecates transform arguments to `asset.getUrl()` in favor of `asset.transform(transform).url`.
+#}
+{% macro imageUrl(asset, transform) %}
+    {%- if asset -%}
+        {{- asset.getUrl(transform) -}}
+    {%- endif -%}
+{% endmacro %}
