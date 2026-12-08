@@ -10,6 +10,10 @@
  */
 
 use CraftCms\Cms\Config\GeneralConfig;
+use CraftCms\Cms\Config\ImagesConfig;
+use CraftCms\Cms\Config\RoutingConfig;
+use CraftCms\Cms\Config\SecurityConfig;
+use CraftCms\Cms\Config\UsersConfig;
 
 return GeneralConfig::create()
     // Set the default week start day for date pickers (0 = Sunday, 1 = Monday, etc.)
@@ -17,9 +21,9 @@ return GeneralConfig::create()
     // Preload Single entries as Twig variables
     ->preloadSingles()
     // Prevent user enumeration attacks
-    ->preventUserEnumeration()
+    ->security(SecurityConfig::create()->preventUserEnumeration())
     // Prevent the front-end Login page
-    ->loginPath(false)
+    ->routing(RoutingConfig::create()->loginPath(false))
     // Set the @webroot alias so the clear-caches command knows where to find CP resources
     ->aliases([
         '@webroot' => public_path(),
@@ -30,9 +34,8 @@ return GeneralConfig::create()
         'subRight' => true,
     ])
     ->disallowRobots(true)
-    ->useEmailAsUsername(true)
-    ->upscaleImages(false)
-    ->transformGifs(false)
+    ->users(UsersConfig::create()->useEmailAsUsername())
+    ->images(ImagesConfig::create()->upscale(false)->transformGifs(false))
     // Europa's control panel icon and login page logo, from ASSET_URL on the hosted demos
     ->cpIconUrl(rtrim((string) env('ASSET_URL'), '/').'/assets/images/cp-icon.svg')
     ->cpLogoUrl(rtrim((string) env('ASSET_URL'), '/').'/assets/images/cp-logo.svg')

@@ -1,3 +1,5 @@
+{% from '_/macros/image-url' import imageUrl %}
+
 {% set usesAssets = theBlock.slideType == 'assets' %}
 {% set slideImages = theBlock.slideImages.eagerly().all() %}
 {% set slideEntries = theBlock.slideEntries.eagerly().all() %}
@@ -41,7 +43,7 @@
                 {% for slideImage in slideImages %}
 
                     {% set image = slideImage %}
-                    {% set imageUrl = image.getUrl({
+                    {% set imageUrl = imageUrl(image, {
                         width: 500,
                         height: 500,
                         quality: 80,
@@ -72,7 +74,7 @@
                 {% for slideEntry in slideEntries | filter(e => e.heroImage is not empty) %}
 
                     {% set heroImage = slideEntry.heroImage.one() %}
-                    {% set heroImageUrl = heroImage.getUrl({
+                    {% set heroImageUrl = imageUrl(heroImage, {
                         width: 500,
                         height: 500,
                         quality: 80,
