@@ -23,7 +23,7 @@
     "bref/bref": "^3",
     "craftcms/aws-s3": "^2.3.2",
     "craftcms/ckeditor": "^5.10.0",
-    "craftcms/cms": "^5.12.3",
+    "craftcms/cms": "^5.12.6",
     "fakerphp/faker": "^1",
     "nystudio107/craft-seomatic": "^5.1.24",
     "nystudio107/craft-twigpack": "^5",

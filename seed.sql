@@ -61,6 +61,7 @@ ALTER TABLE IF EXISTS ONLY public.freeform_submission_notes DROP CONSTRAINT IF E
 ALTER TABLE IF EXISTS ONLY public.freeform_spam_reason DROP CONSTRAINT IF EXISTS "freeform_spam_reason_submissionId_fk";
 ALTER TABLE IF EXISTS ONLY public.freeform_email_marketing_lists DROP CONSTRAINT IF EXISTS "freeform_mailing_lists_integrationId_fk";
 ALTER TABLE IF EXISTS ONLY public.freeform_integrations_queue DROP CONSTRAINT IF EXISTS "freeform_integrations_queue_submissionId_fk";
+ALTER TABLE IF EXISTS ONLY public.freeform_integration_checks DROP CONSTRAINT IF EXISTS "freeform_integration_checks_integrationId_fk";
 ALTER TABLE IF EXISTS ONLY public.freeform_forms DROP CONSTRAINT IF EXISTS "freeform_forms_updatedByUserId_fk";
 ALTER TABLE IF EXISTS ONLY public.freeform_forms DROP CONSTRAINT IF EXISTS "freeform_forms_createdByUserId_fk";
 ALTER TABLE IF EXISTS ONLY public.freeform_form_merge_batches DROP CONSTRAINT IF EXISTS "freeform_form_merge_batches_mergeId_fk";
@@ -68,6 +69,8 @@ ALTER TABLE IF EXISTS ONLY public.freeform_feed_messages DROP CONSTRAINT IF EXIS
 ALTER TABLE IF EXISTS ONLY public.freeform_export_settings DROP CONSTRAINT IF EXISTS "freeform_export_settings_userId_fk";
 ALTER TABLE IF EXISTS ONLY public.freeform_export_profiles DROP CONSTRAINT IF EXISTS "freeform_export_profiles_formId_fk";
 ALTER TABLE IF EXISTS ONLY public.freeform_crm_fields DROP CONSTRAINT IF EXISTS "freeform_crm_fields_integrationId_fk";
+ALTER TABLE IF EXISTS ONLY public.freeform_ai_field_failures DROP CONSTRAINT IF EXISTS "freeform_ai_field_failures_submissionId_fk";
+ALTER TABLE IF EXISTS ONLY public.freeform_ai_field_failures DROP CONSTRAINT IF EXISTS "freeform_ai_field_failures_fieldId_fk";
 ALTER TABLE IF EXISTS ONLY public.entries_authors DROP CONSTRAINT IF EXISTS fk_zxtchobasveyyqwtuwgaycwnwqohivewatvo;
 ALTER TABLE IF EXISTS ONLY public.freeform_rules_pages DROP CONSTRAINT IF EXISTS fk_zrtbxvxintemzhyobxosyrxkrowdeenffads;
 ALTER TABLE IF EXISTS ONLY public.freeform_forms_pages DROP CONSTRAINT IF EXISTS fk_yrfdljwxrmptlyokpxurgetvtjrnoqnafxur;
@@ -134,6 +137,7 @@ ALTER TABLE IF EXISTS ONLY public.ckeditor_references DROP CONSTRAINT IF EXISTS 
 ALTER TABLE IF EXISTS ONLY public.ckeditor_references DROP CONSTRAINT IF EXISTS fk_fwyaxutpvuzttgpyuyiikvefqjfsfxbvpoqs;
 ALTER TABLE IF EXISTS ONLY public.freeform_forms_rows DROP CONSTRAINT IF EXISTS fk_frqypjpynfgzawyzycudrmnlkmzxivwsmtfy;
 ALTER TABLE IF EXISTS ONLY public.freeform_forms_pages DROP CONSTRAINT IF EXISTS fk_fpgykprnhumdqfqxeguelezqhwsvviaojwit;
+ALTER TABLE IF EXISTS ONLY public.freeform_submission_replies DROP CONSTRAINT IF EXISTS fk_ff_submission_replies_e3b0c44298fc1c14;
 ALTER TABLE IF EXISTS ONLY public.freeform_session_context DROP CONSTRAINT IF EXISTS fk_ezmasaabjqxqwnmvmmsqdmflpouquugqbrza;
 ALTER TABLE IF EXISTS ONLY public.freeform_rules_fields DROP CONSTRAINT IF EXISTS fk_eiffhbfqmkrzykrqtdawwhvbxhzjgoinrkgi;
 ALTER TABLE IF EXISTS ONLY public.addresses DROP CONSTRAINT IF EXISTS fk_efiofzpeysuortsclykqqosdjgqextlkowya;
@@ -341,6 +345,9 @@ DROP INDEX IF EXISTS public."globalsets_fieldLayoutId_idx";
 DROP INDEX IF EXISTS public."freeform_unfinalized_files_fieldHandle_formToken_idx";
 DROP INDEX IF EXISTS public.freeform_submissions_token_unq_idx;
 DROP INDEX IF EXISTS public."freeform_submissions_incrementalId_unq_idx";
+DROP INDEX IF EXISTS public."freeform_submission_replies_submissionId_requestKey_unq_idx";
+DROP INDEX IF EXISTS public."freeform_submission_replies_status_sentAt_id_idx";
+DROP INDEX IF EXISTS public.freeform_submission_replies_last_sent_idx;
 DROP INDEX IF EXISTS public."freeform_spam_reason_submissionId_reasonType_idx";
 DROP INDEX IF EXISTS public."freeform_notification_templates_formId";
 DROP INDEX IF EXISTS public."freeform_notification_log_type_dateCreated_idx";
@@ -348,12 +355,14 @@ DROP INDEX IF EXISTS public."freeform_mailing_lists_integrationId_resourceId_unq
 DROP INDEX IF EXISTS public.freeform_mailing_list_fields_type_idx;
 DROP INDEX IF EXISTS public.freeform_integrations_type_idx;
 DROP INDEX IF EXISTS public.freeform_integrations_queue_status_idx;
+DROP INDEX IF EXISTS public."freeform_integration_checks_integrationId_unq_idx";
 DROP INDEX IF EXISTS public."freeform_form_merges_userId_id_idx";
 DROP INDEX IF EXISTS public."freeform_form_merges_targetId_status_idx";
 DROP INDEX IF EXISTS public."freeform_form_merges_sourceId_status_idx";
 DROP INDEX IF EXISTS public."freeform_form_merge_batches_mergeId_throughId_unq_idx";
 DROP INDEX IF EXISTS public.freeform_feeds_hash_unq_idx;
 DROP INDEX IF EXISTS public.freeform_crm_fields_type_idx;
+DROP INDEX IF EXISTS public."freeform_ai_field_failures_submissionId_fieldId_unq_idx";
 DROP INDEX IF EXISTS public."freeform_activity_submissionId_id_idx";
 DROP INDEX IF EXISTS public."freeform_activity_resolvedAt_level_dateCreated_idx";
 DROP INDEX IF EXISTS public.freeform_activity_level_id_idx;
@@ -458,6 +467,7 @@ ALTER TABLE IF EXISTS ONLY public.freeform_unfinalized_files DROP CONSTRAINT IF 
 ALTER TABLE IF EXISTS ONLY public.freeform_survey_preferences DROP CONSTRAINT IF EXISTS freeform_survey_preferences_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_submissions_tracking_parameters DROP CONSTRAINT IF EXISTS freeform_submissions_tracking_parameters_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_submissions DROP CONSTRAINT IF EXISTS freeform_submissions_pkey;
+ALTER TABLE IF EXISTS ONLY public.freeform_submission_replies DROP CONSTRAINT IF EXISTS freeform_submission_replies_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_submission_notes DROP CONSTRAINT IF EXISTS freeform_submission_notes_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_statuses DROP CONSTRAINT IF EXISTS freeform_statuses_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_statuses DROP CONSTRAINT IF EXISTS freeform_statuses_handle_key;
@@ -478,6 +488,7 @@ ALTER TABLE IF EXISTS ONLY public.freeform_limited_users DROP CONSTRAINT IF EXIS
 ALTER TABLE IF EXISTS ONLY public.freeform_integrations_queue DROP CONSTRAINT IF EXISTS freeform_integrations_queue_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_integrations DROP CONSTRAINT IF EXISTS freeform_integrations_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_integrations DROP CONSTRAINT IF EXISTS freeform_integrations_handle_key;
+ALTER TABLE IF EXISTS ONLY public.freeform_integration_checks DROP CONSTRAINT IF EXISTS freeform_integration_checks_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_forms_translations DROP CONSTRAINT IF EXISTS freeform_forms_translations_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_forms_sites DROP CONSTRAINT IF EXISTS freeform_forms_sites_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_forms_rows DROP CONSTRAINT IF EXISTS freeform_forms_rows_pkey;
@@ -502,6 +513,7 @@ ALTER TABLE IF EXISTS ONLY public.freeform_export_profiles DROP CONSTRAINT IF EX
 ALTER TABLE IF EXISTS ONLY public.freeform_export_notifications DROP CONSTRAINT IF EXISTS freeform_export_notifications_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_export_notifications DROP CONSTRAINT IF EXISTS freeform_export_notifications_name_key;
 ALTER TABLE IF EXISTS ONLY public.freeform_crm_fields DROP CONSTRAINT IF EXISTS freeform_crm_fields_pkey;
+ALTER TABLE IF EXISTS ONLY public.freeform_ai_field_failures DROP CONSTRAINT IF EXISTS freeform_ai_field_failures_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_activity DROP CONSTRAINT IF EXISTS freeform_activity_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_ab_tests_variants DROP CONSTRAINT IF EXISTS freeform_ab_tests_variants_pkey;
 ALTER TABLE IF EXISTS ONLY public.freeform_ab_tests_statistics DROP CONSTRAINT IF EXISTS freeform_ab_tests_statistics_pkey;
@@ -582,6 +594,7 @@ ALTER TABLE IF EXISTS public.freeform_unfinalized_files ALTER COLUMN id DROP DEF
 ALTER TABLE IF EXISTS public.freeform_survey_preferences ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_submissions_tracking_parameters ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_submissions ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.freeform_submission_replies ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_submission_notes ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_statuses ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_spam_reason ALTER COLUMN id DROP DEFAULT;
@@ -598,6 +611,7 @@ ALTER TABLE IF EXISTS public.freeform_notification_log ALTER COLUMN id DROP DEFA
 ALTER TABLE IF EXISTS public.freeform_limited_users ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_integrations_queue ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_integrations ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.freeform_integration_checks ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_forms_translations ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_forms_sites ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_forms_rows ALTER COLUMN id DROP DEFAULT;
@@ -621,6 +635,7 @@ ALTER TABLE IF EXISTS public.freeform_export_notifications ALTER COLUMN id DROP 
 ALTER TABLE IF EXISTS public.freeform_email_marketing_lists ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_email_marketing_fields ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_crm_fields ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.freeform_ai_field_failures ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_activity ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_ab_tests_variants ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.freeform_ab_tests_statistics ALTER COLUMN id DROP DEFAULT;
@@ -743,6 +758,8 @@ DROP TABLE IF EXISTS public.freeform_submissions_tracking_parameters;
 DROP SEQUENCE IF EXISTS public.freeform_submissions_id_seq;
 DROP TABLE IF EXISTS public.freeform_submissions_contact_5;
 DROP TABLE IF EXISTS public.freeform_submissions;
+DROP SEQUENCE IF EXISTS public.freeform_submission_replies_id_seq;
+DROP TABLE IF EXISTS public.freeform_submission_replies;
 DROP SEQUENCE IF EXISTS public.freeform_submission_notes_id_seq;
 DROP TABLE IF EXISTS public.freeform_submission_notes;
 DROP SEQUENCE IF EXISTS public.freeform_statuses_id_seq;
@@ -780,6 +797,8 @@ DROP SEQUENCE IF EXISTS public.freeform_integrations_queue_id_seq;
 DROP TABLE IF EXISTS public.freeform_integrations_queue;
 DROP SEQUENCE IF EXISTS public.freeform_integrations_id_seq;
 DROP TABLE IF EXISTS public.freeform_integrations;
+DROP SEQUENCE IF EXISTS public.freeform_integration_checks_id_seq;
+DROP TABLE IF EXISTS public.freeform_integration_checks;
 DROP SEQUENCE IF EXISTS public.freeform_forms_translations_id_seq;
 DROP TABLE IF EXISTS public.freeform_forms_translations;
 DROP SEQUENCE IF EXISTS public.freeform_forms_sites_id_seq;
@@ -826,6 +845,8 @@ DROP SEQUENCE IF EXISTS public.freeform_email_marketing_fields_id_seq;
 DROP TABLE IF EXISTS public.freeform_email_marketing_fields;
 DROP SEQUENCE IF EXISTS public.freeform_crm_fields_id_seq;
 DROP TABLE IF EXISTS public.freeform_crm_fields;
+DROP SEQUENCE IF EXISTS public.freeform_ai_field_failures_id_seq;
+DROP TABLE IF EXISTS public.freeform_ai_field_failures;
 DROP SEQUENCE IF EXISTS public.freeform_activity_id_seq;
 DROP TABLE IF EXISTS public.freeform_activity;
 DROP SEQUENCE IF EXISTS public.freeform_ab_tests_variants_id_seq;
@@ -1908,6 +1929,41 @@ ALTER SEQUENCE public.freeform_activity_id_seq OWNED BY public.freeform_activity
 
 
 --
+-- Name: freeform_ai_field_failures; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.freeform_ai_field_failures (
+    id integer NOT NULL,
+    "submissionId" integer NOT NULL,
+    "fieldId" integer NOT NULL,
+    "reasonCode" smallint NOT NULL,
+    "dateCreated" timestamp(0) without time zone NOT NULL,
+    "dateUpdated" timestamp(0) without time zone NOT NULL,
+    uid character(36) DEFAULT '0'::bpchar NOT NULL
+);
+
+
+--
+-- Name: freeform_ai_field_failures_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.freeform_ai_field_failures_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: freeform_ai_field_failures_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.freeform_ai_field_failures_id_seq OWNED BY public.freeform_ai_field_failures.id;
+
+
+--
 -- Name: freeform_crm_fields; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2755,6 +2811,44 @@ ALTER SEQUENCE public.freeform_forms_translations_id_seq OWNED BY public.freefor
 
 
 --
+-- Name: freeform_integration_checks; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.freeform_integration_checks (
+    id integer NOT NULL,
+    "integrationId" integer NOT NULL,
+    fingerprint character varying(64) NOT NULL,
+    "checkedAt" bigint NOT NULL,
+    failed boolean NOT NULL,
+    "failedSince" bigint,
+    summary character varying(255),
+    "dateCreated" timestamp(0) without time zone NOT NULL,
+    "dateUpdated" timestamp(0) without time zone NOT NULL,
+    uid character(36) DEFAULT '0'::bpchar NOT NULL
+);
+
+
+--
+-- Name: freeform_integration_checks_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.freeform_integration_checks_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: freeform_integration_checks_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.freeform_integration_checks_id_seq OWNED BY public.freeform_integration_checks.id;
+
+
+--
 -- Name: freeform_integrations; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3419,6 +3513,51 @@ ALTER SEQUENCE public.freeform_submission_notes_id_seq OWNED BY public.freeform_
 
 
 --
+-- Name: freeform_submission_replies; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.freeform_submission_replies (
+    id integer NOT NULL,
+    "submissionId" integer NOT NULL,
+    "authorName" character varying(255) NOT NULL,
+    recipient character varying(255) NOT NULL,
+    cc text,
+    bcc text,
+    subject character varying(255) NOT NULL,
+    body text NOT NULL,
+    status character varying(20) NOT NULL,
+    "sentByName" character varying(255),
+    "sentByUserId" integer,
+    "sentAt" timestamp(0) without time zone,
+    "requestKey" character varying(32) NOT NULL,
+    attempt integer DEFAULT 1 NOT NULL,
+    "dateCreated" timestamp(0) without time zone NOT NULL,
+    "dateUpdated" timestamp(0) without time zone NOT NULL,
+    uid character(36) DEFAULT '0'::bpchar NOT NULL
+);
+
+
+--
+-- Name: freeform_submission_replies_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.freeform_submission_replies_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: freeform_submission_replies_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.freeform_submission_replies_id_seq OWNED BY public.freeform_submission_replies.id;
+
+
+--
 -- Name: freeform_submissions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -3438,7 +3577,9 @@ CREATE TABLE public.freeform_submissions (
     "requestId" character varying(255) DEFAULT NULL::character varying,
     "idempotencyKey" character varying(255) DEFAULT NULL::character varying,
     "sourceUrl" text,
-    "duplicateCheckIdentity" character varying(64) DEFAULT NULL::character varying
+    "duplicateCheckIdentity" character varying(64) DEFAULT NULL::character varying,
+    "replyDismissed" boolean DEFAULT false NOT NULL,
+    "hasPurgedReplies" boolean DEFAULT false NOT NULL
 );
 
 
@@ -5377,6 +5518,13 @@ ALTER TABLE ONLY public.freeform_activity ALTER COLUMN id SET DEFAULT nextval('p
 
 
 --
+-- Name: freeform_ai_field_failures id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_ai_field_failures ALTER COLUMN id SET DEFAULT nextval('public.freeform_ai_field_failures_id_seq'::regclass);
+
+
+--
 -- Name: freeform_crm_fields id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -5538,6 +5686,13 @@ ALTER TABLE ONLY public.freeform_forms_translations ALTER COLUMN id SET DEFAULT 
 
 
 --
+-- Name: freeform_integration_checks id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_integration_checks ALTER COLUMN id SET DEFAULT nextval('public.freeform_integration_checks_id_seq'::regclass);
+
+
+--
 -- Name: freeform_integrations id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -5647,6 +5802,13 @@ ALTER TABLE ONLY public.freeform_statuses ALTER COLUMN id SET DEFAULT nextval('p
 --
 
 ALTER TABLE ONLY public.freeform_submission_notes ALTER COLUMN id SET DEFAULT nextval('public.freeform_submission_notes_id_seq'::regclass);
+
+
+--
+-- Name: freeform_submission_replies id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_submission_replies ALTER COLUMN id SET DEFAULT nextval('public.freeform_submission_replies_id_seq'::regclass);
 
 
 --
@@ -7172,6 +7334,14 @@ COPY public.freeform_activity (id, event, category, level, "formId", "submission
 
 
 --
+-- Data for Name: freeform_ai_field_failures; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.freeform_ai_field_failures (id, "submissionId", "fieldId", "reasonCode", "dateCreated", "dateUpdated", uid) FROM stdin;
+\.
+
+
+--
 -- Data for Name: freeform_crm_fields; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -7358,6 +7528,14 @@ COPY public.freeform_forms_translations (id, "formId", "siteId", translations, "
 
 
 --
+-- Data for Name: freeform_integration_checks; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.freeform_integration_checks (id, "integrationId", fingerprint, "checkedAt", failed, "failedSince", summary, "dateCreated", "dateUpdated", uid) FROM stdin;
+\.
+
+
+--
 -- Data for Name: freeform_integrations; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -7513,10 +7691,18 @@ COPY public.freeform_submission_notes (id, "submissionId", note, "dateCreated", 
 
 
 --
+-- Data for Name: freeform_submission_replies; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.freeform_submission_replies (id, "submissionId", "authorName", recipient, cc, bcc, subject, body, status, "sentByName", "sentByUserId", "sentAt", "requestKey", attempt, "dateCreated", "dateUpdated", uid) FROM stdin;
+\.
+
+
+--
 -- Data for Name: freeform_submissions; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-COPY public.freeform_submissions (id, "incrementalId", "statusId", "formId", token, ip, "isSpam", "dateCreated", "dateUpdated", uid, "userId", "isHidden", "requestId", "idempotencyKey", "sourceUrl", "duplicateCheckIdentity") FROM stdin;
+COPY public.freeform_submissions (id, "incrementalId", "statusId", "formId", token, ip, "isSpam", "dateCreated", "dateUpdated", uid, "userId", "isHidden", "requestId", "idempotencyKey", "sourceUrl", "duplicateCheckIdentity", "replyDismissed", "hasPurgedReplies") FROM stdin;
 \.
 
 
@@ -7617,7 +7803,7 @@ COPY public.imagetransforms (id, name, handle, mode, "position", width, height, 
 --
 
 COPY public.info (id, version, "schemaVersion", maintenance, "fieldVersion", "dateCreated", "dateUpdated", uid, "configVersion") FROM stdin;
-1	5.12.4	5.12.0.2	f	3@bebigfkyza	2019-11-25 23:37:04	2026-12-02 16:28:01	b11a290b-ac19-4da8-84ec-fb6620253195	nysyikaiarhl
+1	5.12.4	5.12.0.2	f	3@bebigfkyza	2019-11-25 23:37:04	2026-12-15 20:50:02	b11a290b-ac19-4da8-84ec-fb6620253195	kypvjxptywta
 \.
 
 
@@ -8057,6 +8243,14 @@ COPY public.migrations (id, name, "applyTime", "dateCreated", "dateUpdated", uid
 505	m261116_143000_AddAllowedExportTypesToProfiles	2026-11-25 18:00:49	2026-11-25 18:00:49	2026-11-25 18:00:49	414d4a1e-e7f9-4048-92ab-33763332b3b5	plugin:freeform
 506	m261123_193000_AddBackgroundFormMerges	2026-11-25 18:00:49	2026-11-25 18:00:49	2026-11-25 18:00:49	628a5365-874c-4061-9654-c93b3915ef1a	plugin:freeform
 507	m261123_225500_AllowFormsTrash	2026-11-25 18:00:50	2026-11-25 18:00:50	2026-11-25 18:00:50	3affe246-3e0d-4e45-a177-007812276fa1	plugin:freeform
+508	m261201_120000_AddSubmissionReplies	2026-12-15 20:50:01	2026-12-15 20:50:01	2026-12-15 20:50:01	a33789c9-ef00-418d-8746-687823ae4f40	plugin:freeform
+509	m261201_160000_AddSubmissionReplySender	2026-12-15 20:50:01	2026-12-15 20:50:01	2026-12-15 20:50:01	e1a05514-f4f0-438c-abeb-3b1c4c9b79d5	plugin:freeform
+510	m261201_180000_AddAiFieldFailures	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	ea2d2099-5e57-4571-9bf0-ee999c622d9a	plugin:freeform
+511	m261201_220000_AddReplyDismissalToSubmissions	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	2fea13bf-35fe-4825-9c36-a2ebb3ebbc40	plugin:freeform
+512	m261202_160000_RemoveLegacyCrmFieldUniqueIndex	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	7ec36739-37c3-4eb9-88e5-c03c8c2a5e98	plugin:freeform
+513	m261202_180000_AddSubmissionReplyRetention	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	a16b1e66-fa72-483c-8e7f-2c55e1900425	plugin:freeform
+514	m261206_220000_AddIntegrationChecks	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	cd5783ef-0071-4b68-8788-77dc1e9c5428	plugin:freeform
+515	m261212_120000_AddAiFieldFailuresPrimaryKey	2026-12-15 20:50:02	2026-12-15 20:50:02	2026-12-15 20:50:02	39a7be44-9f89-411f-9803-80cc4f9e844c	plugin:freeform
 58	Install	2019-11-25 23:37:07	2019-11-25 23:37:07	2019-11-25 23:37:07	db7a5acb-baf5-4c36-a6d1-af002be665fd	craft
 59	m150403_183908_migrations_table_changes	2019-11-25 23:37:07	2019-11-25 23:37:07	2019-11-25 23:37:07	9dd4a102-e4c9-4fa4-9bb0-615b4cab9eb1	craft
 6	m180120_140521_CraftUpgrade	2019-11-25 23:37:04	2019-11-25 23:37:04	2019-11-25 23:37:04	80340197-f786-405a-ae5e-84e11e931583	plugin:freeform
@@ -8149,8 +8343,8 @@ COPY public.plugins (id, handle, version, "schemaVersion", "installDate", "dateC
 22	guide	2.2.1	2.0.0	2021-07-13 16:34:57	2021-07-13 16:34:57	2022-03-16 13:38:16	607b74d2-33c4-4ff2-a8ea-3c33b5d4bc4f
 24	aws-s3	2.3.2	2.0	2022-02-22 18:46:47	2022-02-22 18:46:47	2026-11-05 18:46:09	80c4f551-7a8c-43e3-a815-20457c825a6a
 25	twigpack	5.0.0	1.0.0	2022-03-11 18:48:05	2022-03-11 18:48:05	2025-11-14 20:34:08	d0f7a7d5-8020-45f7-b517-c566877e4648
-26	ckeditor	5.10.0	5.6.0.0	2024-02-05 20:35:46	2024-02-05 20:35:46	2026-11-24 21:08:17	99a71ffe-9fa6-4df2-acd1-993892a1768b
-4	freeform	5.19.0	5.18.9	2019-11-25 23:37:04	2019-11-25 23:37:04	2026-11-30 18:41:50	dbce5e9f-3a16-4ec0-8858-92c770324088
+26	ckeditor	5.11.2	5.6.0.0	2024-02-05 20:35:46	2024-02-05 20:35:46	2026-12-15 20:50:00	99a71ffe-9fa6-4df2-acd1-993892a1768b
+4	freeform	5.19.9	5.19.8	2019-11-25 23:37:04	2019-11-25 23:37:04	2026-12-15 20:50:02	dbce5e9f-3a16-4ec0-8858-92c770324088
 8	mix	1.5.2	1.0.0	2019-11-25 23:37:05	2019-11-25 23:37:05	2022-03-07 17:17:55	f95bf1e5-00d8-4900-889c-bc07ef956175
 \.
 
@@ -8213,7 +8407,7 @@ ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.6	"italic"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.7	"bulletedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.8	"numberedList"
 ckeditor.configs.a6cb7c13-e866-45ba-ad8e-a44c552ff6c1.toolbar.9	"link"
-dateModified	1796228881
+dateModified	1797367802
 elementSources.craft\\elements\\Asset.0.defaultSort.0	"dateCreated"
 elementSources.craft\\elements\\Asset.0.defaultSort.1	"desc"
 elementSources.craft\\elements\\Asset.0.defaultViewMode	""
@@ -11660,7 +11854,7 @@ plugins.ckeditor.schemaVersion	"5.6.0.0"
 plugins.freeform.edition	"lite"
 plugins.freeform.enabled	true
 plugins.freeform.licenseKey	"VKEWWWS910PS87ALDS4HIVX8"
-plugins.freeform.schemaVersion	"5.18.9"
+plugins.freeform.schemaVersion	"5.19.8"
 plugins.freeform.settings.activityMode	"minimal"
 plugins.freeform.settings.ajaxByDefault	"1"
 plugins.freeform.settings.alertNotificationRecipients	""
@@ -13400,7 +13594,6 @@ COPY public.structureelements (id, "structureId", "elementId", root, lft, rgt, l
 1	1	\N	1	1	16	0	2019-11-30 06:23:07	2026-11-30 18:42:13	6995339b-ecfc-4547-80ae-dafa7dad6616
 12	1	39	1	14	15	1	2019-12-30 08:07:58	2026-11-30 18:42:13	712046d6-7c49-434c-b449-c724fc9d4edc
 15	1	49	1	12	13	1	2019-12-30 20:38:22	2026-11-30 18:42:13	ca8401a1-a072-4d72-b43e-fd4c2a8be2b1
-17	2	\N	17	1	8	0	2020-01-09 07:00:58	2020-01-09 07:01:14	73703765-29c7-41d9-a698-3a8d31de7840
 3	1	8	1	4	5	1	2019-11-30 06:24:12	2026-11-30 18:42:13	bd2bbb6c-2e71-47b1-b646-ab7d42962b22
 47	1	344	1	6	7	1	2020-01-18 01:57:32	2026-11-30 18:42:13	4a5f022c-6e2d-4d31-814b-a4dc5e78ba86
 48	1	592	1	8	9	1	2020-01-24 20:14:37	2026-11-30 18:42:13	43e06120-81ef-41f4-9234-49d9a1f43041
@@ -13419,7 +13612,6 @@ COPY public.structureelements (id, "structureId", "elementId", root, lft, rgt, l
 
 COPY public.structures (id, "maxLevels", "dateCreated", "dateUpdated", "dateDeleted", uid) FROM stdin;
 1	1	2019-11-30 06:17:03	2019-11-30 06:17:03	\N	0410f32e-7831-41b2-bd6f-cb90cc47e1aa
-2	\N	2020-01-09 07:00:41	2020-01-09 07:00:41	2025-11-17 21:59:02	7e72aa7b-bf24-45c1-96f8-48a62b753660
 3	\N	2025-11-17 21:58:38	2025-11-17 21:58:38	\N	44c3ca82-15ec-469e-b2a0-c73515d607ea
 \.
 
@@ -14080,6 +14272,13 @@ SELECT pg_catalog.setval('public.freeform_activity_id_seq', 1, false);
 
 
 --
+-- Name: freeform_ai_field_failures_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.freeform_ai_field_failures_id_seq', 1, false);
+
+
+--
 -- Name: freeform_crm_fields_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -14239,6 +14438,13 @@ SELECT pg_catalog.setval('public.freeform_forms_translations_id_seq', 1, false);
 
 
 --
+-- Name: freeform_integration_checks_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.freeform_integration_checks_id_seq', 1, false);
+
+
+--
 -- Name: freeform_integrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -14349,6 +14555,13 @@ SELECT pg_catalog.setval('public.freeform_submission_notes_id_seq', 1, false);
 
 
 --
+-- Name: freeform_submission_replies_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.freeform_submission_replies_id_seq', 1, false);
+
+
+--
 -- Name: freeform_submissions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -14435,7 +14648,7 @@ SELECT pg_catalog.setval('public.info_id_seq', 1, true);
 -- Name: migrations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.migrations_id_seq', 507, true);
+SELECT pg_catalog.setval('public.migrations_id_seq', 515, true);
 
 
 --
@@ -14942,6 +15155,14 @@ ALTER TABLE ONLY public.freeform_activity
 
 
 --
+-- Name: freeform_ai_field_failures freeform_ai_field_failures_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_ai_field_failures
+    ADD CONSTRAINT freeform_ai_field_failures_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: freeform_crm_fields freeform_crm_fields_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -15134,6 +15355,14 @@ ALTER TABLE ONLY public.freeform_forms_translations
 
 
 --
+-- Name: freeform_integration_checks freeform_integration_checks_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_integration_checks
+    ADD CONSTRAINT freeform_integration_checks_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: freeform_integrations freeform_integrations_handle_key; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -15291,6 +15520,14 @@ ALTER TABLE ONLY public.freeform_statuses
 
 ALTER TABLE ONLY public.freeform_submission_notes
     ADD CONSTRAINT freeform_submission_notes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: freeform_submission_replies freeform_submission_replies_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_submission_replies
+    ADD CONSTRAINT freeform_submission_replies_pkey PRIMARY KEY (id);
 
 
 --
@@ -16077,6 +16314,13 @@ CREATE INDEX "freeform_activity_submissionId_id_idx" ON public.freeform_activity
 
 
 --
+-- Name: freeform_ai_field_failures_submissionId_fieldId_unq_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX "freeform_ai_field_failures_submissionId_fieldId_unq_idx" ON public.freeform_ai_field_failures USING btree ("submissionId", "fieldId");
+
+
+--
 -- Name: freeform_crm_fields_type_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -16116,6 +16360,13 @@ CREATE INDEX "freeform_form_merges_targetId_status_idx" ON public.freeform_form_
 --
 
 CREATE INDEX "freeform_form_merges_userId_id_idx" ON public.freeform_form_merges USING btree ("userId", id);
+
+
+--
+-- Name: freeform_integration_checks_integrationId_unq_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX "freeform_integration_checks_integrationId_unq_idx" ON public.freeform_integration_checks USING btree ("integrationId");
 
 
 --
@@ -16165,6 +16416,27 @@ CREATE INDEX "freeform_notification_templates_formId" ON public.freeform_notific
 --
 
 CREATE INDEX "freeform_spam_reason_submissionId_reasonType_idx" ON public.freeform_spam_reason USING btree ("submissionId", "reasonType");
+
+
+--
+-- Name: freeform_submission_replies_last_sent_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX freeform_submission_replies_last_sent_idx ON public.freeform_submission_replies USING btree ("submissionId", status, "sentAt", id);
+
+
+--
+-- Name: freeform_submission_replies_status_sentAt_id_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX "freeform_submission_replies_status_sentAt_id_idx" ON public.freeform_submission_replies USING btree (status, "sentAt", id);
+
+
+--
+-- Name: freeform_submission_replies_submissionId_requestKey_unq_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX "freeform_submission_replies_submissionId_requestKey_unq_idx" ON public.freeform_submission_replies USING btree ("submissionId", "requestKey");
 
 
 --
@@ -17676,6 +17948,14 @@ ALTER TABLE ONLY public.freeform_session_context
 
 
 --
+-- Name: freeform_submission_replies fk_ff_submission_replies_e3b0c44298fc1c14; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_submission_replies
+    ADD CONSTRAINT fk_ff_submission_replies_e3b0c44298fc1c14 FOREIGN KEY ("submissionId") REFERENCES public.freeform_submissions(id) ON DELETE CASCADE;
+
+
+--
 -- Name: freeform_forms_pages fk_fpgykprnhumdqfqxeguelezqhwsvviaojwit; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -18204,6 +18484,22 @@ ALTER TABLE ONLY public.entries_authors
 
 
 --
+-- Name: freeform_ai_field_failures freeform_ai_field_failures_fieldId_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_ai_field_failures
+    ADD CONSTRAINT "freeform_ai_field_failures_fieldId_fk" FOREIGN KEY ("fieldId") REFERENCES public.freeform_forms_fields(id) ON DELETE CASCADE;
+
+
+--
+-- Name: freeform_ai_field_failures freeform_ai_field_failures_submissionId_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_ai_field_failures
+    ADD CONSTRAINT "freeform_ai_field_failures_submissionId_fk" FOREIGN KEY ("submissionId") REFERENCES public.freeform_submissions(id) ON DELETE CASCADE;
+
+
+--
 -- Name: freeform_crm_fields freeform_crm_fields_integrationId_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -18257,6 +18553,14 @@ ALTER TABLE ONLY public.freeform_forms
 
 ALTER TABLE ONLY public.freeform_forms
     ADD CONSTRAINT "freeform_forms_updatedByUserId_fk" FOREIGN KEY ("updatedByUserId") REFERENCES public.users(id) ON UPDATE CASCADE ON DELETE SET NULL;
+
+
+--
+-- Name: freeform_integration_checks freeform_integration_checks_integrationId_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.freeform_integration_checks
+    ADD CONSTRAINT "freeform_integration_checks_integrationId_fk" FOREIGN KEY ("integrationId") REFERENCES public.freeform_integrations(id) ON DELETE CASCADE;
 
 
 --
