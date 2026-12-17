@@ -38,7 +38,6 @@ ALTER TABLE IF EXISTS ONLY public.taggroups DROP CONSTRAINT IF EXISTS "taggroups
 ALTER TABLE IF EXISTS ONLY public.structureelements DROP CONSTRAINT IF EXISTS "structureelements_structureId_fk";
 ALTER TABLE IF EXISTS ONLY public.sites DROP CONSTRAINT IF EXISTS "sites_groupId_fk";
 ALTER TABLE IF EXISTS ONLY public.shunnedmessages DROP CONSTRAINT IF EXISTS "shunnedmessages_userId_fk";
-ALTER TABLE IF EXISTS ONLY public.sessions DROP CONSTRAINT IF EXISTS "sessions_userId_fk";
 ALTER TABLE IF EXISTS ONLY public.sections DROP CONSTRAINT IF EXISTS sections_workflowid_foreign;
 ALTER TABLE IF EXISTS ONLY public.sections DROP CONSTRAINT IF EXISTS "sections_structureId_fk";
 ALTER TABLE IF EXISTS ONLY public.sections_sites DROP CONSTRAINT IF EXISTS "sections_sites_siteId_fk";
@@ -167,10 +166,8 @@ DROP INDEX IF EXISTS public.sites_handle_idx;
 DROP INDEX IF EXISTS public."sites_dateDeleted_idx";
 DROP INDEX IF EXISTS public.sitegroups_name_idx;
 DROP INDEX IF EXISTS public."shunnedmessages_userId_message_unq_idx";
-DROP INDEX IF EXISTS public."sessions_userId_idx";
-DROP INDEX IF EXISTS public.sessions_uid_idx;
-DROP INDEX IF EXISTS public.sessions_token_idx;
-DROP INDEX IF EXISTS public."sessions_dateUpdated_idx";
+DROP INDEX IF EXISTS public.sessions_user_id_index;
+DROP INDEX IF EXISTS public.sessions_last_activity_index;
 DROP INDEX IF EXISTS public."sections_structureId_idx";
 DROP INDEX IF EXISTS public."sections_sites_siteId_idx";
 DROP INDEX IF EXISTS public."sections_sites_sectionId_siteId_unq_idx";
@@ -205,7 +202,6 @@ DROP INDEX IF EXISTS public.idx_tlrqzaryiprfcrkjxsvepwnpmyptrdpmlmhj;
 DROP INDEX IF EXISTS public.idx_qceafgygndvftpixvewpyekwgfliwnxisixm;
 DROP INDEX IF EXISTS public.idx_pxdzgniuaaimjojwcexwayoqsxbzltkuyylz;
 DROP INDEX IF EXISTS public.idx_ovwitocxhggfdgqefjffsqwlhodqaemudcjs;
-DROP INDEX IF EXISTS public.idx_ouuqahakrprlusduihvghkxodvdhqzczqxao;
 DROP INDEX IF EXISTS public.idx_nzuulezpwcqftkezpevjqopohhxitgobeius;
 DROP INDEX IF EXISTS public.idx_mzxudgoyffjicpxsgpiqzgactffrdhcuvocw;
 DROP INDEX IF EXISTS public.idx_lblaphperivdapqzwypxzmttkoyvttvtucdf;
@@ -321,7 +317,6 @@ ALTER TABLE IF EXISTS ONLY public.sites DROP CONSTRAINT IF EXISTS sites_pkey;
 ALTER TABLE IF EXISTS ONLY public.sitegroups DROP CONSTRAINT IF EXISTS sitegroups_pkey;
 ALTER TABLE IF EXISTS ONLY public.shunnedmessages DROP CONSTRAINT IF EXISTS shunnedmessages_pkey;
 ALTER TABLE IF EXISTS ONLY public.sessions DROP CONSTRAINT IF EXISTS sessions_pkey;
-ALTER TABLE IF EXISTS ONLY public.session DROP CONSTRAINT IF EXISTS session_pkey;
 ALTER TABLE IF EXISTS ONLY public.sequences DROP CONSTRAINT IF EXISTS sequences_pkey;
 ALTER TABLE IF EXISTS ONLY public.sections_sites DROP CONSTRAINT IF EXISTS sections_sites_pkey;
 ALTER TABLE IF EXISTS ONLY public.sections DROP CONSTRAINT IF EXISTS sections_pkey;
@@ -337,7 +332,6 @@ ALTER TABLE IF EXISTS ONLY public.relations DROP CONSTRAINT IF EXISTS relations_
 ALTER TABLE IF EXISTS ONLY public.recoverycodes DROP CONSTRAINT IF EXISTS recoverycodes_pkey;
 ALTER TABLE IF EXISTS ONLY public.projectconfig DROP CONSTRAINT IF EXISTS projectconfig_pkey;
 ALTER TABLE IF EXISTS ONLY public.plugins DROP CONSTRAINT IF EXISTS plugins_pkey;
-ALTER TABLE IF EXISTS ONLY public.phpsessions DROP CONSTRAINT IF EXISTS phpsessions_pkey;
 ALTER TABLE IF EXISTS ONLY public.password_reset_tokens DROP CONSTRAINT IF EXISTS password_reset_tokens_pkey;
 ALTER TABLE IF EXISTS ONLY public.oauth_refresh_tokens DROP CONSTRAINT IF EXISTS oauth_refresh_tokens_pkey;
 ALTER TABLE IF EXISTS ONLY public.oauth_device_codes DROP CONSTRAINT IF EXISTS oauth_device_codes_user_code_unique;
@@ -419,7 +413,6 @@ ALTER TABLE IF EXISTS public.structureelements ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.sites ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.sitegroups ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.shunnedmessages ALTER COLUMN id DROP DEFAULT;
-ALTER TABLE IF EXISTS public.sessions ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.sections_sites ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.sections ALTER COLUMN id DROP DEFAULT;
 ALTER TABLE IF EXISTS public.searchindexqueue ALTER COLUMN id DROP DEFAULT;
@@ -499,9 +492,7 @@ DROP SEQUENCE IF EXISTS public.sitegroups_id_seq;
 DROP TABLE IF EXISTS public.sitegroups;
 DROP SEQUENCE IF EXISTS public.shunnedmessages_id_seq;
 DROP TABLE IF EXISTS public.shunnedmessages;
-DROP SEQUENCE IF EXISTS public.sessions_id_seq;
 DROP TABLE IF EXISTS public.sessions;
-DROP TABLE IF EXISTS public.session;
 DROP TABLE IF EXISTS public.sequences;
 DROP SEQUENCE IF EXISTS public.sections_sites_id_seq;
 DROP TABLE IF EXISTS public.sections_sites;
@@ -527,7 +518,6 @@ DROP TABLE IF EXISTS public.recoverycodes;
 DROP TABLE IF EXISTS public.projectconfig;
 DROP SEQUENCE IF EXISTS public.plugins_id_seq;
 DROP TABLE IF EXISTS public.plugins;
-DROP TABLE IF EXISTS public.phpsessions;
 DROP TABLE IF EXISTS public.password_reset_tokens;
 DROP TABLE IF EXISTS public.oauth_refresh_tokens;
 DROP TABLE IF EXISTS public.oauth_device_codes;
@@ -2034,20 +2024,6 @@ CREATE TABLE public.password_reset_tokens (
 
 
 --
--- Name: phpsessions; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.phpsessions (
-    id character varying(255) NOT NULL,
-    expire integer,
-    data bytea,
-    "dateCreated" timestamp(0) without time zone NOT NULL,
-    "dateUpdated" timestamp(0) without time zone NOT NULL,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
-);
-
-
---
 -- Name: plugins; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2468,51 +2444,17 @@ CREATE TABLE public.sequences (
 
 
 --
--- Name: session; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.session (
-    id character(40) NOT NULL,
-    expire integer,
-    data bytea,
-    "dateCreated" timestamp(0) without time zone NOT NULL,
-    "dateUpdated" timestamp(0) without time zone NOT NULL,
-    uid character(36) DEFAULT '''0''::bpchar'::bpchar NOT NULL
-);
-
-
---
 -- Name: sessions; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.sessions (
-    id integer NOT NULL,
-    "userId" integer NOT NULL,
-    token character(100) NOT NULL,
-    "dateCreated" timestamp(0) without time zone NOT NULL,
-    "dateUpdated" timestamp(0) without time zone NOT NULL,
-    uid character(36) DEFAULT '0'::bpchar NOT NULL
+    id character varying(255) NOT NULL,
+    user_id bigint,
+    ip_address character varying(45),
+    user_agent text,
+    payload text NOT NULL,
+    last_activity integer NOT NULL
 );
-
-
---
--- Name: sessions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.sessions_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: sessions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.sessions_id_seq OWNED BY public.sessions.id;
 
 
 --
@@ -3552,13 +3494,6 @@ ALTER TABLE ONLY public.sections ALTER COLUMN id SET DEFAULT nextval('public.sec
 --
 
 ALTER TABLE ONLY public.sections_sites ALTER COLUMN id SET DEFAULT nextval('public.sections_sites_id_seq'::regclass);
-
-
---
--- Name: sessions id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.sessions ALTER COLUMN id SET DEFAULT nextval('public.sessions_id_seq'::regclass);
 
 
 --
@@ -11042,12 +10977,6 @@ SELECT pg_catalog.setval('public.sections_sites_id_seq', 15, true);
 
 
 --
--- Name: sessions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
---
-
-
-
---
 -- Name: shunnedmessages_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -11684,14 +11613,6 @@ ALTER TABLE ONLY public.password_reset_tokens
 
 
 --
--- Name: phpsessions phpsessions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.phpsessions
-    ADD CONSTRAINT phpsessions_pkey PRIMARY KEY (id);
-
-
---
 -- Name: plugins plugins_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -11809,14 +11730,6 @@ ALTER TABLE ONLY public.sections_sites
 
 ALTER TABLE ONLY public.sequences
     ADD CONSTRAINT sequences_pkey PRIMARY KEY (name);
-
-
---
--- Name: session session_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.session
-    ADD CONSTRAINT session_pkey PRIMARY KEY (id);
 
 
 --
@@ -12651,13 +12564,6 @@ CREATE INDEX idx_nzuulezpwcqftkezpevjqopohhxitgobeius ON public.imagetransformin
 
 
 --
--- Name: idx_ouuqahakrprlusduihvghkxodvdhqzczqxao; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX idx_ouuqahakrprlusduihvghkxodvdhqzczqxao ON public.phpsessions USING btree (expire);
-
-
---
 -- Name: idx_ovwitocxhggfdgqefjffsqwlhodqaemudcjs; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -12896,31 +12802,17 @@ CREATE INDEX "sections_structureId_idx" ON public.sections USING btree ("structu
 
 
 --
--- Name: sessions_dateUpdated_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: sessions_last_activity_index; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX "sessions_dateUpdated_idx" ON public.sessions USING btree ("dateUpdated");
-
-
---
--- Name: sessions_token_idx; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX sessions_token_idx ON public.sessions USING btree (token);
+CREATE INDEX sessions_last_activity_index ON public.sessions USING btree (last_activity);
 
 
 --
--- Name: sessions_uid_idx; Type: INDEX; Schema: public; Owner: -
+-- Name: sessions_user_id_index; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX sessions_uid_idx ON public.sessions USING btree (uid);
-
-
---
--- Name: sessions_userId_idx; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX "sessions_userId_idx" ON public.sessions USING btree ("userId");
+CREATE INDEX sessions_user_id_index ON public.sessions USING btree (user_id);
 
 
 --
@@ -13905,14 +13797,6 @@ ALTER TABLE ONLY public.sections
 
 ALTER TABLE ONLY public.sections
     ADD CONSTRAINT sections_workflowid_foreign FOREIGN KEY ("workflowId") REFERENCES public.workflows(id) ON DELETE SET NULL;
-
-
---
--- Name: sessions sessions_userId_fk; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.sessions
-    ADD CONSTRAINT "sessions_userId_fk" FOREIGN KEY ("userId") REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
